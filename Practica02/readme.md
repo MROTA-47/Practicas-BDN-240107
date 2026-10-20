@@ -38,10 +38,10 @@
 
 ```bash
 # Desde esta PC
-mysql -u rene.cabrera -p240107 -h 127.0.0.1 -P 40107 db_test
+mysql -u rene.cabrera -p -h 127.0.0.1 -P 40107 db_test
 
 # Desde otra PC de la red
-mysql -u rene.cabrera -p240107 -h 10.10.154.221 -P 40107 db_test
+mysql -u rene.cabrera -p -h 10.10.154.221 -P 40107 db_test
 ```
 
 | Dato | Valor |
@@ -75,7 +75,7 @@ evidencia.cmd
 No requiere permisos de administrador: solo consulta el estado.
 
 En **MySQL Workbench** usa la conexión `db_test 240107 (local)` con usuario
-`rene.cabrera` y contraseña `240107`, y abre `EVIDENCIA_Practica02.sql`.
+`rene.cabrera` y contraseña `<CAMBIAR>`, y abre `EVIDENCIA_Practica02.sql`.
 
 ---
 

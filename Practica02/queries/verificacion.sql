@@ -2,7 +2,7 @@
 -- PRACTICA 02 — CONSULTAS DE VERIFICACION
 -- Alumno: Rene David Cabrera | Matricula: 240107
 -- Base: db_test | Puerto: 40107
--- Conectarse como: rene.cabrera / 240107
+-- Conectarse como: rene.cabrera / <CAMBIAR>
 -- ============================================================
 
 USE db_test;

@@ -43,15 +43,15 @@
 
 | Usuario | Contraseña | Rol |
 |---|---|---|
-| `rene.cabrera` | `240107` | superadmin |
-| `diego.ex` | `240709` | seller |
-| `oliver.sanchez` | `240615` | seller |
-| `brandon.torres` | `240220` | seller |
-| `aaron` | `240045` | support |
-| `ivan.medina` | `240663` | admin |
-| `hector.ramos` | `240441` | support |
-| `karina.lopez` | `240333` | buyer |
-| `paola.serrano` | `240552` | guest |
+| `rene.cabrera` | *(rotada 20/10/2026)* | superadmin |
+| `diego.ex` | *(rotada 20/10/2026)* | seller |
+| `oliver.sanchez` | *(rotada 20/10/2026)* | seller |
+| `brandon.torres` | *(rotada 20/10/2026)* | seller |
+| `aaron` | *(rotada 20/10/2026)* | support |
+| `ivan.medina` | *(rotada 20/10/2026)* | admin |
+| `hector.ramos` | *(rotada 20/10/2026)* | support |
+| `karina.lopez` | *(rotada 20/10/2026)* | buyer |
+| `paola.serrano` | *(rotada 20/10/2026)* | guest |
 
 ### Roles disponibles
 
@@ -61,10 +61,10 @@
 
 ```bash
 # Desde esta PC
-mysql -u rene.cabrera -p240107 -h 127.0.0.1 -P 40107 db_test
+mysql -u rene.cabrera -p -h 127.0.0.1 -P 40107 db_test
 
 # Desde otra PC de la red
-mysql -u rene.cabrera -p240107 -h 10.10.154.221 -P 40107 db_test
+mysql -u rene.cabrera -p -h 10.10.154.221 -P 40107 db_test
 ```
 
 ---

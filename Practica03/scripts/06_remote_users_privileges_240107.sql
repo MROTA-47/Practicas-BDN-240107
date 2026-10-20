@@ -2,7 +2,7 @@
 -- PRACTICA 03 - 06 USUARIOS Y PRIVILEGIOS REMOTOS (matricula 240107)
 -- Adaptado de remote_users_privileges_creation_7A.sql del profesor
 -- a la base real del alumno: db_test (puerto local 40107 / VPS 40710)
--- Alumno admin: rene.cabrera / 240107  -> superadmin
+-- Alumno admin: rene.cabrera / <CAMBIAR>  -> superadmin
 -- Profesor:     marco.ramirez          -> admin (solo calificacion)
 -- ============================================================
 -- Se reutilizan los roles y usuarios creados en la Practica 02.
@@ -12,16 +12,16 @@
 -- ---------------------------------------------------------------
 -- 1. Usuarios (los 9 de la Practica 02 + profesor)
 -- ---------------------------------------------------------------
-CREATE USER IF NOT EXISTS 'rene.cabrera'@'%'   IDENTIFIED BY '240107';
-CREATE USER IF NOT EXISTS 'diego.ex'@'%'       IDENTIFIED BY '240709';
-CREATE USER IF NOT EXISTS 'oliver.sanchez'@'%' IDENTIFIED BY '240615';
-CREATE USER IF NOT EXISTS 'brandon.torres'@'%' IDENTIFIED BY '240220';
-CREATE USER IF NOT EXISTS 'aaron'@'%'          IDENTIFIED BY '240045';
-CREATE USER IF NOT EXISTS 'ivan.medina'@'%'    IDENTIFIED BY '240663';
-CREATE USER IF NOT EXISTS 'hector.ramos'@'%'   IDENTIFIED BY '240441';
-CREATE USER IF NOT EXISTS 'karina.lopez'@'%'   IDENTIFIED BY '240333';
-CREATE USER IF NOT EXISTS 'paola.serrano'@'%'  IDENTIFIED BY '240552';
-CREATE USER IF NOT EXISTS 'marco.ramirez'@'%'  IDENTIFIED BY 'qwerty123';
+CREATE USER IF NOT EXISTS 'rene.cabrera'@'%'   IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'diego.ex'@'%'       IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'oliver.sanchez'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'brandon.torres'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'aaron'@'%'          IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'ivan.medina'@'%'    IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'hector.ramos'@'%'   IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'karina.lopez'@'%'   IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'paola.serrano'@'%'  IDENTIFIED BY '<CAMBIAR>';
+CREATE USER IF NOT EXISTS 'marco.ramirez'@'%'  IDENTIFIED BY '<CAMBIAR>';
 
 -- ---------------------------------------------------------------
 -- 2. Roles del e-commerce (los 7 del profesor)

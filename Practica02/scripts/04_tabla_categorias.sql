@@ -2,7 +2,7 @@
 -- PRACTICA 02 - TABLA DE CATEGORIAS
 -- Alumno: Rene David Cabrera | Matricula: 240107
 -- Base: db_test | Puerto: 40107
--- Conectar como: rene.cabrera / 240107
+-- Conectar como: rene.cabrera / <CAMBIAR>
 -- ============================================================
 -- QUE HACE ESTE SCRIPT
 -- Crea la tabla  tb_categorias  con clave primaria y nombre unico,

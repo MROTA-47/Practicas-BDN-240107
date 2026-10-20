@@ -1,7 +1,7 @@
 /* ============================================================
    PRACTICA 02 — TRAZABILIDAD DE PRODUCTOS
    Alumno: Rene David Cabrera | Matricula: 240107
-   Base: db_test | Puerto: 40107 | Conectar como rene.cabrera/240107
+   Base: db_test | Puerto: 40107 | Conectar como rene.cabrera/<CAMBIAR>
    ============================================================
    CORRECCION IMPORTANTE sobre la consulta original:
 

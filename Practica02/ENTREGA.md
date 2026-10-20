@@ -1,4 +1,4 @@
-﻿# Entrega Practica 02 - Rene David Cabrera (240107)
+# Entrega Practica 02 - Rene David Cabrera (240107)
 
 ## Ramas del repositorio
 | Rama | Contenido |
@@ -13,7 +13,7 @@
 | Servidor | `10.10.154.221` |
 | Puerto | `40107` |
 | Base | `db_test` |
-| Usuario principal | `rene.cabrera` / `240107` |
+| Usuario principal | `rene.cabrera` / `<CAMBIAR>` |
 
 ## Resultados verificados
 | Actividad | Resultado |

@@ -3,7 +3,7 @@ USE db_test;
 -- ============================================================
 -- PRACTICA 02 - Consultas 13, 14 y 15 corregidas para db_test
 -- Alumno: Rene David Cabrera | Matricula: 240107
--- Conectar como: rene.cabrera / 240107
+-- Conectar como: rene.cabrera / <CAMBIAR>
 -- ============================================================
 -- AJUSTES NECESARIOS (porque el script original es de otra base):
 --
