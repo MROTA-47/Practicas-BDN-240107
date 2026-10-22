@@ -21,6 +21,21 @@ EXPLICACION_REL = {
     ('tbd_products_categories', 'category_id', 'tbc_categories', 'ID'):
         'Cada renglon del puente indica <b>una categoria</b> asignada a ese producto. '
         'El campo <code>category_id</code> apunta a <code>tbc_categories.ID</code>.',
+    ('tb_carts', 'user_ID', 'tb_users', 'ID'):
+        'Cada carrito pertenece a <b>una persona</b>. El campo <code>user_ID</code> apunta a '
+        '<code>tb_users.ID</code> y es unico: un usuario no puede tener dos carritos a la vez.',
+    ('tbd_products_users_providers', 'user_ID', 'tb_users', 'ID'):
+        'Quien ofrece el producto tiene que ser un <b>usuario real</b> del sistema. '
+        'El campo <code>user_ID</code> apunta a <code>tb_users.ID</code>.',
+    ('tbd_products_users_providers', 'product_ID', 'tb_products', 'ID'):
+        'Lo que se ofrece tiene que ser un <b>producto que exista</b> en el catalogo. '
+        'El campo <code>product_ID</code> apunta a <code>tb_products.ID</code>.',
+    ('tbd_users_wishlist_products', 'user_ID', 'tb_users', 'ID'):
+        'La lista de deseos pertenece a <b>una persona real</b>. El campo <code>user_ID</code> '
+        'apunta a <code>tb_users.ID</code>.',
+    ('tbd_users_wishlist_products', 'product_ID', 'tb_products', 'ID'):
+        'Solo se pueden guardar en la lista <b>productos que existan</b> en el catalogo. '
+        'El campo <code>product_ID</code> apunta a <code>tb_products.ID</code>.',
 }
 TITULO_VISTA = {
     'vw_total_products_by_category': ('Conteo de productos por categoria',
@@ -166,7 +181,37 @@ h1{margin:0 0 6px;font-size:1.95rem;letter-spacing:-.02em}
 .relexp b{color:#dfe6ff}
 .relexp code{color:#bfe9ff}
 
-.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin-top:6px}
+/* ---------- Diagrama neon (grafo SVG) ---------- */
+.diagramwrap{position:relative;margin-top:6px;border:1px solid #1d2a52;border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 20% 0,rgba(91,140,255,.10),transparent 65%),
+    radial-gradient(700px 380px at 85% 100%,rgba(34,211,238,.10),transparent 65%),
+    linear-gradient(#05070f,#080d1c);
+  box-shadow:inset 0 0 60px -20px rgba(91,140,255,.35)}
+.diagramwrap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(91,140,255,.06) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(91,140,255,.06) 1px,transparent 1px);
+  background-size:38px 38px}
+#diagram{display:block;width:100%;height:auto;position:relative;z-index:1}
+.neon-node{cursor:pointer}
+.neon-node rect{fill:rgba(9,14,30,.92);stroke-width:1.6;
+  transition:filter .25s,stroke-width .25s}
+.neon-node text{font-family:var(--mono);fill:#eaf0ff;pointer-events:none}
+.neon-node .nn{font-size:13px;font-weight:600}
+.neon-node .nd{font-size:10px;fill:#9aa6d4}
+.neon-node .nr{font-size:10px;font-weight:600}
+.neon-node:hover rect{stroke-width:2.6}
+.neon-node.dim{opacity:.22;filter:grayscale(.7)}
+.neon-edge{fill:none;stroke-width:2;transition:stroke-width .25s,opacity .25s}
+.neon-edge.dim{opacity:.12}
+.neon-edge.hot{stroke-width:3.4}
+.edge-pulse{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
+.dgl{stroke-dasharray:5 5;fill:none;stroke-width:1.4;opacity:.6}
+.dgt{font-family:var(--mono);font-size:10px;font-weight:700}
+.diagram-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0;font-size:.82rem;color:var(--dim)}
+.diagram-tools .sw{display:inline-flex;align-items:center;gap:6px;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+.diagram-tools .dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 8px currentColor}
 .node{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;
   transition:transform .22s,border-color .22s,box-shadow .22s}
 .node:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(91,140,255,.9)}
@@ -199,6 +244,13 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
   .tools,.back{display:none}
   .tbody{max-height:none!important}
   .tablecard{break-inside:avoid;border-color:#999}
+  .diagramwrap{background:#fff;border-color:#999;box-shadow:none}
+  .diagramwrap::before{display:none}
+  .neon-node rect{fill:#fff;stroke:#333!important;filter:none!important}
+  .neon-node text{fill:#000!important}
+  .neon-node .nd{fill:#333!important}
+  .neon-edge{stroke:#333!important;opacity:1!important;filter:none!important}
+  .edge-pulse,.dgt{display:none}
   .kpi,.chip,.col,.rel,.node,.tipo,.tag,.pill{background:#fafafa;border-color:#bbb;color:#000}
   .cname,.tname,.kpi .n,.tipo .tt,.node .nn{color:#000}
   .ctype{color:#055;border-color:#7aa}
@@ -248,9 +300,12 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="empty" id="empty">No se encontro nada con esa busqueda.</div>
 
   <div class="sect" style="margin-top:34px">
-    <h4>Mapa de relaciones</h4>
-    <div class="sub" style="margin-bottom:12px">Cada cuadro es una tabla. Haz clic para ir a su ficha completa.</div>
-    <div class="diagram" id="diagram"></div>
+    <h4>Mapa de tablas entrelazadas <span style="font-size:.7em;color:var(--accent2)">&#9889; modo neon</span></h4>
+    <div class="sub" style="margin-bottom:12px">Cada cuadro es una tabla y cada linea luminosa es una relacion real
+      entre ellas. Pasa el mouse sobre una tabla para resaltar con quien se conecta; haz clic para viajar a su ficha completa.</div>
+    <div class="diagramwrap"><svg id="diagram" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet"
+      role="img" aria-label="Diagrama de relaciones entre las tablas de db_test"></svg></div>
+    <div class="diagram-tools" id="dlegend"></div>
   </div>
 
   <div class="sect" style="margin-top:30px">
@@ -426,22 +481,175 @@ function bloqueRelaciones(t){
   });
 })();
 
-/* ---------- Diagrama ---------- */
+/* ---------- Diagrama neon (grafo SVG con pulsos animados) ---------- */
 (function(){
-  const host = document.getElementById('diagram');
-  D.tablas.forEach(t=>{
-    const n = document.createElement('div');
-    n.className = 'node' + (t.nombre==='tbd_products_categories'?' hub':'');
-    n.innerHTML = `<div class="nn">${esc(t.nombre)}</div><div class="nd">${esc(t.titulo)}</div>
-      <div class="nr">${nf(t.filas)} registros</div>`;
-    n.addEventListener('click',()=>{
-      const card = document.querySelector(`#tablas [data-tabla="${t.nombre}"]`);
+  const svg = document.getElementById('diagram');
+  const NS  = 'http://www.w3.org/2000/svg';
+  const W = 1000, H = 620;
+  const tablas = D.tablas;
+  const rels   = D.relaciones;
+
+  /* Paleta neon: un color por familia de tabla */
+  const COLORES = {
+    tb_users:'#22d3ee', tb_carts:'#22d3ee',
+    tb_products:'#5b8cff', tbd_products_categories:'#5b8cff',
+    tbd_products_users_providers:'#5b8cff', tbd_users_wishlist_products:'#5b8cff',
+    tbc_categories:'#a78bfa', tb_categorias:'#a78bfa',
+    tb_logs:'#fbbf24'
+  };
+  const color = n => COLORES[n] || '#7dd3fc';
+
+  /* Posiciones base: capas de izquierda (personas) a derecha (auditoria) */
+  const POS = {
+    tb_users:                    {x:150, y:150},
+    tb_carts:                    {x:150, y:430},
+    tbd_users_wishlist_products: {x:150, y:300},
+    tbd_products_users_providers:{x:395, y:130},
+    tbd_products_categories:     {x:395, y:330},
+    tb_products:                 {x:620, y:230},
+    tb_categorias:               {x:865, y:150},
+    tbc_categories:              {x:865, y:360},
+    tb_logs:                     {x:520, y:530}
+  };
+  const NW = 176, NH = 66;                 /* tamano de cada nodo */
+  const pos = n => {
+    const p = POS[n] || {x:500, y:300};
+    return {x:p.x - NW/2, y:p.y - NH/2, cx:p.x, cy:p.y};
+  };
+
+  const defs = document.createElementNS(NS,'defs');
+  defs.innerHTML =
+    '<filter id="glow" x="-60%" y="-60%" width="220%" height="220%">' +
+      '<feGaussianBlur stdDeviation="4" result="b"/>' +
+      '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
+    '<filter id="softglow" x="-80%" y="-80%" width="260%" height="260%">' +
+      '<feGaussianBlur stdDeviation="7"/></filter>';
+  svg.appendChild(defs);
+
+  const gEdges = document.createElementNS(NS,'g'); svg.appendChild(gEdges);
+  const gNodes = document.createElementNS(NS,'g'); svg.appendChild(gNodes);
+
+  /* --- Aristas con glow + pulso viajero --- */
+  const edgeEls = [];
+  rels.forEach((r,i)=>{
+    const a = pos(r.desde_tabla), b = pos(r.hacia_tabla);
+    const col = color(r.desde_tabla);
+    /* recorta la linea para que no entre debajo de los cuadros */
+    const dx=b.cx-a.cx, dy=b.cy-a.cy, len=Math.hypot(dx,dy)||1;
+    const ux=dx/len, uy=dy/len;
+    const x1=a.cx+ux*(NW/2-8), y1=a.cy+uy*(NH/2+6);
+    const x2=b.cx-ux*(NW/2+6), y2=b.cy-uy*(NH/2+6);
+    const curv = (i%2? 1:-1) * (0.08*len);
+    const mx=(x1+x2)/2 - uy*curv, my=(y1+y2)/2 + ux*curv;
+    const path = document.createElementNS(NS,'path');
+    path.setAttribute('d', `M${x1},${y1} Q${mx},${my} ${x2},${y2}`);
+    path.setAttribute('class','neon-edge');
+    path.setAttribute('stroke', col);
+    path.setAttribute('filter','url(#glow)');
+    gEdges.appendChild(path);
+
+    const pulse = document.createElementNS(NS,'circle');
+    pulse.setAttribute('r','3.4'); pulse.setAttribute('fill', col);
+    pulse.setAttribute('class','edge-pulse');
+    gEdges.appendChild(pulse);
+
+    /* duracion distinta por arista para que no vayan sincronizadas */
+    const dur = 2600 + (i%5)*520;
+    pulse.innerHTML = '<animateMotion dur="'+dur+'ms" repeatCount="indefinite" ' +
+      'path="M'+x1+','+y1+' Q'+mx+','+my+' '+x2+','+y2+'" rotate="auto"/>' +
+      '<animate attributeName="opacity" values="0;1;1;0" dur="'+dur+'ms" repeatCount="indefinite"/>';
+
+    edgeEls.push({path, pulse, r});
+  });
+
+  /* --- Nodos --- */
+  const nodeEls = {};
+  tablas.forEach(t=>{
+    const p = pos(t.nombre);
+    const col = color(t.nombre);
+    const g = document.createElementNS(NS,'g');
+    g.setAttribute('class','neon-node');
+    g.setAttribute('transform', `translate(${p.x},${p.y})`);
+    g.setAttribute('tabindex','0');
+    g.dataset.tabla = t.nombre;
+
+    const halo = document.createElementNS(NS,'rect');
+    halo.setAttribute('x',-4); halo.setAttribute('y',-4);
+    halo.setAttribute('width',NW+8); halo.setAttribute('height',NH+8);
+    halo.setAttribute('rx',14); halo.setAttribute('fill',col);
+    halo.setAttribute('opacity','0.14'); halo.setAttribute('filter','url(#softglow)');
+    g.appendChild(halo);
+
+    const rect = document.createElementNS(NS,'rect');
+    rect.setAttribute('width',NW); rect.setAttribute('height',NH);
+    rect.setAttribute('rx',11); rect.setAttribute('stroke',col);
+    g.appendChild(rect);
+
+    const n1 = document.createElementNS(NS,'text');
+    n1.setAttribute('class','nn'); n1.setAttribute('x',14); n1.setAttribute('y',25);
+    n1.textContent = t.nombre;
+    const n2 = document.createElementNS(NS,'text');
+    n2.setAttribute('class','nd'); n2.setAttribute('x',14); n2.setAttribute('y',42);
+    n2.textContent = (t.titulo||'').slice(0,26);
+    const n3 = document.createElementNS(NS,'text');
+    n3.setAttribute('class','nr'); n3.setAttribute('x',14); n3.setAttribute('y',58);
+    n3.setAttribute('fill',col);
+    n3.textContent = nf(t.filas) + ' registros';
+    g.appendChild(n1); g.appendChild(n2); g.appendChild(n3);
+
+    /* enfocar: resalta sus conexiones */
+    g.addEventListener('mouseenter', ()=>resaltar(t.nombre));
+    g.addEventListener('mouseleave', ()=>resaltar(null));
+    g.addEventListener('focus',      ()=>resaltar(t.nombre));
+    g.addEventListener('blur',       ()=>resaltar(null));
+    const ir = ()=>{
+      const card = document.querySelector('#tablas [data-tabla="'+t.nombre+'"]');
+      if(!card) return;
       document.querySelectorAll('.tablecard.open').forEach(c=>{if(c!==card)c.classList.remove('open')});
       card.classList.add('open');
       setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),60);
-    });
-    host.appendChild(n);
+    };
+    g.addEventListener('click', ir);
+    g.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();ir();} });
+
+    gNodes.appendChild(g);
+    nodeEls[t.nombre] = g;
   });
+
+  /* Guias punteadas para tablas sin llave foranea (catalogo suelto) */
+  [['tb_categorias','tb_products'],['tb_logs','tb_products']].forEach(([a,b])=>{
+    const pa=pos(a), pb=pos(b);
+    const ln = document.createElementNS(NS,'line');
+    ln.setAttribute('x1',pa.cx); ln.setAttribute('y1',pa.cy);
+    ln.setAttribute('x2',pb.cx); ln.setAttribute('y2',pb.cy);
+    ln.setAttribute('class','dgl'); ln.setAttribute('stroke','#4b5b8f');
+    gEdges.insertBefore(ln, gEdges.firstChild);
+  });
+
+  function resaltar(nombre){
+    Object.entries(nodeEls).forEach(([n,el])=>{
+      el.classList.toggle('dim', nombre!==null && n!==nombre && !conecta(nombre,n));
+    });
+    edgeEls.forEach(e=>{
+      const toca = nombre===null || e.r.desde_tabla===nombre || e.r.hacia_tabla===nombre;
+      e.path.classList.toggle('dim', !toca);
+      e.path.classList.toggle('hot', nombre!==null && toca);
+      e.pulse.style.display = toca ? '' : 'none';
+    });
+  }
+  function conecta(a,b){
+    return rels.some(r=>(r.desde_tabla===a&&r.hacia_tabla===b)||(r.desde_tabla===b&&r.hacia_tabla===a));
+  }
+
+  /* Leyenda de colores */
+  const fam = [
+    ['#22d3ee','Personas y sus carritos'],
+    ['#5b8cff','Productos y sus relaciones'],
+    ['#a78bfa','Categorias'],
+    ['#fbbf24','Bitacora (auditoria)']
+  ];
+  document.getElementById('dlegend').innerHTML = fam.map(([c,l])=>
+    `<span class="sw"><span class="dot" style="background:${c};color:${c}"></span>${esc(l)}</span>`).join('');
 })();
 
 /* ---------- Relaciones ---------- */

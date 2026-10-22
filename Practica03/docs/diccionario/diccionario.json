@@ -6,15 +6,15 @@
  "srv": "MySQL 8.0.46",
  "charset": "utf8mb4",
  "collation": "utf8mb4_0900_ai_ci",
- "generado": "2026-10-21 23:13",
+ "generado": "2026-10-21 23:32",
  "tablas": [
   {
    "nombre": "tb_logs",
    "titulo": "Bitacora de auditoria del sistema",
    "resumen": "Registra automaticamente cada alta, cambio y borrado de las tablas principales. Alimenta las vistas de trazabilidad.",
    "motor": "InnoDB",
-   "filas": 18415,
-   "fecha_calculo": "2026-10-21 23:10",
+   "filas": 18473,
+   "fecha_calculo": "2026-10-21 23:32",
    "columnas": [
     {
      "pos": 1,
@@ -182,7 +182,7 @@
    "resumen": "Lista todos los articulos del inventario con su precio, existencias y categoria. Es la tabla mas consultada.",
    "motor": "InnoDB",
    "filas": 5050,
-   "fecha_calculo": "2026-10-21 23:10",
+   "fecha_calculo": "2026-10-21 23:32",
    "columnas": [
     {
      "pos": 1,
@@ -380,7 +380,7 @@
    "resumen": "Resuelve la relacion N:M: un producto puede estar en varias categorias y una categoria tener varios productos. Es la tabla central de la Practica 03.",
    "motor": "InnoDB",
    "filas": 5050,
-   "fecha_calculo": "2026-10-21 23:10",
+   "fecha_calculo": "2026-10-21 23:32",
    "columnas": [
     {
      "pos": 1,
@@ -462,12 +462,266 @@
    "n_relaciones": 2
   },
   {
+   "nombre": "tbd_products_users_providers",
+   "titulo": "Quien ofrece cada producto",
+   "resumen": "Une a los vendedores con los productos. Dice que tipo de relacion tiene cada persona con el producto: dueno directo (Owner), revendedor (Reseller) o distribuidor (Distributor).",
+   "motor": "InnoDB",
+   "filas": 30,
+   "fecha_calculo": "2026-10-21 23:32",
+   "columnas": [
+    {
+     "pos": 1,
+     "nombre": "user_ID",
+     "tipo": "int",
+     "emoji": "🔢",
+     "etiqueta": "Numero",
+     "obligatorio": true,
+     "pk": true,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Quien ofrece el producto",
+     "detalle": "Apunta a la persona o empresa que proporciona el producto. Forma parte de la llave junto con product_ID.",
+     "fk_tabla": "tb_users",
+     "fk_campo": "ID"
+    },
+    {
+     "pos": 2,
+     "nombre": "product_ID",
+     "tipo": "int",
+     "emoji": "🔢",
+     "etiqueta": "Numero",
+     "obligatorio": true,
+     "pk": true,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Que producto ofrece",
+     "detalle": "Apunta al producto que se esta ofreciendo. Forma parte de la llave junto con user_ID.",
+     "fk_tabla": "tb_products",
+     "fk_campo": "ID"
+    },
+    {
+     "pos": 3,
+     "nombre": "type_ownership",
+     "tipo": "enum('Owner','Reseller','Distributor')",
+     "emoji": "🏷️",
+     "etiqueta": "Lista",
+     "obligatorio": false,
+     "pk": false,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Tipo de relacion con el producto",
+     "detalle": "Solo admite tres valores: Owner (es el dueno directo), Reseller (lo revende) o Distributor (lo distribuye en nombre de otro).",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 4,
+     "nombre": "status",
+     "tipo": "bit(1)",
+     "emoji": "✅",
+     "etiqueta": "Si/No",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "b'1'",
+     "auto": false,
+     "significado": "Esta activo o no",
+     "detalle": "Guardado como si/no. Indica si esa relacion de venta sigue vigente.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 5,
+     "nombre": "avalaible_date",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Desde cuando esta disponible",
+     "detalle": "Fecha y hora a partir de la cual el producto queda ofrecido al publico.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 6,
+     "nombre": "creation_date",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "CURRENT_TIMESTAMP",
+     "auto": false,
+     "significado": "Cuando se registro",
+     "detalle": "Fecha y hora en que se creo la relacion entre la persona y el producto.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 7,
+     "nombre": "last_update",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "CURRENT_TIMESTAMP",
+     "auto": false,
+     "significado": "Ultimo cambio",
+     "detalle": "Fecha y hora del ultimo ajuste a esa relacion. Se refresca automaticamente.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    }
+   ],
+   "indices": [
+    {
+     "nombre": "PRIMARY",
+     "unico": true,
+     "tipo": "BTREE",
+     "columnas": [
+      "user_ID",
+      "product_ID"
+     ]
+    },
+    {
+     "nombre": "fk_products2",
+     "unico": false,
+     "tipo": "BTREE",
+     "columnas": [
+      "product_ID"
+     ]
+    }
+   ],
+   "n_indices": 3,
+   "n_relaciones": 2
+  },
+  {
+   "nombre": "tbd_users_wishlist_products",
+   "titulo": "Lista de deseos del usuario",
+   "resumen": "Guarda los productos que cada persona aparto para despues. Es la tipica lista de deseos: todavia no se compran, solo se guardan.",
+   "motor": "InnoDB",
+   "filas": 18,
+   "fecha_calculo": "2026-10-21 23:32",
+   "columnas": [
+    {
+     "pos": 1,
+     "nombre": "user_ID",
+     "tipo": "int",
+     "emoji": "🔢",
+     "etiqueta": "Numero",
+     "obligatorio": true,
+     "pk": true,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Quien guardo el producto",
+     "detalle": "Apunta a la persona duena de la lista de deseos. Forma parte de la llave junto con product_ID.",
+     "fk_tabla": "tb_users",
+     "fk_campo": "ID"
+    },
+    {
+     "pos": 2,
+     "nombre": "product_ID",
+     "tipo": "int",
+     "emoji": "🔢",
+     "etiqueta": "Numero",
+     "obligatorio": true,
+     "pk": true,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Que producto guardo",
+     "detalle": "Apunta al producto que la persona aparto para despues. Forma parte de la llave junto con user_ID.",
+     "fk_tabla": "tb_products",
+     "fk_campo": "ID"
+    },
+    {
+     "pos": 3,
+     "nombre": "status",
+     "tipo": "bit(1)",
+     "emoji": "✅",
+     "etiqueta": "Si/No",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "b'1'",
+     "auto": false,
+     "significado": "Sigue en la lista o no",
+     "detalle": "Guardado como si/no. Dice si el producto todavia esta guardado en la lista de deseos.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 4,
+     "nombre": "creation_date",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "CURRENT_TIMESTAMP",
+     "auto": false,
+     "significado": "Cuando lo guardo",
+     "detalle": "Fecha y hora en que la persona agrego el producto a su lista de deseos.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 5,
+     "nombre": "last_update",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "CURRENT_TIMESTAMP",
+     "auto": false,
+     "significado": "Ultimo cambio",
+     "detalle": "Fecha y hora del ultimo ajuste a esa entrada de la lista. Se actualiza sola.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    }
+   ],
+   "indices": [
+    {
+     "nombre": "PRIMARY",
+     "unico": true,
+     "tipo": "BTREE",
+     "columnas": [
+      "user_ID",
+      "product_ID"
+     ]
+    },
+    {
+     "nombre": "fk_products3",
+     "unico": false,
+     "tipo": "BTREE",
+     "columnas": [
+      "product_ID"
+     ]
+    }
+   ],
+   "n_indices": 3,
+   "n_relaciones": 2
+  },
+  {
    "nombre": "tbc_categories",
    "titulo": "Categorias jerarquicas (categoria y subcategoria)",
    "resumen": "Catalogo que se organiza en arbol: una categoria puede depender de otra. Se relaciona con los productos mediante la tabla puente.",
    "motor": "InnoDB",
    "filas": 16,
-   "fecha_calculo": "2026-10-21 23:10",
+   "fecha_calculo": "2026-10-21 23:32",
    "columnas": [
     {
      "pos": 1,
@@ -617,7 +871,7 @@
    "resumen": "Categorias basicas usadas por los productos. Su campo nombre es la llave con la que tb_products.category se conecta.",
    "motor": "InnoDB",
    "filas": 11,
-   "fecha_calculo": "2026-10-21 23:10",
+   "fecha_calculo": "2026-10-21 23:32",
    "columnas": [
     {
      "pos": 1,
@@ -738,12 +992,122 @@
    "n_relaciones": 0
   },
   {
+   "nombre": "tb_carts",
+   "titulo": "Carrito de compra del usuario",
+   "resumen": "Guarda el carrito de compras de cada persona. Un usuario tiene un solo carrito activo. El campo status dice si el carrito sigue en uso.",
+   "motor": "InnoDB",
+   "filas": 6,
+   "fecha_calculo": "2026-10-21 23:32",
+   "columnas": [
+    {
+     "pos": 1,
+     "nombre": "ID",
+     "tipo": "int",
+     "emoji": "🔢",
+     "etiqueta": "Numero",
+     "obligatorio": true,
+     "pk": true,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": true,
+     "significado": "Numero unico del carrito",
+     "detalle": "Identificador que distingue cada carrito de los demas. Lo pone el sistema solo y nunca se repite.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 2,
+     "nombre": "user_ID",
+     "tipo": "int",
+     "emoji": "🔢",
+     "etiqueta": "Numero",
+     "obligatorio": true,
+     "pk": false,
+     "unico": true,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "A quien le pertenece el carrito",
+     "detalle": "Apunta al usuario dueno del carrito. Es unico: una persona no puede tener dos carritos a la vez.",
+     "fk_tabla": "tb_users",
+     "fk_campo": "ID"
+    },
+    {
+     "pos": 3,
+     "nombre": "status",
+     "tipo": "bit(1)",
+     "emoji": "✅",
+     "etiqueta": "Si/No",
+     "obligatorio": false,
+     "pk": false,
+     "unico": false,
+     "default": "b'1'",
+     "auto": false,
+     "significado": "Esta activo o no",
+     "detalle": "Guardado como si/no. Vale si cuando el carrito sigue vigente y no cuando ya se cerro o se abandono.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 4,
+     "nombre": "creation_date",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": true,
+     "pk": false,
+     "unico": false,
+     "default": "CURRENT_TIMESTAMP",
+     "auto": false,
+     "significado": "Cuando se creo",
+     "detalle": "Fecha y hora exactas en que se abrio el carrito. El sistema la pone automaticamente.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    },
+    {
+     "pos": 5,
+     "nombre": "last_update",
+     "tipo": "datetime",
+     "emoji": "📅",
+     "etiqueta": "Fecha",
+     "obligatorio": false,
+     "pk": false,
+     "unico": false,
+     "default": "(vacio)",
+     "auto": false,
+     "significado": "Ultimo cambio",
+     "detalle": "Fecha y hora del ultimo ajuste que recibio el carrito. Se actualiza sola cada vez que algo cambia.",
+     "fk_tabla": "",
+     "fk_campo": ""
+    }
+   ],
+   "indices": [
+    {
+     "nombre": "PRIMARY",
+     "unico": true,
+     "tipo": "BTREE",
+     "columnas": [
+      "ID"
+     ]
+    },
+    {
+     "nombre": "uk_cart_user",
+     "unico": true,
+     "tipo": "BTREE",
+     "columnas": [
+      "user_ID"
+     ]
+    }
+   ],
+   "n_indices": 2,
+   "n_relaciones": 1
+  },
+  {
    "nombre": "tb_users",
    "titulo": "Registro de usuarios con acceso al sistema",
    "resumen": "Guarda a cada persona que puede entrar a la plataforma: alumnos, docentes y administradores. El correo y el apodo son los identificadores visibles.",
    "motor": "InnoDB",
    "filas": 6,
-   "fecha_calculo": "2026-10-21 23:10",
+   "fecha_calculo": "2026-10-21 23:32",
    "columnas": [
     {
      "pos": 1,
@@ -906,6 +1270,14 @@
  ],
  "relaciones": [
   {
+   "constraint": "tb_carts_ibfk_1",
+   "desde_tabla": "tb_carts",
+   "desde_campo": "user_ID",
+   "hacia_tabla": "tb_users",
+   "hacia_campo": "ID",
+   "explicacion": "El carrito pertenece a una persona. Si el usuario no existe, MySQL no deja crear el carrito."
+  },
+  {
    "constraint": "fk_productos_categoria",
    "desde_tabla": "tb_products",
    "desde_campo": "category",
@@ -936,6 +1308,38 @@
    "hacia_tabla": "tb_products",
    "hacia_campo": "ID",
    "explicacion": "El campo product_id de tbd_products_categories se conecta con tb_products.ID."
+  },
+  {
+   "constraint": "fk_products2",
+   "desde_tabla": "tbd_products_users_providers",
+   "desde_campo": "product_ID",
+   "hacia_tabla": "tb_products",
+   "hacia_campo": "ID",
+   "explicacion": "Lo que se ofrece tiene que ser un producto que exista en el catalogo."
+  },
+  {
+   "constraint": "fk_user1",
+   "desde_tabla": "tbd_products_users_providers",
+   "desde_campo": "user_ID",
+   "hacia_tabla": "tb_users",
+   "hacia_campo": "ID",
+   "explicacion": "Quien ofrece el producto tiene que ser un usuario real del sistema."
+  },
+  {
+   "constraint": "fk_products3",
+   "desde_tabla": "tbd_users_wishlist_products",
+   "desde_campo": "product_ID",
+   "hacia_tabla": "tb_products",
+   "hacia_campo": "ID",
+   "explicacion": "Solo se pueden guardar en la lista productos que existan en el catalogo."
+  },
+  {
+   "constraint": "fk_user2",
+   "desde_tabla": "tbd_users_wishlist_products",
+   "desde_campo": "user_ID",
+   "hacia_tabla": "tb_users",
+   "hacia_campo": "ID",
+   "explicacion": "La lista de deseos pertenece a una persona real del sistema."
   }
  ],
  "vistas": [
@@ -1219,17 +1623,17 @@
   }
  ],
  "estad": {
-  "n_tablas": 6,
-  "n_columnas": 42,
-  "n_registros": 28548,
-  "n_relaciones": 4,
+  "n_tablas": 9,
+  "n_columnas": 59,
+  "n_registros": 28660,
+  "n_relaciones": 9,
   "n_vistas": 4,
-  "n_pk": 7,
-  "n_fk": 4,
-  "n_obligatorios": 29,
-  "n_opcionales": 13,
-  "n_auto": 5,
-  "n_unicos": 5,
-  "tipos_usados": 11
+  "n_pk": 12,
+  "n_fk": 9,
+  "n_obligatorios": 43,
+  "n_opcionales": 16,
+  "n_auto": 6,
+  "n_unicos": 6,
+  "tipos_usados": 12
  }
 }

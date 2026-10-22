@@ -121,9 +121,20 @@ for r in q("""
                    'n_indices': int(nidx), 'n_relaciones': int(nrel)})
 
 # ---------------------------------------------------------------- 3. Relaciones
-rels = [{'constraint': r[0], 'desde_tabla': r[1], 'desde_campo': r[2],
-         'hacia_tabla': r[3], 'hacia_campo': r[4], 'explicacion': r[5]}
-        for r in q("SELECT restriccion, tabla_origen, campo_origen, tabla_destino, campo_destino, explicacion FROM dd_relaciones")]
+# Se prefiere la explicacion escrita en lenguaje cotidiano (dd_relaciones_texto)
+# y, si no existe, se usa la automatica generada desde information_schema.
+friendly = {}
+try:
+    for r in q("SELECT restriccion, explicacion FROM dd_relaciones_texto"):
+        friendly[r[0]] = r[1]
+except Exception:
+    pass
+
+rels = []
+for r in q("SELECT restriccion, tabla_origen, campo_origen, tabla_destino, campo_destino, explicacion FROM dd_relaciones"):
+    rels.append({'constraint': r[0], 'desde_tabla': r[1], 'desde_campo': r[2],
+                 'hacia_tabla': r[3], 'hacia_campo': r[4],
+                 'explicacion': friendly.get(r[0], r[5])})
 
 # ---------------------------------------------------------------- 4. Vistas
 vistas = []
