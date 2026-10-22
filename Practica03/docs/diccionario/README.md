@@ -19,10 +19,13 @@ Conserva siempre los **nombres exactos** de tablas y columnas y los **tipos SQL 
 | Archivo | Qué es |
 |---|---|
 | `diccionario_datos_db_test_240107.html` | **Visor interactivo.** Autocontenido: doble clic, funciona sin internet. |
+| `servidor_vivo.py` | **Visor en vivo.** Relee MySQL cada pocos segundos y refresca la página sin recargar. |
 | `generar_diccionario.py` | Lee la base y produce `diccionario.json`. Sin datos escritos a mano. |
 | `generar_html.py` | Empaqueta el JSON en el visor HTML autocontenido. |
 | `diccionario.json` | El modelo completo en formato máquina. |
 | `../../scripts/07_diccionario_datos.sql` | Crea el diccionario **dentro de MySQL** (`dd_*`, `vw_diccionario_*`, `dd_relaciones`). |
+| `../../scripts/08_tablas_faltantes.sql` | Agrega las 3 tablas que completan el modelo de e-commerce y sus bitácoras. |
+| `../../scripts/09_documentar_tablas_nuevas.sql` | Documenta esas 3 tablas y hace dinámicas las vistas y el procedimiento de conteos. |
 | `../../queries/consultas_diccionario.sql` | 10 consultas de lectura para explorarlo desde MySQL. |
 
 ---
@@ -39,28 +42,46 @@ Abre `diccionario_datos_db_test_240107.html` con doble clic.
 | Limpiar la búsqueda | `Esc` |
 | Desplegar una tabla | Clic en su encabezado |
 | Desplegar todo | Botón **Desplegar todo** |
-| Saltar a una tabla | Clic en un cuadro del **Mapa de relaciones** |
+| Ver conexiones de una tabla | Pasa el mouse sobre un nodo del **mapa neón** |
+| Saltar a una tabla | Clic en un nodo del **mapa neón** |
 | Imprimir / PDF | `Ctrl`+`P` (sale limpio, en blanco y negro) |
 
 Atajos: `/` enfoca el buscador · `Esc` limpia.
 
-### Opción B — desde MySQL
+### Opción B — visor en vivo (se actualiza solo)
+
+```powershell
+# Requiere el visor ya generado (Opción C)
+python servidor_vivo.py
+# Abre en el navegador:  http://127.0.0.1:8901
+```
+
+Cada 4 segundos vuelve a leer MySQL y refresca los conteos en pantalla **sin recargar la página**
+(usa Server-Sent Events). Abajo a la derecha aparece un panel con la última lectura, el total de
+registros y el conteo por tabla; las filas que cambian parpadean en verde.
+
+> Las credenciales **no** están en el código: se leen de `%LOCALAPPDATA%\MySQL\conexion.cnf`,
+> un archivo fuera del repositorio. Para detenerlo, `Ctrl`+`C`.
+
+### Opción C — desde MySQL
 
 ```sql
--- 1. Crear el diccionario (una sola vez; es idempotente)
+-- 1. Crear el diccionario y completar el modelo (una sola vez; es idempotente)
 mysql -u root -P 40107 -e "source scripts/07_diccionario_datos.sql"
+mysql -u root -P 40107 -e "source scripts/08_tablas_faltantes.sql"
+mysql -u root -P 40107 -e "source scripts/09_documentar_tablas_nuevas.sql"
 
 -- 2. Consultarlo
 USE db_test;
 SELECT * FROM vw_diccionario_tablas;     -- resumen por tabla
-SELECT * FROM vw_diccionario_columnas;   -- una fila por columna (42)
-SELECT * FROM dd_relaciones;             -- relaciones explicadas
+SELECT * FROM vw_diccionario_columnas;   -- una fila por columna (59)
+SELECT * FROM dd_relaciones_texto;       -- relaciones explicadas sin jerga
 SELECT * FROM dd_conteo_registros;       -- registros reales de cada tabla
 SELECT * FROM dd_tipos_sql;              -- qué significa cada tipo SQL
 CALL sp_dd_actualizar_conteos();         -- refresca los conteos
 ```
 
-### Opción C — regenerar
+### Opción D — regenerar
 
 ```powershell
 # La conexión se lee de un archivo .cnf fuera del repositorio (nunca del código)
@@ -75,16 +96,20 @@ python generar_html.py          # diccionario.json -> visor HTML
 
 | Tabla | Registros | Columnas | Qué es |
 |---|---:|---:|---|
-| `tb_logs` | 18 415 | 8 | Bitácora de auditoría |
+| `tb_logs` | 18 473 | 8 | Bitácora de auditoría |
 | `tb_products` | 5 050 | 10 | Catálogo de productos |
 | `tbd_products_categories` | 5 050 | 3 | Puente N:M producto ↔ categoría |
+| `tbd_products_users_providers` | 30 | 7 | Quién (proveedor) ofrece cada producto |
+| `tbd_users_wishlist_products` | 18 | 5 | Lista de deseos del usuario |
 | `tbc_categories` | 16 | 7 | Categorías jerárquicas |
 | `tb_categorias` | 11 | 6 | Categorías simples |
+| `tb_carts` | 6 | 5 | Carrito de compra del usuario |
 | `tb_users` | 6 | 8 | Usuarios del sistema |
-| **Total** | **28 548** | **42** | |
+| **Total** | **28 660** | **59** | |
 
-**Resumen:** 6 tablas · 42 columnas · 28 548 registros · 4 relaciones · 4 vistas ·
-7 llaves primarias · 29 campos obligatorios · 13 opcionales · 11 tipos de dato distintos.
+**Resumen:** 9 tablas · 59 columnas · 28 660 registros · 9 relaciones · 4 vistas ·
+12 llaves primarias · 9 llaves foráneas · 43 campos obligatorios · 16 opcionales ·
+12 tipos de dato distintos.
 
 ### Relaciones (todas explicadas en el visor)
 
@@ -94,6 +119,11 @@ python generar_html.py          # diccionario.json -> visor HTML
 | `tbc_categories` | `sup_id_category` | `tbc_categories.ID` | Una categoría puede depender de otra (árbol categoría / subcategoría) |
 | `tbd_products_categories` | `product_id` | `tb_products.ID` | Qué producto participa en la relación |
 | `tbd_products_categories` | `category_id` | `tbc_categories.ID` | Qué categoría se le asignó |
+| `tb_carts` | `user_ID` | `tb_users.ID` | El carrito pertenece a una persona (un carrito por usuario) |
+| `tbd_products_users_providers` | `user_ID` | `tb_users.ID` | Quien ofrece el producto debe ser un usuario real |
+| `tbd_products_users_providers` | `product_ID` | `tb_products.ID` | Lo que se ofrece debe existir en el catálogo |
+| `tbd_users_wishlist_products` | `user_ID` | `tb_users.ID` | La lista de deseos pertenece a una persona real |
+| `tbd_users_wishlist_products` | `product_ID` | `tb_products.ID` | Solo se guardan productos que existan |
 
 ### Vistas
 
