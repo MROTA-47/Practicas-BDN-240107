@@ -1,27 +1,31 @@
 # Diccionario de Datos Extendido e Interactivo — `db_test`
 
 **Alumno:** Rene David Cabrera · **Matrícula:** 240107
-**Base documentada:** `db_test` · **Local:** puerto `40107`
-**Fuente de la verdad:** la propia base (`information_schema`) — no hay datos escritos a mano.
+**Base documentada:** `db_test` · **Local:** puerto `40107` · **VPS:** puerto `40710`
+**Fuente de la verdad:** la propia base (`information_schema` + `COUNT(*)` real) — nada escrito a mano.
 
 ---
 
-## Qué es esto
+## Qué es
 
-Un diccionario de datos pensado para **personas ajenas a la tecnología** (negocio, administración,
-operaciones), que combina la precisión técnica con explicaciones en lenguaje cotidiano.
+Un diccionario de datos para **personas ajenas a la tecnología** (negocio, administración,
+operaciones) que combina precisión técnica con explicaciones en lenguaje cotidiano.
 
-Conserva siempre **los nombres exactos** de tablas y columnas y **los tipos SQL exactos**
-(`VARCHAR(255)`, `INT`, `DATETIME`, `BIT(1)`…), y añade al lado qué significan.
+Conserva siempre los **nombres exactos** de tablas y columnas y los **tipos SQL exactos**
+(`varchar(50)`, `int unsigned`, `decimal(10,2)`, `bit(1)`…), y añade al lado qué significan.
 
 ## Contenido
 
 | Archivo | Qué es |
 |---|---|
-| `diccionario_datos_db_test_240107.html` | **Visor interactivo.** Autocontenido: se abre con doble clic, funciona sin internet. |
-| `../../scripts/07_diccionario_datos.sql` | Crea el diccionario **dentro de MySQL** (tablas y vistas `dd_*` / `vw_diccionario_*`). |
-| `../../queries/consultas_diccionario.sql` | 10 consultas de lectura para explorar el diccionario desde MySQL. |
-| `diccionario.json` | Los mismos datos en formato máquina, por si se quiere reutilizar. |
+| `diccionario_datos_db_test_240107.html` | **Visor interactivo.** Autocontenido: doble clic, funciona sin internet. |
+| `generar_diccionario.py` | Lee la base y produce `diccionario.json`. Sin datos escritos a mano. |
+| `generar_html.py` | Empaqueta el JSON en el visor HTML autocontenido. |
+| `diccionario.json` | El modelo completo en formato máquina. |
+| `../../scripts/07_diccionario_datos.sql` | Crea el diccionario **dentro de MySQL** (`dd_*`, `vw_diccionario_*`, `dd_relaciones`). |
+| `../../queries/consultas_diccionario.sql` | 10 consultas de lectura para explorarlo desde MySQL. |
+
+---
 
 ## Cómo verlo
 
@@ -29,28 +33,47 @@ Conserva siempre **los nombres exactos** de tablas y columnas y **los tipos SQL 
 
 Abre `diccionario_datos_db_test_240107.html` con doble clic.
 
-- Buscador con `/` (o el cuadro de arriba): filtra por tabla o columna en vivo.
-- Cada tarjeta se despliega con animación; los KPIs cuentan tablas, registros y relaciones.
-- Clic en cualquier cuadro del **Mapa de relaciones** para saltar a su ficha.
-- Todo es imprimible: `Ctrl`+`P` sale limpio en blanco y negro.
+| Acción | Cómo |
+|---|---|
+| Buscar tabla o columna | Escribe en el cuadro o pulsa `/` (filtra en vivo) |
+| Limpiar la búsqueda | `Esc` |
+| Desplegar una tabla | Clic en su encabezado |
+| Desplegar todo | Botón **Desplegar todo** |
+| Saltar a una tabla | Clic en un cuadro del **Mapa de relaciones** |
+| Imprimir / PDF | `Ctrl`+`P` (sale limpio, en blanco y negro) |
+
+Atajos: `/` enfoca el buscador · `Esc` limpia.
 
 ### Opción B — desde MySQL
 
 ```sql
--- 1. Crear el diccionario (una sola vez)
+-- 1. Crear el diccionario (una sola vez; es idempotente)
 mysql -u root -P 40107 -e "source scripts/07_diccionario_datos.sql"
 
 -- 2. Consultarlo
 USE db_test;
-SELECT * FROM vw_diccionario_tablas;       -- resumen por tabla
-SELECT * FROM vw_diccionario_columnas;     -- una fila por columna
-SELECT * FROM dd_relaciones;               -- relaciones explicadas
-SELECT * FROM dd_conteo_registros;         -- registros reales de cada tabla
+SELECT * FROM vw_diccionario_tablas;     -- resumen por tabla
+SELECT * FROM vw_diccionario_columnas;   -- una fila por columna (42)
+SELECT * FROM dd_relaciones;             -- relaciones explicadas
+SELECT * FROM dd_conteo_registros;       -- registros reales de cada tabla
+SELECT * FROM dd_tipos_sql;              -- qué significa cada tipo SQL
+CALL sp_dd_actualizar_conteos();         -- refresca los conteos
 ```
+
+### Opción C — regenerar
+
+```powershell
+# La conexión se lee de un archivo .cnf fuera del repositorio (nunca del código)
+$env:MYSQL_DD_CNF = "$env:LOCALAPPDATA\MySQL\conexion.cnf"
+python generar_diccionario.py   # lee MySQL -> diccionario.json
+python generar_html.py          # diccionario.json -> visor HTML
+```
+
+---
 
 ## Qué se documentó (datos reales)
 
-| Tabla | Registros actuales | Columnas | Qué es |
+| Tabla | Registros | Columnas | Qué es |
 |---|---:|---:|---|
 | `tb_logs` | 18 415 | 8 | Bitácora de auditoría |
 | `tb_products` | 5 050 | 10 | Catálogo de productos |
@@ -60,39 +83,63 @@ SELECT * FROM dd_conteo_registros;         -- registros reales de cada tabla
 | `tb_users` | 6 | 8 | Usuarios del sistema |
 | **Total** | **28 548** | **42** | |
 
-Además: **4 relaciones** (llaves foráneas) y **3 vistas** (`vw_total_products_by_category`,
-`vw_trazabilidad_productos`, `vw_trazabilidad_usuarios`).
+**Resumen:** 6 tablas · 42 columnas · 28 548 registros · 4 relaciones · 4 vistas ·
+7 llaves primarias · 29 campos obligatorios · 13 opcionales · 11 tipos de dato distintos.
 
-## Convenciones visuales
+### Relaciones (todas explicadas en el visor)
+
+| Origen | Campo | Destino | Lectura |
+|---|---|---|---|
+| `tb_products` | `category` | `tb_categorias.nombre` | Cada producto pertenece a una categoría (por nombre, no por número) |
+| `tbc_categories` | `sup_id_category` | `tbc_categories.ID` | Una categoría puede depender de otra (árbol categoría / subcategoría) |
+| `tbd_products_categories` | `product_id` | `tb_products.ID` | Qué producto participa en la relación |
+| `tbd_products_categories` | `category_id` | `tbc_categories.ID` | Qué categoría se le asignó |
+
+### Vistas
+
+- `vw_total_products_by_category` — cuántos productos tiene cada categoría y cuánto vale el inventario
+- `vw_trazabilidad_productos` — quién y cuándo movió cada producto
+- `vw_trazabilidad_usuarios` — quién y cuándo movió cada usuario
+
+---
+
+## Convenciones visuales del visor
 
 | Insignia | Significado |
 |---|---|
-| 📝 Texto | `VARCHAR`, `CHAR`, `TEXT` |
-| 🔢 Número | `INT`, `BIGINT`, `TINYINT` |
-| 💰 Dinero | `DECIMAL(12,2)` y similares |
-| 📅 Fecha | `DATETIME`, `DATE`, `TIMESTAMP` |
-| ✅ Sí/No | `BIT(1)` — 1 = activo, 0 = inactivo |
-| 🏷️ Lista | `ENUM` con valores cerrados |
+| 📝 Texto | `varchar`, `char`, `text` |
+| 🔢 Número | `int`, `bigint`, `tinyint` |
+| 💰 Dinero | `decimal` con decimales (precios) |
+| 📅 Fecha | `datetime`, `date`, `timestamp` |
+| ✅ Sí/No | `bit(1)` — 1 = activo, 0 = inactivo |
+| 🏷️ Lista | `enum` con valores cerrados |
 | 🔑 Llave primaria | Identifica la fila de forma única |
+| ✨ Valor único | No admite repetidos |
 | 🔗 Llave foránea | Conecta con otra tabla |
 | Obligatorio / Opcional | Si el campo puede quedar vacío (`NULL`) |
 | Se genera solo | `AUTO_INCREMENT` o `DEFAULT CURRENT_TIMESTAMP` |
 
+---
+
 ## Cómo se generó
 
-La metadata (tipos, nulos, llaves, índices, relaciones y conteos) se extrajo con consultas a
-`information_schema` y con `COUNT(*)` real sobre cada tabla. Las descripciones de negocio se
-**infirieron** del nombre, del tipo de dato y de los registros reales de ejemplo — no había
-comentarios en la base.
+1. `scripts/07_diccionario_datos.sql` crea dentro de `db_test` cuatro tablas de apoyo
+   (`dd_tablas_descripcion`, `dd_columnas_significado`, `dd_tipos_sql`, `dd_conteo_registros`),
+   una vista de relaciones (`dd_relaciones`), dos vistas principales
+   (`vw_diccionario_tablas`, `vw_diccionario_columnas`) y el procedimiento
+   `sp_dd_actualizar_conteos` que recalcula los conteos con `COUNT(*)` real.
 
-Para refrescar los conteos cuando la base cambie:
+2. `generar_diccionario.py` lee únicamente MySQL y produce `diccionario.json`.
+   Tipos, nulos, llaves, índices, relaciones y conteos **no se escriben en el código**.
 
-```sql
-CALL sp_dd_actualizar_conteos();
-```
+3. Las descripciones de negocio se **infirieron** del nombre de la columna, su tipo de dato
+   y los registros reales — la base no traía comentarios.
+
+> Los conteos son exactos: se calculan con `COUNT(*)` sobre cada tabla, no con la estimación
+> de `information_schema.TABLE_ROWS`. Para refrescarlos: `CALL sp_dd_actualizar_conteos();`
 
 ---
 
-**Nota sobre seguridad:** `tb_users.password` guarda hashes, nunca contraseñas en claro.
-El diccionario no expone credenciales: en los ejemplos el dominio del correo se muestra
-completo solo cuando es institucional y no se incluye ninguna contraseña.
+**Seguridad:** `tb_users.password` guarda hashes, nunca contraseñas en claro.
+El diccionario no incluye credenciales y las conexiones se leen de un archivo `.cnf`
+ubicado fuera del repositorio (`%LOCALAPPDATA%\MySQL\conexion.cnf`), que está en `.gitignore`.

@@ -34,3 +34,14 @@ Thumbs.db
 # Pero SI permitir las imagenes finales de evidencia:
 !docs/img/*.png
 !docs/img/*.jpg
+
+# Credenciales y conexiones: NUNCA al repositorio (es publico)
+conexion.cnf
+*.cnf
+credenciales*.txt
+.env
+!docker/.env.example
+
+# El visor del diccionario SI se versiona
+!docs/diccionario/*.html
+!docs/diccionario/*.json

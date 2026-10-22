@@ -6,44 +6,38 @@
 <title>Diccionario de Datos - db_test - 240107</title>
 <style>
 :root{
-  --bg:#0b1020; --bg2:#111834; --card:#151d3b; --card2:#1b2549;
-  --line:#26305c; --txt:#e8ecff; --dim:#9aa6d4; --accent:#5b8cff;
-  --accent2:#22d3ee; --ok:#34d399; --warn:#fbbf24; --pk:#f472b6;
+  --bg:#0b1020;--bg2:#111834;--card:#151d3b;--card2:#1b2549;--line:#26305c;
+  --txt:#e8ecff;--dim:#9aa6d4;--accent:#5b8cff;--accent2:#22d3ee;
+  --ok:#34d399;--warn:#fbbf24;--pk:#f472b6;
   --mono:"Cascadia Mono","Consolas","SF Mono",monospace;
   --sans:"Segoe UI",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:radial-gradient(1200px 600px at 15% -10%,#1b2a5c 0%,transparent 60%),var(--bg);
-  color:var(--txt);font-family:var(--sans);line-height:1.55;min-height:100vh}
-a{color:var(--accent2)}
+body{background:radial-gradient(1200px 600px at 15% -10%,#1b2a5c 0,transparent 60%),var(--bg);
+  color:var(--txt);font-family:var(--sans);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 90px}
 
-/* ---------- Encabezado ---------- */
 header.hero{background:linear-gradient(135deg,#1b2550,#0f1730 70%);border:1px solid var(--line);
-  border-radius:18px;padding:30px 32px;position:relative;overflow:hidden;
-  animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
-header.hero::after{content:"";position:absolute;inset:0;
-  background:radial-gradient(600px 200px at 90% 0%,rgba(34,211,238,.18),transparent 70%);pointer-events:none}
+  border-radius:18px;padding:30px 32px;position:relative;overflow:hidden;animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
+header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(600px 200px at 90% 0,rgba(34,211,238,.18),transparent 70%)}
 h1{margin:0 0 6px;font-size:1.95rem;letter-spacing:-.02em}
-.sub{color:var(--dim);font-size:.98rem;max-width:760px}
+.sub{color:var(--dim);font-size:.98rem;max-width:780px}
 .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;
-  padding:6px 14px;font-size:.82rem;color:var(--dim)}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.82rem;color:var(--dim)}
 .chip b{color:var(--txt);font-weight:600}
 .chip.hl{border-color:rgba(91,140,255,.55);background:rgba(91,140,255,.14);color:#cfdcff}
 
-/* ---------- KPIs ---------- */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px;margin:22px 0 26px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 26px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
   animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both;transition:transform .22s,border-color .22s,box-shadow .22s}
 .kpi:hover{transform:translateY(-3px);border-color:rgba(91,140,255,.6);box-shadow:0 12px 30px -14px rgba(91,140,255,.7)}
-.kpi .n{font-size:1.65rem;font-weight:700;font-family:var(--mono);letter-spacing:-.02em}
-.kpi .l{color:var(--dim);font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
-.kpi.b .n{color:var(--accent2)} .kpi.g .n{color:var(--ok)} .kpi.y .n{color:var(--warn)} .kpi.p .n{color:var(--pk)}
+.kpi .n{font-size:1.6rem;font-weight:700;font-family:var(--mono);letter-spacing:-.02em}
+.kpi .l{color:var(--dim);font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;margin-top:2px}
+.kpi.b .n{color:var(--accent2)}.kpi.g .n{color:var(--ok)}.kpi.y .n{color:var(--warn)}.kpi.p .n{color:var(--pk)}
 
-/* ---------- Buscador ---------- */
-.tools{position:sticky;top:0;z-index:30;background:rgba(11,16,32,.86);backdrop-filter:blur(12px);
+.tools{position:sticky;top:0;z-index:30;background:rgba(11,16,32,.88);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);margin:0 -20px 20px;padding:14px 20px}
 .searchbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
   border-radius:12px;padding:10px 14px;transition:border-color .2s,box-shadow .2s}
@@ -52,31 +46,33 @@ h1{margin:0 0 6px;font-size:1.95rem;letter-spacing:-.02em}
 .searchbox input::placeholder{color:#6b78ad}
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:.82rem;color:var(--dim);align-items:center}
 .tag{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 9px;white-space:nowrap}
+.btns{display:flex;gap:8px;margin-left:auto}
+.btn{background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:3px 11px;
+  font-size:.82rem;cursor:pointer;font-family:var(--sans);transition:border-color .2s,color .2s}
+.btn:hover{border-color:var(--accent);color:var(--txt)}
 
-/* ---------- Tarjetas de tabla ---------- */
-.tablecard{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;
-  overflow:hidden;animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both;transition:border-color .25s,box-shadow .25s}
+.tablecard{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden;
+  animation:fadeUp .55s cubic-bezier(.2,.8,.2,1) both;transition:border-color .25s,box-shadow .25s}
 .tablecard:hover{border-color:rgba(91,140,255,.4)}
 .tablecard.open{border-color:rgba(91,140,255,.65);box-shadow:0 20px 50px -30px rgba(91,140,255,.9)}
-.thead{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;cursor:pointer;user-select:none;
-  transition:background .2s}
+.thead{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;cursor:pointer;user-select:none;transition:background .2s}
 .thead:hover{background:var(--card2)}
-.thead .caret{color:var(--dim);font-size:.85rem;margin-top:6px;transition:transform .3s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
+.caret{color:var(--dim);font-size:.85rem;margin-top:6px;transition:transform .3s cubic-bezier(.2,.8,.2,1);flex:0 0 auto}
 .tablecard.open .caret{transform:rotate(90deg);color:var(--accent)}
 .tmain{flex:1;min-width:0}
 .tname{font-family:var(--mono);font-size:1.12rem;color:#fff;font-weight:600;word-break:break-all}
 .tname .paren{color:var(--accent2);font-family:var(--sans);font-size:.95rem;font-weight:400}
-.tdesc{color:var(--dim);font-size:.9rem;margin-top:4px;max-width:820px}
+.tdesc{color:var(--dim);font-size:.9rem;margin-top:4px;max-width:840px}
 .counts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.pill{font-size:.76rem;border-radius:999px;padding:3px 11px;border:1px solid var(--line);
-  background:var(--bg2);color:var(--dim);font-family:var(--mono)}
+.pill{font-size:.76rem;border-radius:999px;padding:3px 11px;border:1px solid var(--line);background:var(--bg2);
+  color:var(--dim);font-family:var(--mono)}
 .pill.rows{border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.12);color:#8ff0cd}
 .pill.cols{border-color:rgba(91,140,255,.45);background:rgba(91,140,255,.12);color:#c3d3ff}
 .pill.eng{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#ffe1a1}
+.pill.rel{border-color:rgba(244,114,182,.45);background:rgba(244,114,182,.12);color:#ffc2e2}
 
-/* ---------- Cuerpo ---------- */
-.tbody{max-height:0;overflow:hidden;transition:max-height .48s cubic-bezier(.2,.8,.2,1)}
-.tablecard.open .tbody{max-height:6200px}
+.tbody{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1)}
+.tablecard.open .tbody{max-height:8000px}
 .tbody-inner{padding:4px 20px 22px;border-top:1px solid var(--line)}
 .sect{margin-top:18px}
 .sect h4{margin:0 0 10px;font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);
@@ -84,7 +80,7 @@ h1{margin:0 0 6px;font-size:1.95rem;letter-spacing:-.02em}
 .sect h4::after{content:"";flex:1;height:1px;background:var(--line)}
 
 .col{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;background:var(--bg2);
-  transition:transform .2s,border-color .2s,background .2s}
+  transition:transform .2s,border-color .2s,background .2s,opacity .25s}
 .col:hover{transform:translateX(4px);border-color:rgba(91,140,255,.6);background:var(--card2)}
 .col-top{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:6px}
 .cname{font-family:var(--mono);font-size:1rem;color:#fff;font-weight:600}
@@ -93,40 +89,46 @@ h1{margin:0 0 6px;font-size:1.95rem;letter-spacing:-.02em}
 .badge{font-size:.74rem;border-radius:6px;padding:1px 8px;border:1px solid var(--line);background:var(--card);color:var(--dim)}
 .badge.pk{border-color:rgba(251,191,36,.55);background:rgba(251,191,36,.14);color:#ffe1a1;font-weight:600}
 .badge.req{border-color:rgba(244,114,182,.5);background:rgba(244,114,182,.12);color:#ffc2e2}
-.badge.opt{border-color:var(--line);color:var(--dim)}
 .badge.fk{border-color:rgba(91,140,255,.6);background:rgba(91,140,255,.15);color:#c9d8ff;font-family:var(--mono)}
 .badge.ai{border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.12);color:#9df3d6}
+.badge.uni{border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1);color:#a9ecff}
 .meaning{font-size:.94rem;color:#eef2ff}
 .meaning b{color:#fff}
 .detail{font-size:.86rem;color:var(--dim);margin-top:3px}
-.ex{margin-top:7px;font-size:.82rem;color:var(--dim)}
+.ex{margin-top:7px;font-size:.8rem;color:#7d89bb}
 .ex code{font-family:var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;
   padding:2px 7px;color:#bfe9ff}
 
-/* ---------- Relaciones ---------- */
-.rel{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);
-  border-radius:10px;padding:12px 14px;margin-bottom:10px;transition:transform .2s,border-color .2s}
+.rel{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+  padding:12px 14px;margin-bottom:10px;transition:transform .2s,border-color .2s}
 .rel:hover{transform:translateX(4px);border-left-color:var(--accent2)}
 .rel code{font-family:var(--mono);color:#ffe1a1;background:var(--bg);border-radius:5px;padding:1px 6px;border:1px solid var(--line)}
 .rel .arrow{color:var(--accent2);font-weight:700;padding:0 6px}
 .relexp{color:var(--dim);font-size:.88rem;margin-top:5px}
 .relexp b{color:#dfe6ff}
+.relexp code{color:#bfe9ff}
 
-/* ---------- Diagrama ---------- */
-.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:6px}
-.node{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;
-  cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative}
+.diagram{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px;margin-top:6px}
+.node{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;
+  transition:transform .22s,border-color .22s,box-shadow .22s}
 .node:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(91,140,255,.9)}
-.node .nn{font-family:var(--mono);color:#fff;font-weight:600;font-size:.95rem}
+.node .nn{font-family:var(--mono);color:#fff;font-weight:600;font-size:.95rem;word-break:break-all}
 .node .nd{color:var(--dim);font-size:.8rem;margin-top:4px}
 .node .nr{font-family:var(--mono);font-size:.74rem;color:var(--ok);margin-top:8px}
 .node.hub{border-color:rgba(34,211,238,.6);background:linear-gradient(160deg,rgba(34,211,238,.12),var(--bg2))}
 
-/* ---------- Pie ---------- */
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.tipo{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 13px;display:flex;gap:11px;
+  transition:transform .2s,border-color .2s}
+.tipo:hover{transform:translateY(-2px);border-color:rgba(91,140,255,.5)}
+.tipo .em{font-size:1.25rem;line-height:1}
+.tipo .tt{font-family:var(--mono);color:#fff;font-size:.88rem}
+.tipo .te{color:var(--dim);font-size:.8rem;margin-top:2px}
+
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim);font-size:.83rem}
 .back{position:fixed;right:22px;bottom:22px;background:var(--accent);color:#06122e;border:0;border-radius:12px;
-  padding:11px 16px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;
-  transition:opacity .3s,transform .3s;box-shadow:0 14px 34px -14px rgba(91,140,255,.95);font-family:var(--sans)}
+  padding:11px 16px;font-weight:700;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  box-shadow:0 14px 34px -14px rgba(91,140,255,.95);font-family:var(--sans)}
 .back.show{opacity:1;pointer-events:auto}
 .back:hover{transform:translateY(-3px)}
 .empty{text-align:center;color:var(--dim);padding:40px 0;display:none}
@@ -134,20 +136,28 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{body{background:#fff;color:#000}.tools,.back{display:none}
-  .tbody{max-height:none!important}.tablecard{border-color:#999;break-inside:avoid}
-  .kpi,.chip,.col,.rel,.node{border-color:#bbb;background:#fafafa;color:#000}
-  .cname,.tname,.kpi .n{color:#000}}
+@media print{
+  body{background:#fff;color:#000}
+  .tools,.back{display:none}
+  .tbody{max-height:none!important}
+  .tablecard{break-inside:avoid;border-color:#999}
+  .kpi,.chip,.col,.rel,.node,.tipo,.tag,.pill{background:#fafafa;border-color:#bbb;color:#000}
+  .cname,.tname,.kpi .n,.tipo .tt,.node .nn{color:#000}
+  .ctype{color:#055;border-color:#7aa}
+  .meaning b,.relexp b{color:#000}
+  .wrap{max-width:none}
+  header.hero,header.hero::after{background:#fff}
+  h1,.sub{color:#000}
+}
 @media (max-width:620px){h1{font-size:1.5rem}.wrap{padding:18px 14px 80px}.thead{gap:10px;padding:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header class="hero">
     <h1>Diccionario de Datos Extendido</h1>
     <div class="sub">Explicacion de cada tabla y columna de la base <b>db_test</b> en lenguaje sencillo,
-      conservando los nombres y tipos tecnicos exactos. Pensado para personal de negocio y administracion.</div>
+      conservando los nombres y tipos tecnicos exactos. Pensado para personal de negocio, administracion y operaciones.</div>
     <div class="meta" id="meta"></div>
   </header>
 
@@ -156,21 +166,23 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
   <div class="tools">
     <div class="searchbox">
       <span>&#128269;</span>
-      <input id="q" type="search" placeholder="Buscar tabla o columna... (ej. precio, usuario, stock, tb_logs)" autocomplete="off">
+      <input id="q" type="search" autocomplete="off"
+             placeholder="Buscar tabla o columna... (ej. precio, usuario, stock, tb_logs, dinero)">
       <span class="pill" id="hits"></span>
     </div>
     <div class="legend">
-      <span>Etiquetas:</span>
-      <span class="tag">&#128221; Texto</span>
-      <span class="tag">&#128290; Numero</span>
-      <span class="tag">&#128176; Dinero</span>
-      <span class="tag">&#128197; Fecha</span>
-      <span class="tag">&#9989; Si/No</span>
-      <span class="tag">&#127991;&#65039; Lista</span>
+      <span>Como leer:</span>
+      <span class="tag">&#128221; Texto</span><span class="tag">&#128290; Numero</span>
+      <span class="tag">&#128176; Dinero</span><span class="tag">&#128197; Fecha</span>
+      <span class="tag">&#9989; Si/No</span><span class="tag">&#127991;&#65039; Lista</span>
       <span class="tag" style="border-color:rgba(251,191,36,.55)">&#128273; Llave primaria</span>
       <span class="tag" style="border-color:rgba(244,114,182,.5)">Obligatorio</span>
       <span class="tag">Opcional</span>
       <span class="tag" style="border-color:rgba(91,140,255,.6)">&#128279; Llave foranea</span>
+      <span class="btns">
+        <button class="btn" id="expand">Desplegar todo</button>
+        <button class="btn" id="collapse">Colapsar todo</button>
+      </span>
     </div>
   </div>
 
@@ -179,8 +191,7 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   <div class="sect" style="margin-top:34px">
     <h4>Mapa de relaciones</h4>
-    <p class="sub" style="margin-top:0">Cada cuadro es una tabla. Haz clic para ir a su ficha.
-       Las lineas punteadas indican como se conectan mediante sus llaves.</p>
+    <div class="sub" style="margin-bottom:12px">Cada cuadro es una tabla. Haz clic para ir a su ficha completa.</div>
     <div class="diagram" id="diagram"></div>
   </div>
 
@@ -191,1241 +202,115 @@ footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:v
 
   <div class="sect" style="margin-top:30px">
     <h4>Vistas (consultas guardadas)</h4>
-    <p class="sub" style="margin-top:0">Una vista no guarda datos: es una consulta con nombre que se ejecuta al momento.
-       Aqui se explica que devuelve cada una.</p>
+    <div class="sub" style="margin-bottom:12px">Una vista no guarda datos: es una consulta con nombre que se ejecuta
+      al momento. Aqui se explica que devuelve cada una.</div>
     <div id="vistas"></div>
   </div>
 
+  <div class="sect" style="margin-top:30px">
+    <h4>Tipos de dato usados en esta base</h4>
+    <div class="tipos" id="tipos"></div>
+  </div>
+
   <footer>
-    Generado a partir de la metadata real de MySQL (<span id="fmeta"></span>).
-    Los conteos de registros, tipos y llaves provienen de <b>information_schema</b> y de la propia base,
-    no son estimaciones escritas a mano.
+    Generado el <span id="fgen"></span> a partir de la metadata real de <span id="fsrv"></span>
+    (<code>information_schema</code> y conteos <code>COUNT(*)</code> sobre cada tabla).
+    No son estimaciones escritas a mano.
   </footer>
 </div>
 <button class="back" id="back">&#8593; Volver arriba</button>
 
 <script>
-const DATA = {
- "base": "db_test",
- "alumno": "Rene David Cabrera",
- "matricula": "240107",
- "servidor": "MySQL 8.0.46 local, puerto 40107",
- "tablas": [
-  {
-   "nombre": "tb_categorias",
-   "titulo": "Catalogo simple de categorias",
-   "resumen": "Tabla basica de categorias usada por los productos. Su campo nombre es la llave con la que tb_products.category se conecta. Es la version sencilla del catalogo de categorias.",
-   "filas": 11,
-   "columnas": [
-    {
-     "nombre": "id",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "auto_increment",
-     "significado": "Identificador de la categoria",
-     "detalle": "Numero unico generado por MySQL.",
-     "ejemplo": "1 | 2 | 3",
-     "fk": null
-    },
-    {
-     "nombre": "nombre",
-     "tipo": "varchar(50)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "UNI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Nombre de la categoria",
-     "detalle": "Es unico y sirve de enlace con tb_products.category. Ejemplos reales: Oficina y Papeleria, Alimentos y Bebidas.",
-     "ejemplo": "Ropa y Moda | Hogar y Cocina | Deportes y Exterior",
-     "fk": null
-    },
-    {
-     "nombre": "descripcion",
-     "tipo": "varchar(255)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Explicacion de la categoria",
-     "detalle": "Texto libre que aclara que productos entran aqui.",
-     "ejemplo": "Prendas de vestir, calzado y accesorio | Aparatos del hogar, cocina y limpieza | Articulos deportivos y actividades al ",
-     "fk": null
-    },
-    {
-     "nombre": "activo",
-     "tipo": "bit(1)",
-     "emoji": "✅",
-     "etiqueta": "Si/No",
-     "nulo": true,
-     "llave": "",
-     "default": "b'1'",
-     "extra": "",
-     "significado": "Categoria habilitada",
-     "detalle": "1 = visible y usable, 0 = oculta.",
-     "ejemplo": "1 / 0",
-     "fk": null
-    },
-    {
-     "nombre": "creation_date",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED",
-     "significado": "Fecha de creacion",
-     "detalle": "Automatica al insertar.",
-     "ejemplo": "2026-10-01 12:53:12 | 2026-10-01 12:53:12 | 2026-10-01 12:53:12",
-     "fk": null
-    },
-    {
-     "nombre": "last_update",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "on update CURRENT_TIMESTAMP",
-     "significado": "Ultima actualizacion",
-     "detalle": "Automatica en cada cambio.",
-     "ejemplo": "(vacio)",
-     "fk": null
-    }
-   ],
-   "indices": [
-    {
-     "nombre": "PRIMARY",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "id"
-     ]
-    },
-    {
-     "nombre": "uq_categorias_nombre",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "nombre"
-     ]
-    }
-   ],
-   "motor": "InnoDB",
-   "fks": []
-  },
-  {
-   "nombre": "tb_logs",
-   "titulo": "Bitacora de auditoria del sistema",
-   "resumen": "Registra automaticamente cada movimiento de las tablas principales: creaciones, cambios y borrados. Es la tabla con mas informacion del sistema y la que usan las vistas de trazabilidad.",
-   "filas": 18415,
-   "columnas": [
-    {
-     "nombre": "id",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "auto_increment",
-     "significado": "Identificador del evento",
-     "detalle": "Numero unico del registro de bitacora.",
-     "ejemplo": "1 | 2 | 3",
-     "fk": null
-    },
-    {
-     "nombre": "table_name",
-     "tipo": "varchar(50)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "MUL",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Tabla afectada",
-     "detalle": "Nombre de la tabla donde ocurrio el movimiento. Valores reales: tb_products, tbd_products_categories, tb_users.",
-     "ejemplo": "tb_users | tb_users | tb_users",
-     "fk": null
-    },
-    {
-     "nombre": "table_operation",
-     "tipo": "varchar(20)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Tipo de movimiento",
-     "detalle": "Create = se agrego, Update = se modifico, Delete = se borro. Son los 3 valores reales.",
-     "ejemplo": "Create | Create | Delete",
-     "fk": null
-    },
-    {
-     "nombre": "db_user",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Usuario que hizo el movimiento",
-     "detalle": "Cuenta de MySQL que ejecuto la accion. Ejemplos reales: root@localhost, rene.cabrera@localhost.",
-     "ejemplo": "root@localhost | rene.cabrera@localhost | root@localhost",
-     "fk": null
-    },
-    {
-     "nombre": "entity_id",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": true,
-     "llave": "MUL",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "ID del registro afectado",
-     "detalle": "Numero del renglon que se modifico en la tabla origen. Permite rastrear cual fue.",
-     "ejemplo": "1 | 2 | 2",
-     "fk": null
-    },
-    {
-     "nombre": "operation_description",
-     "tipo": "text",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Descripcion del cambio",
-     "detalle": "Texto que explica que paso. Ejemplo real: \"Usuario creado. ID=1, email=240107@..., nick=Rene David Cabrera\".",
-     "ejemplo": "Usuario creado. ID=1, email=240107@utx | Usuario creado. ID=2, email=prueba_ok@ | Usuario eliminado. ID=2, email=prueba_",
-     "fk": null
-    },
-    {
-     "nombre": "operation_date",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED",
-     "significado": "Fecha y hora exacta",
-     "detalle": "Momento en que se hizo el movimiento.",
-     "ejemplo": "2026-09-17 11:39:32 | 2026-09-29 06:37:44 | 2026-09-29 06:37:50",
-     "fk": null
-    },
-    {
-     "nombre": "operation_status",
-     "tipo": "bit(1)",
-     "emoji": "✅",
-     "etiqueta": "Si/No",
-     "nulo": true,
-     "llave": "",
-     "default": "b'1'",
-     "extra": "",
-     "significado": "Resultado del movimiento",
-     "detalle": "1 = exitoso, 0 = con error.",
-     "ejemplo": "1 / 0",
-     "fk": null
-    }
-   ],
-   "indices": [
-    {
-     "nombre": "idx_logs_entity",
-     "unico": false,
-     "tipo": "BTREE",
-     "columnas": [
-      "entity_id"
-     ]
-    },
-    {
-     "nombre": "idx_logs_trazabilidad",
-     "unico": false,
-     "tipo": "BTREE",
-     "columnas": [
-      "table_name",
-      "table_operation",
-      "db_user"
-     ]
-    },
-    {
-     "nombre": "PRIMARY",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "id"
-     ]
-    }
-   ],
-   "motor": "InnoDB",
-   "fks": []
-  },
-  {
-   "nombre": "tb_products",
-   "titulo": "Catalogo de productos en venta",
-   "resumen": "Lista todos los articulos del inventario con su precio, existencias y la categoria a la que pertenecen. Es la tabla mas consultada por el sistema.",
-   "filas": 5050,
-   "columnas": [
-    {
-     "nombre": "ID",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "auto_increment",
-     "significado": "Identificador del producto",
-     "detalle": "Numero unico generado por MySQL.",
-     "ejemplo": "1 | 2 | 3",
-     "fk": null
-    },
-    {
-     "nombre": "sku",
-     "tipo": "varchar(20)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "UNI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Codigo de inventario (SKU)",
-     "detalle": "Clave comercial unica del articulo. Ejemplo real: PROD-001.",
-     "ejemplo": "PROD-001 | PROD-002 | PROD-003",
-     "fk": null
-    },
-    {
-     "nombre": "name",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Nombre comercial del producto",
-     "detalle": "Lo que ve el comprador. Ejemplo real: Boligrafo azul Pilot.",
-     "ejemplo": "Boligrafo azul Pilot | Boligrafo rojo Bic | Lapiz grafito No.2",
-     "fk": null
-    },
-    {
-     "nombre": "description",
-     "tipo": "varchar(255)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Descripcion corta del articulo",
-     "detalle": "Detalle breve, por ejemplo el color o la medida.",
-     "ejemplo": "Tinta azul 0.7mm | Tinta roja 0.7mm | Madera prensada",
-     "fk": null
-    },
-    {
-     "nombre": "category",
-     "tipo": "varchar(50)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "MUL",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Categoria del producto",
-     "detalle": "Texto con el nombre de la categoria. Se conecta con tb_categorias.nombre. Se conecta con tb_categorias.nombre.",
-     "ejemplo": "Papeleria | Papeleria | Papeleria",
-     "fk": "tb_categorias.nombre"
-    },
-    {
-     "nombre": "price",
-     "tipo": "decimal(10,2)",
-     "emoji": "💰",
-     "etiqueta": "Dinero",
-     "nulo": false,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Precio unitario",
-     "detalle": "Monto en pesos con dos decimales. No acepta negativos (regla de la practica).",
-     "ejemplo": "16.90 | 18.50 | 12.00",
-     "fk": null
-    },
-    {
-     "nombre": "stock",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "",
-     "default": "0",
-     "extra": "",
-     "significado": "Existencia en almacen",
-     "detalle": "Cuantas piezas hay disponibles. Si llega a 0, el evento lo desactiva solo.",
-     "ejemplo": "120 | 95 | 200",
-     "fk": null
-    },
-    {
-     "nombre": "status",
-     "tipo": "bit(1)",
-     "emoji": "✅",
-     "etiqueta": "Si/No",
-     "nulo": true,
-     "llave": "",
-     "default": "b'1'",
-     "extra": "",
-     "significado": "Producto activo o dado de baja",
-     "detalle": "1 = en venta, 0 = retirado del catalogo.",
-     "ejemplo": "1 / 0",
-     "fk": null
-    },
-    {
-     "nombre": "creation_date",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED",
-     "significado": "Fecha de alta del producto",
-     "detalle": "Automatica al insertar.",
-     "ejemplo": "2026-09-29 08:02:18 | 2026-09-29 08:02:18 | 2026-09-29 08:02:18",
-     "fk": null
-    },
-    {
-     "nombre": "last_update",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Ultima modificacion",
-     "detalle": "Automatica en cada cambio. Ejemplo: cuando se ajusta el stock.",
-     "ejemplo": "2026-09-29 08:02:18",
-     "fk": null
-    }
-   ],
-   "indices": [
-    {
-     "nombre": "idx_category",
-     "unico": false,
-     "tipo": "BTREE",
-     "columnas": [
-      "category"
-     ]
-    },
-    {
-     "nombre": "PRIMARY",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "ID"
-     ]
-    },
-    {
-     "nombre": "sku",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "sku"
-     ]
-    }
-   ],
-   "motor": "InnoDB",
-   "fks": [
-    {
-     "table": "tb_products",
-     "column": "category",
-     "ref_table": "tb_categorias",
-     "ref_column": "nombre",
-     "constraint": "fk_productos_categoria"
-    }
-   ]
-  },
-  {
-   "nombre": "tb_users",
-   "titulo": "Registro de usuarios con acceso al sistema",
-   "resumen": "Guarda a cada persona que puede entrar a la plataforma: alumnos, docentes y administradores. El correo y el apodo funcionan como identificadores visibles.",
-   "filas": 6,
-   "columnas": [
-    {
-     "nombre": "ID",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "auto_increment",
-     "significado": "Identificador del usuario",
-     "detalle": "Numero entero que MySQL asigna solo y nunca se repite. Nadie lo escribe a mano.",
-     "ejemplo": "1 | 4 | 5",
-     "fk": null
-    },
-    {
-     "nombre": "email",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "UNI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Correo electronico de la cuenta",
-     "detalle": "Es unico: no pueden existir dos usuarios con el mismo correo.",
-     "ejemplo": "240107@utxicotepec.edu.mx | 240904@utxicotepec.edu.mx | 240023@utxicotepec.edu.mx",
-     "fk": null
-    },
-    {
-     "nombre": "nick",
-     "tipo": "varchar(50)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "UNI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Nombre visible o apodo",
-     "detalle": "Como se muestra el usuario en el sistema. Solo la matricula del alumno (ej. 240107).",
-     "ejemplo": "Rene David Cabrera | Alfonso Garcia | Carlos Samuel",
-     "fk": null
-    },
-    {
-     "nombre": "password",
-     "tipo": "varchar(255)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Contrasena cifrada",
-     "detalle": "Se guarda como hash MD5, nunca en texto plano. Por eso se ve como un codigo de 32 letras.",
-     "ejemplo": "81dc9bdb52d04dc20036dbd8313ed055 | 948f65d026ea0d86f4ef50b66176e9be | aeb0012d9f67ebb5421934033df4b342",
-     "fk": null
-    },
-    {
-     "nombre": "creation_date",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED",
-     "significado": "Fecha y hora de alta",
-     "detalle": "Se llena automaticamente al crear la cuenta.",
-     "ejemplo": "2026-09-17 11:39:32 | 2026-10-01 13:06:44 | 2026-10-01 13:06:44",
-     "fk": null
-    },
-    {
-     "nombre": "last_update",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Fecha y hora del ultimo cambio",
-     "detalle": "Se actualiza sola cada vez que se modifica la fila. Queda vacia si nunca se toco.",
-     "ejemplo": "(vacio)",
-     "fk": null
-    },
-    {
-     "nombre": "last_login",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Fecha y hora del ultimo acceso",
-     "detalle": "Se llena cuando el usuario inicia sesion. Vacia en cuentas que jamas entraron.",
-     "ejemplo": "(vacio)",
-     "fk": null
-    },
-    {
-     "nombre": "status",
-     "tipo": "bit(1)",
-     "emoji": "✅",
-     "etiqueta": "Si/No",
-     "nulo": true,
-     "llave": "",
-     "default": "b'1'",
-     "extra": "",
-     "significado": "Cuenta activa o desactivada",
-     "detalle": "1 = activa, 0 = dada de baja. Se usa el borrado logico en lugar de borrar la fila.",
-     "ejemplo": "1 / 0",
-     "fk": null
-    }
-   ],
-   "indices": [
-    {
-     "nombre": "email",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "email"
-     ]
-    },
-    {
-     "nombre": "nick",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "nick"
-     ]
-    },
-    {
-     "nombre": "PRIMARY",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "ID"
-     ]
-    }
-   ],
-   "motor": "InnoDB",
-   "fks": []
-  },
-  {
-   "nombre": "tbc_categories",
-   "titulo": "Categorias jerarquicas (categoria y subcategoria)",
-   "resumen": "Catalogo avanzado de categorias que se puede organizar en arbol: una categoria puede depender de otra. Por ejemplo, Audifonos depende de Electronica. Se relaciona con los productos mediante la tabla puente.",
-   "filas": 16,
-   "columnas": [
-    {
-     "nombre": "ID",
-     "tipo": "int unsigned",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "auto_increment",
-     "significado": "Identificador de la categoria",
-     "detalle": "Numero unico. Ejemplo real: 1 = Electronica.",
-     "ejemplo": "1 | 2 | 3",
-     "fk": null
-    },
-    {
-     "nombre": "name",
-     "tipo": "varchar(120)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "UNI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Nombre de la categoria",
-     "detalle": "Unico en todo el catalogo. Ejemplos reales: Oficina, Zapatos, Cables y Carga.",
-     "ejemplo": "Electronica | Hogar y Cocina | Oficina",
-     "fk": null
-    },
-    {
-     "nombre": "description",
-     "tipo": "text",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Descripcion de la categoria",
-     "detalle": "Texto amplio que detalla el contenido.",
-     "ejemplo": "Aparatos y dispositivos electronicos | Muebles, cocina y limpieza del hogar | Articulos de oficina y papeleria",
-     "fk": null
-    },
-    {
-     "nombre": "sup_id_category",
-     "tipo": "int unsigned",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": true,
-     "llave": "MUL",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Categoria superior (padre)",
-     "detalle": "Apunta a la categoria de la que depende. Vacio = es categoria principal. Ejemplo: ID 6 (Audifonos) depende del ID 1 (Electronica). Se conecta con tbc_categories.ID.",
-     "ejemplo": "(vacio)",
-     "fk": "tbc_categories.ID"
-    },
-    {
-     "nombre": "status",
-     "tipo": "bit(1)",
-     "emoji": "✅",
-     "etiqueta": "Si/No",
-     "nulo": false,
-     "llave": "",
-     "default": "b'1'",
-     "extra": "",
-     "significado": "Categoria activa",
-     "detalle": "1 = activa, 0 = deshabilitada.",
-     "ejemplo": "1 / 0",
-     "fk": null
-    },
-    {
-     "nombre": "creation_date",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED",
-     "significado": "Fecha de creacion",
-     "detalle": "Automatica al insertar.",
-     "ejemplo": "2026-10-01 20:45:44 | 2026-10-01 20:45:44 | 2026-10-01 20:45:44",
-     "fk": null
-    },
-    {
-     "nombre": "last_update",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
-     "significado": "Ultima actualizacion",
-     "detalle": "Automatica en cada cambio.",
-     "ejemplo": "2026-10-01 20:45:44 | 2026-10-01 20:45:44 | 2026-10-01 20:45:44",
-     "fk": null
-    }
-   ],
-   "indices": [
-    {
-     "nombre": "fk_superior_category",
-     "unico": false,
-     "tipo": "BTREE",
-     "columnas": [
-      "sup_id_category"
-     ]
-    },
-    {
-     "nombre": "name",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "name"
-     ]
-    },
-    {
-     "nombre": "PRIMARY",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "ID"
-     ]
-    }
-   ],
-   "motor": "InnoDB",
-   "fks": [
-    {
-     "table": "tbc_categories",
-     "column": "sup_id_category",
-     "ref_table": "tbc_categories",
-     "ref_column": "ID",
-     "constraint": "fk_superior_category"
-    }
-   ]
-  },
-  {
-   "nombre": "tbd_products_categories",
-   "titulo": "Puente producto - categoria (relacion muchos a muchos)",
-   "resumen": "Es la tabla que resuelve la relacion N:M: un producto puede estar en varias categorias y una categoria puede tener varios productos. No describe nada por si sola, solo conecta las dos tablas. Es la tabla central de la Practica 03.",
-   "filas": 5050,
-   "columnas": [
-    {
-     "nombre": "product_id",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Producto relacionado",
-     "detalle": "Apunta a tb_products.ID. Se conecta con tb_products.ID.",
-     "ejemplo": "1 | 2 | 3",
-     "fk": "tb_products.ID"
-    },
-    {
-     "nombre": "category_id",
-     "tipo": "int unsigned",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "PRI",
-     "default": "~NULL~",
-     "extra": "",
-     "significado": "Categoria relacionada",
-     "detalle": "Apunta a tbc_categories.ID. Se conecta con tbc_categories.ID.",
-     "ejemplo": "2 | 3 | 4",
-     "fk": "tbc_categories.ID"
-    },
-    {
-     "nombre": "assigned_at",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": false,
-     "llave": "",
-     "default": "CURRENT_TIMESTAMP",
-     "extra": "DEFAULT_GENERATED",
-     "significado": "Fecha en que se hizo la asignacion",
-     "detalle": "Registra cuando se vinculo el producto con la categoria.",
-     "ejemplo": "2026-10-19 01:37:22 | 2026-10-19 01:37:22 | 2026-10-19 01:37:22",
-     "fk": null
-    }
-   ],
-   "indices": [
-    {
-     "nombre": "idx_tbd_category",
-     "unico": false,
-     "tipo": "BTREE",
-     "columnas": [
-      "category_id"
-     ]
-    },
-    {
-     "nombre": "idx_tbd_product",
-     "unico": false,
-     "tipo": "BTREE",
-     "columnas": [
-      "product_id"
-     ]
-    },
-    {
-     "nombre": "PRIMARY",
-     "unico": true,
-     "tipo": "BTREE",
-     "columnas": [
-      "product_id",
-      "category_id"
-     ]
-    }
-   ],
-   "motor": "InnoDB",
-   "fks": [
-    {
-     "table": "tbd_products_categories",
-     "column": "category_id",
-     "ref_table": "tbc_categories",
-     "ref_column": "ID",
-     "constraint": "fk_tbd_category"
-    },
-    {
-     "table": "tbd_products_categories",
-     "column": "product_id",
-     "ref_table": "tb_products",
-     "ref_column": "ID",
-     "constraint": "fk_tbd_product"
-    }
-   ]
-  }
- ],
- "vistas": [
-  {
-   "nombre": "vw_total_products_by_category",
-   "titulo": "Conteo de productos por categoria",
-   "resumen": "Responde a una sola pregunta: cuantos productos tiene cada categoria y cuanto vale ese inventario. Muestra tambien las categorias que estan en cero.",
-   "columnas": [
-    {
-     "nombre": "category_id",
-     "tipo": "int unsigned",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Identificador de la categoria",
-     "detalle": "Llave de la categoria consultada.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "category_name",
-     "tipo": "varchar(120)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Nombre de la categoria",
-     "detalle": "Nombre legible de la categoria.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "total_products",
-     "tipo": "bigint",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Cuantos productos tiene",
-     "detalle": "Conteo de productos asignados a esa categoria.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "stock_total",
-     "tipo": "decimal(32,0)",
-     "emoji": "💰",
-     "etiqueta": "Dinero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Piezas en existencia",
-     "detalle": "Suma de las existencias de todos los productos de la categoria.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "precio_promedio",
-     "tipo": "decimal(11,2)",
-     "emoji": "💰",
-     "etiqueta": "Dinero",
-     "nulo": true,
-     "llave": "",
-     "significado": "Precio promedio",
-     "detalle": "Promedio de los precios de esa categoria, redondeado a 2 decimales.",
-     "ejemplo": ""
-    }
-   ]
-  },
-  {
-   "nombre": "vw_trazabilidad_productos",
-   "titulo": "Rastreo de productos (quien y cuando)",
-   "resumen": "Cruza el catalogo de productos con la bitacora para mostrar quien dio de alta o cambio cada producto y cuando.",
-   "columnas": [
-    {
-     "nombre": "id",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Identificador del producto",
-     "detalle": "Sale de tb_products.ID.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "sku",
-     "tipo": "varchar(20)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Codigo del producto",
-     "detalle": "Clave unica del articulo.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "name",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Nombre del producto",
-     "detalle": "Nombre comercial.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "categoria",
-     "tipo": "varchar(50)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Categoria",
-     "detalle": "Categoria del producto.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "precio",
-     "tipo": "decimal(10,2)",
-     "emoji": "💰",
-     "etiqueta": "Dinero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Precio",
-     "detalle": "Precio unitario.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "stock",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Existencias",
-     "detalle": "Piezas disponibles.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "inserted_by",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "significado": "Usuario que hizo el movimiento",
-     "detalle": "Cuenta de MySQL responsable.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "roles",
-     "tipo": "text",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Rol asociado",
-     "detalle": "Perfil del usuario que ejecuto la accion.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "descripcion",
-     "tipo": "text",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "significado": "Detalle del movimiento",
-     "detalle": "Texto de la bitacora con lo que ocurrio.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "fecha",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": true,
-     "llave": "",
-     "significado": "Fecha del movimiento",
-     "detalle": "Momento del cambio.",
-     "ejemplo": ""
-    }
-   ]
-  },
-  {
-   "nombre": "vw_trazabilidad_usuarios",
-   "titulo": "Rastreo de usuarios (quien y cuando)",
-   "resumen": "Igual que la anterior pero sobre las cuentas: muestra quien creo o modifico cada usuario y cuando.",
-   "columnas": [
-    {
-     "nombre": "id",
-     "tipo": "int",
-     "emoji": "🔢",
-     "etiqueta": "Numero",
-     "nulo": false,
-     "llave": "",
-     "significado": "Identificador del usuario",
-     "detalle": "Sale de tb_users.ID.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "nick",
-     "tipo": "varchar(50)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Apodo del usuario",
-     "detalle": "Nombre visible.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "email",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Correo del usuario",
-     "detalle": "Correo de la cuenta.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "inserted_by",
-     "tipo": "varchar(100)",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "significado": "Usuario que hizo el movimiento",
-     "detalle": "Cuenta de MySQL responsable.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "roles",
-     "tipo": "text",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": false,
-     "llave": "",
-     "significado": "Rol asociado",
-     "detalle": "Perfil del usuario que ejecuto la accion.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "descripcion",
-     "tipo": "text",
-     "emoji": "📝",
-     "etiqueta": "Texto",
-     "nulo": true,
-     "llave": "",
-     "significado": "Detalle del movimiento",
-     "detalle": "Texto de la bitacora.",
-     "ejemplo": ""
-    },
-    {
-     "nombre": "fecha",
-     "tipo": "datetime",
-     "emoji": "📅",
-     "etiqueta": "Fecha",
-     "nulo": true,
-     "llave": "",
-     "significado": "Fecha del movimiento",
-     "detalle": "Momento del cambio.",
-     "ejemplo": ""
-    }
-   ]
-  }
- ],
- "relaciones": [
-  {
-   "desde_tabla": "tb_products",
-   "desde_campo": "category",
-   "hacia_tabla": "tb_categorias",
-   "hacia_campo": "nombre",
-   "constraint": "fk_productos_categoria"
-  },
-  {
-   "desde_tabla": "tbc_categories",
-   "desde_campo": "sup_id_category",
-   "hacia_tabla": "tbc_categories",
-   "hacia_campo": "ID",
-   "constraint": "fk_superior_category"
-  },
-  {
-   "desde_tabla": "tbd_products_categories",
-   "desde_campo": "category_id",
-   "hacia_tabla": "tbc_categories",
-   "hacia_campo": "ID",
-   "constraint": "fk_tbd_category"
-  },
-  {
-   "desde_tabla": "tbd_products_categories",
-   "desde_campo": "product_id",
-   "hacia_tabla": "tb_products",
-   "hacia_campo": "ID",
-   "constraint": "fk_tbd_product"
-  }
- ]
-};
+const D = {"base":"db_test","alumno":"Rene David Cabrera","matricula":"240107","servidor":"MySQL 8.0.46","srv":"MySQL 8.0.46","charset":"utf8mb4","collation":"utf8mb4_0900_ai_ci","generado":"2026-10-21 23:13","tablas":[{"nombre":"tb_logs","titulo":"Bitacora de auditoria del sistema","resumen":"Registra automaticamente cada alta, cambio y borrado de las tablas principales. Alimenta las vistas de trazabilidad.","motor":"InnoDB","filas":18415,"fecha_calculo":"2026-10-21 23:10","columnas":[{"pos":1,"nombre":"id","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":true,"significado":"Identificador del evento","detalle":"Numero unico del registro de bitacora.","fk_tabla":"","fk_campo":"","buscar":"id int identificador del evento numero unico del registro de bitacora. numero tb_logs bitacora de auditoria del sistema"},{"pos":2,"nombre":"table_name","tipo":"varchar(50)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Tabla afectada","detalle":"Donde ocurrio el movimiento.","fk_tabla":"","fk_campo":"","buscar":"table_name varchar(50) tabla afectada donde ocurrio el movimiento. texto tb_logs bitacora de auditoria del sistema"},{"pos":3,"nombre":"table_operation","tipo":"varchar(20)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Tipo de movimiento","detalle":"Create = alta, Update = cambio, Delete = borrado.","fk_tabla":"","fk_campo":"","buscar":"table_operation varchar(20) tipo de movimiento create = alta, update = cambio, delete = borrado. texto tb_logs bitacora de auditoria del sistema"},{"pos":4,"nombre":"db_user","tipo":"varchar(100)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Usuario que hizo el movimiento","detalle":"Cuenta de MySQL que ejecuto la accion.","fk_tabla":"","fk_campo":"","buscar":"db_user varchar(100) usuario que hizo el movimiento cuenta de mysql que ejecuto la accion. texto tb_logs bitacora de auditoria del sistema"},{"pos":5,"nombre":"entity_id","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"ID del registro afectado","detalle":"Numero del renglon modificado en la tabla origen.","fk_tabla":"","fk_campo":"","buscar":"entity_id int id del registro afectado numero del renglon modificado en la tabla origen. numero tb_logs bitacora de auditoria del sistema"},{"pos":6,"nombre":"operation_description","tipo":"text","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Descripcion del cambio","detalle":"Texto que explica que paso.","fk_tabla":"","fk_campo":"","buscar":"operation_description text descripcion del cambio texto que explica que paso. texto tb_logs bitacora de auditoria del sistema"},{"pos":7,"nombre":"operation_date","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Fecha y hora exacta","detalle":"Momento en que se hizo el movimiento.","fk_tabla":"","fk_campo":"","buscar":"operation_date datetime fecha y hora exacta momento en que se hizo el movimiento. fecha tb_logs bitacora de auditoria del sistema"},{"pos":8,"nombre":"operation_status","tipo":"bit(1)","emoji":"✅","etiqueta":"Si/No","obligatorio":false,"pk":false,"unico":false,"default":"b'1'","auto":false,"significado":"Resultado del movimiento","detalle":"1 = exitoso, 0 = con error.","fk_tabla":"","fk_campo":"","buscar":"operation_status bit(1) resultado del movimiento 1 = exitoso, 0 = con error. si/no tb_logs bitacora de auditoria del sistema"}],"indices":[{"nombre":"PRIMARY","unico":true,"tipo":"BTREE","columnas":["id"]},{"nombre":"idx_logs_entity","unico":false,"tipo":"BTREE","columnas":["entity_id"]},{"nombre":"idx_logs_trazabilidad","unico":false,"tipo":"BTREE","columnas":["table_name","table_operation","db_user"]}],"n_indices":5,"n_relaciones":0,"fks":[]},{"nombre":"tb_products","titulo":"Catalogo de productos en venta","resumen":"Lista todos los articulos del inventario con su precio, existencias y categoria. Es la tabla mas consultada.","motor":"InnoDB","filas":5050,"fecha_calculo":"2026-10-21 23:10","columnas":[{"pos":1,"nombre":"ID","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":true,"significado":"Identificador del producto","detalle":"Numero unico generado por MySQL.","fk_tabla":"","fk_campo":"","buscar":"id int identificador del producto numero unico generado por mysql. numero tb_products catalogo de productos en venta"},{"pos":2,"nombre":"sku","tipo":"varchar(20)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":true,"default":"(vacio)","auto":false,"significado":"Codigo de inventario (SKU)","detalle":"Clave comercial unica del articulo. Ejemplo: PROD-001.","fk_tabla":"","fk_campo":"","buscar":"sku varchar(20) codigo de inventario (sku) clave comercial unica del articulo. ejemplo: prod-001. texto tb_products catalogo de productos en venta"},{"pos":3,"nombre":"name","tipo":"varchar(100)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Nombre comercial del producto","detalle":"Lo que ve el comprador.","fk_tabla":"","fk_campo":"","buscar":"name varchar(100) nombre comercial del producto lo que ve el comprador. texto tb_products catalogo de productos en venta"},{"pos":4,"nombre":"description","tipo":"varchar(255)","emoji":"📝","etiqueta":"Texto","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Descripcion corta del articulo","detalle":"Detalle breve: color, medida, presentacion.","fk_tabla":"","fk_campo":"","buscar":"description varchar(255) descripcion corta del articulo detalle breve: color, medida, presentacion. texto tb_products catalogo de productos en venta"},{"pos":5,"nombre":"category","tipo":"varchar(50)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Categoria del producto","detalle":"Enlaza con tb_categorias.nombre.","fk_tabla":"tb_categorias","fk_campo":"nombre","buscar":"category varchar(50) categoria del producto enlaza con tb_categorias.nombre. texto tb_products catalogo de productos en venta"},{"pos":6,"nombre":"price","tipo":"decimal(10,2)","emoji":"💰","etiqueta":"Dinero","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Precio unitario","detalle":"Monto con dos decimales. No acepta negativos.","fk_tabla":"","fk_campo":"","buscar":"price decimal(10,2) precio unitario monto con dos decimales. no acepta negativos. dinero tb_products catalogo de productos en venta"},{"pos":7,"nombre":"stock","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":false,"unico":false,"default":"0","auto":false,"significado":"Existencia en almacen","detalle":"Piezas disponibles. Si llega a 0 el evento lo desactiva.","fk_tabla":"","fk_campo":"","buscar":"stock int existencia en almacen piezas disponibles. si llega a 0 el evento lo desactiva. numero tb_products catalogo de productos en venta"},{"pos":8,"nombre":"status","tipo":"bit(1)","emoji":"✅","etiqueta":"Si/No","obligatorio":false,"pk":false,"unico":false,"default":"b'1'","auto":false,"significado":"Producto activo o dado de baja","detalle":"1 = en venta, 0 = retirado del catalogo.","fk_tabla":"","fk_campo":"","buscar":"status bit(1) producto activo o dado de baja 1 = en venta, 0 = retirado del catalogo. si/no tb_products catalogo de productos en venta"},{"pos":9,"nombre":"creation_date","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Fecha de alta del producto","detalle":"Automatica al insertar.","fk_tabla":"","fk_campo":"","buscar":"creation_date datetime fecha de alta del producto automatica al insertar. fecha tb_products catalogo de productos en venta"},{"pos":10,"nombre":"last_update","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Ultima modificacion","detalle":"Automatica en cada cambio.","fk_tabla":"","fk_campo":"","buscar":"last_update datetime ultima modificacion automatica en cada cambio. fecha tb_products catalogo de productos en venta"}],"indices":[{"nombre":"PRIMARY","unico":true,"tipo":"BTREE","columnas":["ID"]},{"nombre":"sku","unico":true,"tipo":"BTREE","columnas":["sku"]},{"nombre":"idx_category","unico":false,"tipo":"BTREE","columnas":["category"]}],"n_indices":3,"n_relaciones":1,"fks":[{"constraint":"fk_productos_categoria","desde_tabla":"tb_products","desde_campo":"category","hacia_tabla":"tb_categorias","hacia_campo":"nombre","explicacion":"El campo category de tb_products se conecta con tb_categorias.nombre.","texto":"Cada producto pertenece a una categoria. El campo <code>category</code> guarda el <b>nombre</b> de la categoria escrita en <code>tb_categorias</code> (no un numero), por eso ambos campos son de tipo texto."}]},{"nombre":"tbd_products_categories","titulo":"Puente producto - categoria (relacion muchos a muchos)","resumen":"Resuelve la relacion N:M: un producto puede estar en varias categorias y una categoria tener varios productos. Es la tabla central de la Practica 03.","motor":"InnoDB","filas":5050,"fecha_calculo":"2026-10-21 23:10","columnas":[{"pos":1,"nombre":"product_id","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":false,"significado":"Producto relacionado","detalle":"Apunta a tb_products.ID.","fk_tabla":"tb_products","fk_campo":"ID","buscar":"product_id int producto relacionado apunta a tb_products.id. numero tbd_products_categories puente producto - categoria (relacion muchos a muchos)"},{"pos":2,"nombre":"category_id","tipo":"int unsigned","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":false,"significado":"Categoria relacionada","detalle":"Apunta a tbc_categories.ID.","fk_tabla":"tbc_categories","fk_campo":"ID","buscar":"category_id int unsigned categoria relacionada apunta a tbc_categories.id. numero tbd_products_categories puente producto - categoria (relacion muchos a muchos)"},{"pos":3,"nombre":"assigned_at","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Fecha de la asignacion","detalle":"Cuando se vinculo el producto con la categoria.","fk_tabla":"","fk_campo":"","buscar":"assigned_at datetime fecha de la asignacion cuando se vinculo el producto con la categoria. fecha tbd_products_categories puente producto - categoria (relacion muchos a muchos)"}],"indices":[{"nombre":"PRIMARY","unico":true,"tipo":"BTREE","columnas":["product_id","category_id"]},{"nombre":"idx_tbd_category","unico":false,"tipo":"BTREE","columnas":["category_id"]},{"nombre":"idx_tbd_product","unico":false,"tipo":"BTREE","columnas":["product_id"]}],"n_indices":4,"n_relaciones":2,"fks":[{"constraint":"fk_tbd_category","desde_tabla":"tbd_products_categories","desde_campo":"category_id","hacia_tabla":"tbc_categories","hacia_campo":"ID","explicacion":"El campo category_id de tbd_products_categories se conecta con tbc_categories.ID.","texto":"Cada renglon del puente indica <b>una categoria</b> asignada a ese producto. El campo <code>category_id</code> apunta a <code>tbc_categories.ID</code>."},{"constraint":"fk_tbd_product","desde_tabla":"tbd_products_categories","desde_campo":"product_id","hacia_tabla":"tb_products","hacia_campo":"ID","explicacion":"El campo product_id de tbd_products_categories se conecta con tb_products.ID.","texto":"Cada renglon del puente indica <b>un producto</b> que participa en la relacion. El campo <code>product_id</code> apunta a <code>tb_products.ID</code>."}]},{"nombre":"tbc_categories","titulo":"Categorias jerarquicas (categoria y subcategoria)","resumen":"Catalogo que se organiza en arbol: una categoria puede depender de otra. Se relaciona con los productos mediante la tabla puente.","motor":"InnoDB","filas":16,"fecha_calculo":"2026-10-21 23:10","columnas":[{"pos":1,"nombre":"ID","tipo":"int unsigned","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":true,"significado":"Identificador de la categoria","detalle":"Numero unico. Ejemplo: 1 = Electronica.","fk_tabla":"","fk_campo":"","buscar":"id int unsigned identificador de la categoria numero unico. ejemplo: 1 = electronica. numero tbc_categories categorias jerarquicas (categoria y subcategoria)"},{"pos":2,"nombre":"name","tipo":"varchar(120)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":true,"default":"(vacio)","auto":false,"significado":"Nombre de la categoria","detalle":"Unico en todo el catalogo.","fk_tabla":"","fk_campo":"","buscar":"name varchar(120) nombre de la categoria unico en todo el catalogo. texto tbc_categories categorias jerarquicas (categoria y subcategoria)"},{"pos":3,"nombre":"description","tipo":"text","emoji":"📝","etiqueta":"Texto","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Descripcion de la categoria","detalle":"Texto amplio que detalla el contenido.","fk_tabla":"","fk_campo":"","buscar":"description text descripcion de la categoria texto amplio que detalla el contenido. texto tbc_categories categorias jerarquicas (categoria y subcategoria)"},{"pos":4,"nombre":"sup_id_category","tipo":"int unsigned","emoji":"🔢","etiqueta":"Numero","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Categoria superior (padre)","detalle":"Apunta a otra categoria. Vacio = categoria principal.","fk_tabla":"tbc_categories","fk_campo":"ID","buscar":"sup_id_category int unsigned categoria superior (padre) apunta a otra categoria. vacio = categoria principal. numero tbc_categories categorias jerarquicas (categoria y subcategoria)"},{"pos":5,"nombre":"status","tipo":"bit(1)","emoji":"✅","etiqueta":"Si/No","obligatorio":true,"pk":false,"unico":false,"default":"b'1'","auto":false,"significado":"Categoria activa","detalle":"1 = activa, 0 = deshabilitada.","fk_tabla":"","fk_campo":"","buscar":"status bit(1) categoria activa 1 = activa, 0 = deshabilitada. si/no tbc_categories categorias jerarquicas (categoria y subcategoria)"},{"pos":6,"nombre":"creation_date","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Fecha de creacion","detalle":"Automatica al insertar.","fk_tabla":"","fk_campo":"","buscar":"creation_date datetime fecha de creacion automatica al insertar. fecha tbc_categories categorias jerarquicas (categoria y subcategoria)"},{"pos":7,"nombre":"last_update","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Ultima actualizacion","detalle":"Automatica en cada cambio.","fk_tabla":"","fk_campo":"","buscar":"last_update datetime ultima actualizacion automatica en cada cambio. fecha tbc_categories categorias jerarquicas (categoria y subcategoria)"}],"indices":[{"nombre":"name","unico":true,"tipo":"BTREE","columnas":["name"]},{"nombre":"PRIMARY","unico":true,"tipo":"BTREE","columnas":["ID"]},{"nombre":"fk_superior_category","unico":false,"tipo":"BTREE","columnas":["sup_id_category"]}],"n_indices":3,"n_relaciones":1,"fks":[{"constraint":"fk_superior_category","desde_tabla":"tbc_categories","desde_campo":"sup_id_category","hacia_tabla":"tbc_categories","hacia_campo":"ID","explicacion":"El campo sup_id_category de tbc_categories se conecta con tbc_categories.ID.","texto":"Una categoria puede depender de otra. El campo <code>sup_id_category</code> apunta a otra fila de la <b>misma tabla</b>: asi se forma el arbol de categoria y subcategoria. Si esta vacio, la categoria es principal."}]},{"nombre":"tb_categorias","titulo":"Catalogo simple de categorias","resumen":"Categorias basicas usadas por los productos. Su campo nombre es la llave con la que tb_products.category se conecta.","motor":"InnoDB","filas":11,"fecha_calculo":"2026-10-21 23:10","columnas":[{"pos":1,"nombre":"id","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":true,"significado":"Identificador de la categoria","detalle":"Numero unico generado por MySQL.","fk_tabla":"","fk_campo":"","buscar":"id int identificador de la categoria numero unico generado por mysql. numero tb_categorias catalogo simple de categorias"},{"pos":2,"nombre":"nombre","tipo":"varchar(50)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":true,"default":"(vacio)","auto":false,"significado":"Nombre de la categoria","detalle":"Unico. Es la llave con la que enlaza tb_products.category.","fk_tabla":"","fk_campo":"","buscar":"nombre varchar(50) nombre de la categoria unico. es la llave con la que enlaza tb_products.category. texto tb_categorias catalogo simple de categorias"},{"pos":3,"nombre":"descripcion","tipo":"varchar(255)","emoji":"📝","etiqueta":"Texto","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Explicacion de la categoria","detalle":"Texto libre que aclara que productos entran.","fk_tabla":"","fk_campo":"","buscar":"descripcion varchar(255) explicacion de la categoria texto libre que aclara que productos entran. texto tb_categorias catalogo simple de categorias"},{"pos":4,"nombre":"activo","tipo":"bit(1)","emoji":"✅","etiqueta":"Si/No","obligatorio":false,"pk":false,"unico":false,"default":"b'1'","auto":false,"significado":"Categoria habilitada","detalle":"1 = visible y usable, 0 = oculta.","fk_tabla":"","fk_campo":"","buscar":"activo bit(1) categoria habilitada 1 = visible y usable, 0 = oculta. si/no tb_categorias catalogo simple de categorias"},{"pos":5,"nombre":"creation_date","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Fecha de creacion","detalle":"Automatica al insertar.","fk_tabla":"","fk_campo":"","buscar":"creation_date datetime fecha de creacion automatica al insertar. fecha tb_categorias catalogo simple de categorias"},{"pos":6,"nombre":"last_update","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Ultima actualizacion","detalle":"Automatica en cada cambio.","fk_tabla":"","fk_campo":"","buscar":"last_update datetime ultima actualizacion automatica en cada cambio. fecha tb_categorias catalogo simple de categorias"}],"indices":[{"nombre":"PRIMARY","unico":true,"tipo":"BTREE","columnas":["id"]},{"nombre":"uq_categorias_nombre","unico":true,"tipo":"BTREE","columnas":["nombre"]}],"n_indices":2,"n_relaciones":0,"fks":[]},{"nombre":"tb_users","titulo":"Registro de usuarios con acceso al sistema","resumen":"Guarda a cada persona que puede entrar a la plataforma: alumnos, docentes y administradores. El correo y el apodo son los identificadores visibles.","motor":"InnoDB","filas":6,"fecha_calculo":"2026-10-21 23:10","columnas":[{"pos":1,"nombre":"ID","tipo":"int","emoji":"🔢","etiqueta":"Numero","obligatorio":true,"pk":true,"unico":false,"default":"(vacio)","auto":true,"significado":"Identificador del usuario","detalle":"Numero entero que MySQL asigna solo y nunca se repite.","fk_tabla":"","fk_campo":"","buscar":"id int identificador del usuario numero entero que mysql asigna solo y nunca se repite. numero tb_users registro de usuarios con acceso al sistema"},{"pos":2,"nombre":"email","tipo":"varchar(100)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":true,"default":"(vacio)","auto":false,"significado":"Correo electronico de la cuenta","detalle":"Es unico: no pueden existir dos usuarios con el mismo correo.","fk_tabla":"","fk_campo":"","buscar":"email varchar(100) correo electronico de la cuenta es unico: no pueden existir dos usuarios con el mismo correo. texto tb_users registro de usuarios con acceso al sistema"},{"pos":3,"nombre":"nick","tipo":"varchar(50)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":true,"default":"(vacio)","auto":false,"significado":"Nombre visible o apodo","detalle":"Como se muestra el usuario. Suele ser la matricula del alumno.","fk_tabla":"","fk_campo":"","buscar":"nick varchar(50) nombre visible o apodo como se muestra el usuario. suele ser la matricula del alumno. texto tb_users registro de usuarios con acceso al sistema"},{"pos":4,"nombre":"password","tipo":"varchar(255)","emoji":"📝","etiqueta":"Texto","obligatorio":true,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Contrasena cifrada","detalle":"Se guarda como hash MD5, nunca en texto plano.","fk_tabla":"","fk_campo":"","buscar":"password varchar(255) contrasena cifrada se guarda como hash md5, nunca en texto plano. texto tb_users registro de usuarios con acceso al sistema"},{"pos":5,"nombre":"creation_date","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":true,"pk":false,"unico":false,"default":"CURRENT_TIMESTAMP","auto":false,"significado":"Fecha y hora de alta","detalle":"Automatica al crear la cuenta.","fk_tabla":"","fk_campo":"","buscar":"creation_date datetime fecha y hora de alta automatica al crear la cuenta. fecha tb_users registro de usuarios con acceso al sistema"},{"pos":6,"nombre":"last_update","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Fecha y hora del ultimo cambio","detalle":"Automatica al modificar la fila.","fk_tabla":"","fk_campo":"","buscar":"last_update datetime fecha y hora del ultimo cambio automatica al modificar la fila. fecha tb_users registro de usuarios con acceso al sistema"},{"pos":7,"nombre":"last_login","tipo":"datetime","emoji":"📅","etiqueta":"Fecha","obligatorio":false,"pk":false,"unico":false,"default":"(vacio)","auto":false,"significado":"Fecha y hora del ultimo acceso","detalle":"Se llena cuando el usuario inicia sesion.","fk_tabla":"","fk_campo":"","buscar":"last_login datetime fecha y hora del ultimo acceso se llena cuando el usuario inicia sesion. fecha tb_users registro de usuarios con acceso al sistema"},{"pos":8,"nombre":"status","tipo":"bit(1)","emoji":"✅","etiqueta":"Si/No","obligatorio":false,"pk":false,"unico":false,"default":"b'1'","auto":false,"significado":"Cuenta activa o desactivada","detalle":"1 = activa, 0 = dada de baja (borrado logico).","fk_tabla":"","fk_campo":"","buscar":"status bit(1) cuenta activa o desactivada 1 = activa, 0 = dada de baja (borrado logico). si/no tb_users registro de usuarios con acceso al sistema"}],"indices":[{"nombre":"email","unico":true,"tipo":"BTREE","columnas":["email"]},{"nombre":"nick","unico":true,"tipo":"BTREE","columnas":["nick"]},{"nombre":"PRIMARY","unico":true,"tipo":"BTREE","columnas":["ID"]}],"n_indices":3,"n_relaciones":0,"fks":[]}],"relaciones":[{"constraint":"fk_productos_categoria","desde_tabla":"tb_products","desde_campo":"category","hacia_tabla":"tb_categorias","hacia_campo":"nombre","explicacion":"El campo category de tb_products se conecta con tb_categorias.nombre.","texto":"Cada producto pertenece a una categoria. El campo <code>category</code> guarda el <b>nombre</b> de la categoria escrita en <code>tb_categorias</code> (no un numero), por eso ambos campos son de tipo texto."},{"constraint":"fk_superior_category","desde_tabla":"tbc_categories","desde_campo":"sup_id_category","hacia_tabla":"tbc_categories","hacia_campo":"ID","explicacion":"El campo sup_id_category de tbc_categories se conecta con tbc_categories.ID.","texto":"Una categoria puede depender de otra. El campo <code>sup_id_category</code> apunta a otra fila de la <b>misma tabla</b>: asi se forma el arbol de categoria y subcategoria. Si esta vacio, la categoria es principal."},{"constraint":"fk_tbd_category","desde_tabla":"tbd_products_categories","desde_campo":"category_id","hacia_tabla":"tbc_categories","hacia_campo":"ID","explicacion":"El campo category_id de tbd_products_categories se conecta con tbc_categories.ID.","texto":"Cada renglon del puente indica <b>una categoria</b> asignada a ese producto. El campo <code>category_id</code> apunta a <code>tbc_categories.ID</code>."},{"constraint":"fk_tbd_product","desde_tabla":"tbd_products_categories","desde_campo":"product_id","hacia_tabla":"tb_products","hacia_campo":"ID","explicacion":"El campo product_id de tbd_products_categories se conecta con tb_products.ID.","texto":"Cada renglon del puente indica <b>un producto</b> que participa en la relacion. El campo <code>product_id</code> apunta a <code>tb_products.ID</code>."}],"vistas":[{"nombre":"dd_relaciones","columnas":[{"nombre":"restriccion","tipo":"varchar(64)","dtype":"varchar","significado":"","detalle":""},{"nombre":"tabla_origen","tipo":"varchar(64)","dtype":"varchar","significado":"","detalle":""},{"nombre":"campo_origen","tipo":"varchar(64)","dtype":"varchar","significado":"","detalle":""},{"nombre":"tabla_destino","tipo":"varchar(64)","dtype":"varchar","significado":"","detalle":""},{"nombre":"campo_destino","tipo":"varchar(64)","dtype":"varchar","significado":"","detalle":""},{"nombre":"explicacion","tipo":"varchar(287)","dtype":"varchar","significado":"","detalle":""}],"titulo":"dd_relaciones","resumen":"Consulta guardada que se ejecuta al momento."},{"nombre":"vw_total_products_by_category","columnas":[{"nombre":"category_id","tipo":"int unsigned","dtype":"int","significado":"","detalle":""},{"nombre":"category_name","tipo":"varchar(120)","dtype":"varchar","significado":"","detalle":""},{"nombre":"total_products","tipo":"bigint","dtype":"bigint","significado":"","detalle":""},{"nombre":"stock_total","tipo":"decimal(32,0)","dtype":"decimal","significado":"","detalle":""},{"nombre":"precio_promedio","tipo":"decimal(11,2)","dtype":"decimal","significado":"","detalle":""}],"titulo":"Conteo de productos por categoria","resumen":"Responde a una sola pregunta: cuantos productos tiene cada categoria y cuanto vale ese inventario. Tambien muestra las categorias que estan en cero."},{"nombre":"vw_trazabilidad_productos","columnas":[{"nombre":"id","tipo":"int","dtype":"int","significado":"","detalle":""},{"nombre":"sku","tipo":"varchar(20)","dtype":"varchar","significado":"","detalle":""},{"nombre":"name","tipo":"varchar(100)","dtype":"varchar","significado":"","detalle":""},{"nombre":"categoria","tipo":"varchar(50)","dtype":"varchar","significado":"","detalle":""},{"nombre":"precio","tipo":"decimal(10,2)","dtype":"decimal","significado":"","detalle":""},{"nombre":"stock","tipo":"int","dtype":"int","significado":"","detalle":""},{"nombre":"inserted_by","tipo":"varchar(100)","dtype":"varchar","significado":"","detalle":""},{"nombre":"roles","tipo":"text","dtype":"text","significado":"","detalle":""},{"nombre":"descripcion","tipo":"text","dtype":"text","significado":"","detalle":""},{"nombre":"fecha","tipo":"datetime","dtype":"datetime","significado":"","detalle":""}],"titulo":"Rastreo de productos (quien y cuando)","resumen":"Cruza el catalogo de productos con la bitacora para mostrar quien dio de alta o cambio cada producto, y cuando."},{"nombre":"vw_trazabilidad_usuarios","columnas":[{"nombre":"id","tipo":"int","dtype":"int","significado":"","detalle":""},{"nombre":"nick","tipo":"varchar(50)","dtype":"varchar","significado":"","detalle":""},{"nombre":"email","tipo":"varchar(100)","dtype":"varchar","significado":"","detalle":""},{"nombre":"inserted_by","tipo":"varchar(100)","dtype":"varchar","significado":"","detalle":""},{"nombre":"roles","tipo":"text","dtype":"text","significado":"","detalle":""},{"nombre":"descripcion","tipo":"text","dtype":"text","significado":"","detalle":""},{"nombre":"fecha","tipo":"datetime","dtype":"datetime","significado":"","detalle":""}],"titulo":"Rastreo de usuarios (quien y cuando)","resumen":"Igual que la anterior pero sobre las cuentas: muestra quien creo o modifico cada usuario, y cuando."}],"tipos":[{"tipo":"DECIMAL","emoji":"💰","etiqueta":"Dinero","explicacion":"Cantidad exacta con decimales. Se usa para precios."},{"tipo":"DATETIME","emoji":"📅","etiqueta":"Fecha","explicacion":"Fecha y hora exacta."},{"tipo":"ENUM","emoji":"🏷️","etiqueta":"Lista","explicacion":"Solo admite uno de los valores de una lista cerrada."},{"tipo":"BIGINT UNSIGNED","emoji":"🔢","etiqueta":"Numero","explicacion":"Numero entero muy grande, sin negativos."},{"tipo":"INT","emoji":"🔢","etiqueta":"Numero","explicacion":"Numero entero, sin decimales."},{"tipo":"INT UNSIGNED","emoji":"🔢","etiqueta":"Numero","explicacion":"Numero entero que no admite valores negativos."},{"tipo":"BIT","emoji":"✅","etiqueta":"Si/No","explicacion":"Interruptor: 1 = si/activo, 0 = no/inactivo."},{"tipo":"CHAR","emoji":"📝","etiqueta":"Texto","explicacion":"Texto de largo fijo."},{"tipo":"TEXT","emoji":"📝","etiqueta":"Texto","explicacion":"Texto largo sin limite practico."},{"tipo":"VARCHAR","emoji":"📝","etiqueta":"Texto","explicacion":"Texto corto de largo limitado."}],"estad":{"n_tablas":6,"n_columnas":42,"n_registros":28548,"n_relaciones":4,"n_vistas":4,"n_pk":7,"n_fk":4,"n_obligatorios":29,"n_opcionales":13,"n_auto":5,"n_unicos":5,"tipos_usados":11},"version_tipos":[{"tipo":"DECIMAL","emoji":"💰","etiqueta":"Dinero","explicacion":"Cantidad exacta con decimales. Se usa para precios."},{"tipo":"DATETIME","emoji":"📅","etiqueta":"Fecha","explicacion":"Fecha y hora exacta."},{"tipo":"ENUM","emoji":"🏷️","etiqueta":"Lista","explicacion":"Solo admite uno de los valores de una lista cerrada."},{"tipo":"BIGINT UNSIGNED","emoji":"🔢","etiqueta":"Numero","explicacion":"Numero entero muy grande, sin negativos."},{"tipo":"INT","emoji":"🔢","etiqueta":"Numero","explicacion":"Numero entero, sin decimales."},{"tipo":"INT UNSIGNED","emoji":"🔢","etiqueta":"Numero","explicacion":"Numero entero que no admite valores negativos."},{"tipo":"BIT","emoji":"✅","etiqueta":"Si/No","explicacion":"Interruptor: 1 = si/activo, 0 = no/inactivo."},{"tipo":"CHAR","emoji":"📝","etiqueta":"Texto","explicacion":"Texto de largo fijo."},{"tipo":"TEXT","emoji":"📝","etiqueta":"Texto","explicacion":"Texto largo sin limite practico."},{"tipo":"VARCHAR","emoji":"📝","etiqueta":"Texto","explicacion":"Texto corto de largo limitado."}]};
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf  = n => Number(n).toLocaleString('es-MX');
 
-/* ---------- Encabezado ---------- */
+/* ---------- Encabezado y KPIs ---------- */
 (function(){
-  const totalFilas = DATA.tablas.reduce((a,t)=>a+t.filas,0);
-  const totalCols  = DATA.tablas.reduce((a,t)=>a+t.columnas.length,0);
+  const e = D.estad;
   document.getElementById('meta').innerHTML = [
-    ['Base de datos', DATA.base, 1],
-    ['Alumno', DATA.alumno, 0],
-    ['Matricula', DATA.matricula, 1],
-    ['Servidor', DATA.servidor, 0],
-  ].map(([k,v,hl])=>`<span class="chip ${hl?'hl':''}">${k}: <b>${v}</b></span>`).join('');
+    ['Base de datos', D.base, 1],
+    ['Alumno', D.alumno, 0],
+    ['Matricula', D.matricula, 1],
+    ['Servidor', D.srv, 0],
+    ['Juego de caracteres', D.charset, 0],
+  ].map(([k,v,hl])=>`<span class="chip ${hl?'hl':''}">${esc(k)}: <b>${esc(v)}</b></span>`).join('');
 
   const kpis = [
-    ['b', DATA.tablas.length, 'Tablas'],
-    ['g', totalFilas.toLocaleString('es-MX'), 'Registros totales'],
-    ['', totalCols, 'Columnas documentadas'],
-    ['y', DATA.relaciones.length, 'Relaciones'],
-    ['p', DATA.vistas.length, 'Vistas'],
+    ['b', e.n_tablas, 'Tablas'],
+    ['g', nf(e.n_registros), 'Registros totales'],
+    ['', e.n_columnas, 'Columnas documentadas'],
+    ['y', e.n_relaciones, 'Relaciones'],
+    ['p', e.n_vistas, 'Vistas'],
+    ['b', e.n_pk, 'Llaves primarias'],
+    ['', e.n_fk, 'Llaves foraneas'],
+    ['g', e.n_obligatorios, 'Campos obligatorios'],
+    ['y', e.n_opcionales, 'Campos opcionales'],
+    ['p', e.tipos_usados, 'Tipos de dato distintos'],
   ];
   document.getElementById('kpis').innerHTML = kpis.map(([c,n,l],i)=>
-    `<div class="kpi ${c}" style="animation-delay:${i*70}ms"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
-  document.getElementById('fmeta').textContent = DATA.servidor;
+    `<div class="kpi ${c}" style="animation-delay:${i*45}ms"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+  document.getElementById('fgen').textContent = D.generado;
+  document.getElementById('fsrv').textContent = D.srv;
 })();
 
-/* ---------- Relaciones por tabla ---------- */
-function relDe(t){
-  return DATA.relaciones.filter(r=>r.desde_tabla===t).map(r=>({
-    campo:r.desde_campo, hacia:r.hacia_tabla, haciaCampo:r.hacia_campo,
-    texto: textoRel(r)
-  }));
-}
-function textoRel(r){
-  const a=r.desde_tabla, b=r.hacia_tabla, c=r.desde_campo;
-  const M={
-    'tb_products.category|tb_categorias.nombre':
-      `Cada producto pertenece a una categoria. El campo <code>${c}</code> guarda el <b>nombre</b> de la categoria escrita en <code>${b}</code>, en lugar de un numero.`,
-    'tbc_categories.sup_id_category|tbc_categories.ID':
-      `Una categoria puede depender de otra. <code>${c}</code> apunta a otra fila de la <b>misma tabla</b>: asi se forma el arbol de categoria y subcategoria. Si esta vacio, la categoria es principal.`,
-    'tbd_products_categories.product_id|tb_products.ID':
-      `Cada renglon del puente indica <b>un producto</b> que participa en la relacion. <code>${c}</code> apunta a <code>${b}</code>.`,
-    'tbd_products_categories.category_id|tbc_categories.ID':
-      `Cada renglon del puente indica <b>una categoria</b> asignada a ese producto. <code>${c}</code> apunta a <code>${b}</code>.`
-  };
-  return M[`${a}.${c}|${b}.${r.hacia_campo}`] ||
-    `El campo <code>${c}</code> de <code>${a}</code> apunta a <code>${b}.${r.hacia_campo}</code>.`;
+/* ---------- Bloques reutilizables ---------- */
+function bloqueColumnas(cols){
+  return `<div class="sect"><h4>Columnas</h4>` + cols.map(c=>{
+    const pk  = c.pk  ? '<span class="badge pk">&#128273; Llave primaria</span>' : '';
+    const uni = (!c.pk && c.unico) ? '<span class="badge uni">&#10024; Valor unico</span>' : '';
+    const req = c.obligatorio ? '<span class="badge req">Obligatorio</span>' : '<span class="badge">Opcional</span>';
+    const fk  = c.fk_tabla ? `<span class="badge fk">&#128279; ${esc(c.fk_tabla)}.${esc(c.fk_campo)}</span>` : '';
+    const ai  = c.auto ? '<span class="badge ai">Se genera solo</span>' : '';
+    const ex  = c.default && c.default !== '(vacio)'
+              ? `<div class="ex">Valor por defecto: <code>${esc(c.default)}</code></div>` : '';
+    return `<div class="col" data-buscar="${esc(c.buscar)}">
+      <div class="col-top">
+        <span class="cname">${esc(c.nombre)}</span>
+        <span class="ctype">${esc(c.tipo)}</span>
+        <span class="badge">${c.emoji} ${esc(c.etiqueta)}</span>
+        ${pk}${uni}${req}${fk}${ai}
+      </div>
+      <div class="meaning"><b>${esc(c.significado)}</b></div>
+      <div class="detail">${esc(c.detalle)}</div>
+      ${ex}
+    </div>`;
+  }).join('') + `</div>`;
 }
 
-/* ---------- Render de tablas ---------- */
+function bloqueIndices(t){
+  if(!t.indices.length) return '';
+  return `<div class="sect"><h4>Indices y llaves de la tabla</h4>` + t.indices.map(ix=>
+    `<div class="rel" style="border-left-color:${ix.unico?'var(--warn)':'var(--accent)'}">
+      <code>${esc(ix.nombre)}</code> <span class="arrow">&rarr;</span>
+      <span style="font-family:var(--mono);color:#dfe6ff">${ix.columnas.map(esc).join(', ')}</span>
+      <span class="badge" style="margin-left:6px">${ix.unico?'Unico (no admite repetidos)':'Indice normal'}</span>
+      <div class="relexp">Tipo: <code>${esc(ix.tipo)}</code>. ${
+        ix.unico ? 'Impide que dos filas repitan esta combinacion de valores.'
+                 : 'Acelera las busquedas por estas columnas.'}</div>
+    </div>`).join('') + `</div>`;
+}
+
+function bloqueRelaciones(t){
+  if(!t.fks.length) return '';
+  return `<div class="sect"><h4>Conexiones de esta tabla</h4>` + t.fks.map(r=>
+    `<div class="rel">
+      <code>${esc(r.desde_tabla)}.${esc(r.desde_campo)}</code>
+      <span class="arrow">&rarr;</span>
+      <code>${esc(r.hacia_tabla)}.${esc(r.hacia_campo)}</code>
+      <div class="relexp">${r.texto}<br>
+        <span style="font-size:.8rem">Restriccion en la base: <code>${esc(r.constraint)}</code></span></div>
+    </div>`).join('') + `</div>`;
+}
+
+/* ---------- Tarjetas de tabla ---------- */
 (function(){
   const host = document.getElementById('tablas');
-  DATA.tablas.forEach((t,i)=>{
+  D.tablas.forEach((t,i)=>{
     const card = document.createElement('div');
-    card.className='tablecard';
-    card.dataset.tabla=t.nombre;
-    card.style.animationDelay=(i*60)+'ms';
-
-    const fks = relDe(t.nombre);
-    const cols = t.columnas.map(c=>{
-      const llave = /PRI/.test(c.llave) ? '<span class="badge pk">&#128273; Llave primaria</span>' : '';
-      const req = c.nulo ? '<span class="badge opt">Opcional</span>' : '<span class="badge req">Obligatorio</span>';
-      const fk  = c.fk ? `<span class="badge fk">&#128279; ${c.fk}</span>` : '';
-      const ai  = /auto_increment/i.test(c.extra||'') ? '<span class="badge ai">Se genera solo</span>' : '';
-      const ex  = c.ejemplo ? `<div class="ex">Ejemplo real: <code>${esc(c.ejemplo)}</code></div>` : '';
-      return `<div class="col" data-buscar="${esc((c.nombre+' '+c.tipo+' '+c.significado+' '+c.detalle).toLowerCase())}">
-        <div class="col-top">
-          <span class="cname">${esc(c.nombre)}</span>
-          <span class="ctype">${esc(c.tipo)}</span>
-          <span class="badge">${c.emoji} ${c.etiqueta}</span>
-          ${llave}${req}${fk}${ai}
-        </div>
-        <div class="meaning"><b>${esc(c.significado)}</b></div>
-        <div class="detail">${esc(c.detalle)}</div>
-        ${ex}
-      </div>`;
-    }).join('');
-
-    const idx = t.indices && t.indices.length ? `<div class="sect"><h4>Indices y llaves</h4>${
-      t.indices.map(ix=>`<div class="rel" style="border-left-color:${ix.unico?'var(--warn)':'var(--accent)'}">
-        <code>${esc(ix.nombre)}</code> <span class="arrow">&rarr;</span>
-        <span style="font-family:var(--mono);color:#dfe6ff">${ix.columnas.map(esc).join(', ')}</span>
-        <span class="badge" style="margin-left:6px">${ix.unico?'Unico (no admite repetidos)':'Indice normal'}</span>
-      </div>`).join('')}</div>` : '';
-
-    const rels = fks.length ? `<div class="sect"><h4>Conexiones de esta tabla</h4>${
-      fks.map(r=>`<div class="rel"><code>${esc(t.nombre)}.${esc(r.campo)}</code>
-        <span class="arrow">&rarr;</span> <code>${esc(r.hacia)}.${esc(r.haciaCampo)}</code>
-        <div class="relexp">${r.texto}</div></div>`).join('')}</div>` : '';
-
+    card.className = 'tablecard';
+    card.dataset.tabla = t.nombre;
+    card.style.animationDelay = (i*60)+'ms';
     card.innerHTML = `
       <div class="thead">
         <div class="caret">&#9654;</div>
@@ -1433,17 +318,17 @@ function textoRel(r){
           <div class="tname">${esc(t.nombre)} <span class="paren">(${esc(t.titulo)})</span></div>
           <div class="tdesc">${esc(t.resumen)}</div>
           <div class="counts">
-            <span class="pill rows">&#128202; ${t.filas.toLocaleString('es-MX')} registros actuales</span>
+            <span class="pill rows">&#128202; ${nf(t.filas)} registros actuales</span>
             <span class="pill cols">&#128203; ${t.columnas.length} columnas</span>
             <span class="pill eng">&#9881;&#65039; ${esc(t.motor)}</span>
+            <span class="pill">&#128209; ${t.indices.length} indices</span>
+            ${t.fks.length?`<span class="pill rel">&#128279; ${t.fks.length} relaciones</span>`:''}
           </div>
         </div>
       </div>
       <div class="tbody"><div class="tbody-inner">
-        <div class="sect"><h4>Columnas</h4>${cols}</div>
-        ${idx}${rels}
+        ${bloqueColumnas(t.columnas)}${bloqueIndices(t)}${bloqueRelaciones(t)}
       </div></div>`;
-
     card.querySelector('.thead').addEventListener('click',()=>card.classList.toggle('open'));
     host.appendChild(card);
   });
@@ -1451,26 +336,33 @@ function textoRel(r){
 
 /* ---------- Vistas ---------- */
 (function(){
-  const host=document.getElementById('vistas');
-  DATA.vistas.forEach((v,i)=>{
-    const card=document.createElement('div');
-    card.className='tablecard';
-    card.style.animationDelay=(i*60)+'ms';
-    card.innerHTML=`
-      <div class="thead"><div class="caret">&#9654;</div>
+  const host = document.getElementById('vistas');
+  D.vistas.forEach((v,i)=>{
+    const card = document.createElement('div');
+    card.className = 'tablecard';
+    card.dataset.tabla = v.nombre;
+    card.style.animationDelay = (i*60)+'ms';
+    card.innerHTML = `
+      <div class="thead">
+        <div class="caret">&#9654;</div>
         <div class="tmain">
           <div class="tname">${esc(v.nombre)} <span class="paren">(${esc(v.titulo)})</span></div>
           <div class="tdesc">${esc(v.resumen)}</div>
-          <div class="counts"><span class="pill cols">&#128065; Vista (no almacena datos)</span>
-            <span class="pill">${v.columnas.length} columnas devueltas</span></div>
-        </div></div>
-      <div class="tbody"><div class="tbody-inner"><div class="sect"><h4>Que devuelve</h4>
-        ${v.columnas.map(c=>`<div class="col"><div class="col-top">
-          <span class="cname">${esc(c.nombre)}</span><span class="ctype">${esc(c.tipo)}</span>
-          <span class="badge">${c.emoji} ${c.etiqueta}</span></div>
-          <div class="meaning"><b>${esc(c.significado)}</b></div>
-          <div class="detail">${esc(c.detalle)}</div></div>`).join('')}
-      </div></div></div>`;
+          <div class="counts">
+            <span class="pill">&#128065; Vista (no almacena datos)</span>
+            <span class="pill cols">${v.columnas.length} columnas devueltas</span>
+          </div>
+        </div>
+      </div>
+      <div class="tbody"><div class="tbody-inner">
+        <div class="sect"><h4>Que devuelve</h4>${v.columnas.map(c=>
+          `<div class="col" data-buscar="${esc((c.nombre+' '+c.tipo+' '+c.significado).toLowerCase())}">
+            <div class="col-top"><span class="cname">${esc(c.nombre)}</span>
+              <span class="ctype">${esc(c.tipo)}</span></div>
+            <div class="meaning"><b>${esc(c.significado||'(columna calculada)')}</b></div>
+            <div class="detail">${esc(c.detalle||'Se calcula al ejecutar la vista.')}</div></div>`).join('')}
+        </div>
+      </div></div>`;
     card.querySelector('.thead').addEventListener('click',()=>card.classList.toggle('open'));
     host.appendChild(card);
   });
@@ -1478,17 +370,17 @@ function textoRel(r){
 
 /* ---------- Diagrama ---------- */
 (function(){
-  const host=document.getElementById('diagram');
-  DATA.tablas.forEach(t=>{
-    const n=document.createElement('div');
-    n.className='node'+(t.nombre==='tbd_products_categories'?' hub':'');
-    n.innerHTML=`<div class="nn">${esc(t.nombre)}</div><div class="nd">${esc(t.titulo)}</div>
-      <div class="nr">${t.filas.toLocaleString('es-MX')} registros</div>`;
+  const host = document.getElementById('diagram');
+  D.tablas.forEach(t=>{
+    const n = document.createElement('div');
+    n.className = 'node' + (t.nombre==='tbd_products_categories'?' hub':'');
+    n.innerHTML = `<div class="nn">${esc(t.nombre)}</div><div class="nd">${esc(t.titulo)}</div>
+      <div class="nr">${nf(t.filas)} registros</div>`;
     n.addEventListener('click',()=>{
-      const card=document.querySelector(`[data-tabla="${t.nombre}"]`);
+      const card = document.querySelector(`#tablas [data-tabla="${t.nombre}"]`);
       document.querySelectorAll('.tablecard.open').forEach(c=>{if(c!==card)c.classList.remove('open')});
       card.classList.add('open');
-      card.scrollIntoView({behavior:'smooth',block:'center'});
+      setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'center'}),60);
     });
     host.appendChild(n);
   });
@@ -1496,61 +388,76 @@ function textoRel(r){
 
 /* ---------- Relaciones ---------- */
 (function(){
-  const host=document.getElementById('rels');
-  host.innerHTML = DATA.relaciones.map(r=>`<div class="rel">
-    <code>${esc(r.desde_tabla)}.${esc(r.desde_campo)}</code>
-    <span class="arrow">&rarr;</span>
-    <code>${esc(r.hacia_tabla)}.${esc(r.hacia_campo)}</code>
-    <div class="relexp">${textoRel(r)} <br><span style="font-size:.8rem">Restriccion en la base: <code>${esc(r.constraint)}</code></span></div>
-  </div>`).join('') || '<div class="empty show">Sin llaves foraneas declaradas.</div>';
+  const host = document.getElementById('rels');
+  host.innerHTML = D.relaciones.length ? D.relaciones.map(r=>`<div class="rel">
+      <code>${esc(r.desde_tabla)}.${esc(r.desde_campo)}</code>
+      <span class="arrow">&rarr;</span>
+      <code>${esc(r.hacia_tabla)}.${esc(r.hacia_campo)}</code>
+      <div class="relexp">${r.texto}<br>
+        <span style="font-size:.8rem">Restriccion en la base: <code>${esc(r.constraint)}</code></span></div>
+    </div>`).join('') : '<div class="empty show">Sin llaves foraneas declaradas.</div>';
+})();
+
+/* ---------- Tipos ---------- */
+(function(){
+  const host = document.getElementById('tipos');
+  host.innerHTML = D.tipos.map(t=>`<div class="tipo">
+    <div class="em">${t.emoji}</div>
+    <div><div class="tt">${esc(t.tipo)}</div>
+      <div class="te">${esc(t.etiqueta)} &middot; ${esc(t.explicacion)}</div></div>
+  </div>`).join('');
 })();
 
 /* ---------- Buscador ---------- */
 (function(){
-  const q=document.getElementById('q'), hits=document.getElementById('hits'),
-        empty=document.getElementById('empty');
+  const q = document.getElementById('q'), hits = document.getElementById('hits'), empty = document.getElementById('empty');
+  const cards = ()=>document.querySelectorAll('#tablas .tablecard, #vistas .tablecard');
   function run(){
-    const s=q.value.trim().toLowerCase();
-    const cards=document.querySelectorAll('#tablas .tablecard, #vistas .tablecard');
+    const s = q.value.trim().toLowerCase();
+    const todas = cards();
     if(!s){
-      cards.forEach(c=>{c.style.display='';c.classList.remove('open');
+      todas.forEach(c=>{c.style.display='';c.classList.remove('open');
         c.querySelectorAll('.col').forEach(x=>x.style.display='')});
       hits.textContent=''; empty.classList.remove('show'); return;
     }
-    let n=0;
-    cards.forEach(c=>{
-      const name=(c.dataset.tabla||'');
-      const head=c.querySelector('.thead').textContent.toLowerCase();
-      const enTabla = name.toLowerCase().includes(s) || head.includes(s);
-      let visibles=0;
+    let n = 0;
+    todas.forEach(c=>{
+      const name = (c.dataset.tabla||'').toLowerCase();
+      const head = c.querySelector('.thead').textContent.toLowerCase();
+      const enCabecera = name.includes(s) || head.includes(s);
+      let visibles = 0;
       c.querySelectorAll('.col').forEach(col=>{
-        const m=(col.dataset.buscar||'').includes(s);
-        col.style.display=m?'':'none';
-        if(m)visibles++;
+        const m = (col.dataset.buscar||'').includes(s);
+        col.style.display = m ? '' : 'none';
+        if(m) visibles++;
       });
-      const show = enTabla || visibles>0;
-      c.style.display=show?'':'none';
-      if(show){c.classList.add('open');n++;}
-      if(enTabla) c.querySelectorAll('.col').forEach(x=>x.style.display='');
+      const show = enCabecera || visibles > 0;
+      c.style.display = show ? '' : 'none';
+      if(show){ c.classList.add('open'); n++; }
+      if(enCabecera) c.querySelectorAll('.col').forEach(x=>x.style.display='');
     });
-    hits.textContent=n+' coincidencia'+(n===1?'':'s');
-    empty.classList.toggle('show',n===0);
+    hits.textContent = n + ' coincidencia' + (n===1?'':'s');
+    empty.classList.toggle('show', n===0);
   }
-  q.addEventListener('input',run);
-  document.addEventListener('keydown',e=>{
-    if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}
-    if(e.key==='Escape'){q.value='';run();q.blur();}
+  q.addEventListener('input', run);
+  document.addEventListener('keydown', e=>{
+    if(e.key==='/' && document.activeElement!==q){ e.preventDefault(); q.focus(); }
+    if(e.key==='Escape'){ q.value=''; run(); q.blur(); }
   });
 })();
 
+/* ---------- Desplegar / colapsar ---------- */
+document.getElementById('expand').addEventListener('click',()=>
+  document.querySelectorAll('.tablecard').forEach(c=>c.classList.add('open')));
+document.getElementById('collapse').addEventListener('click',()=>
+  document.querySelectorAll('.tablecard').forEach(c=>c.classList.remove('open')));
+
 /* ---------- Volver arriba ---------- */
 (function(){
-  const b=document.getElementById('back');
-  addEventListener('scroll',()=>b.classList.toggle('show',scrollY>500));
+  const b = document.getElementById('back');
+  addEventListener('scroll',()=>b.classList.toggle('show',scrollY>500),{passive:true});
   b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
 })();
-
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 </script>
 </body>
 </html>
