@@ -1,5 +1,5 @@
 /* ============================================================
-   PRACTICA 02 Ã¢â‚¬â€ SCRIPT DE VERIFICACION (adaptado a db_test)
+   PRACTICA 02 — SCRIPT DE VERIFICACION (adaptado a db_test)
    Alumno: Rene David Cabrera | Matricula: 240107
    Base:   db_test | Puerto: 40107
    Conectate como: rene.cabrera / <CAMBIAR>
@@ -112,11 +112,11 @@ GROUP BY
 ORDER BY b.operation_date ASC;
 
 /* ---------- 11. Trazabilidad de PRODUCTOS (optimizada) ----------
-   OJO: el script del compaÃƒÂ±ero hace LEFT JOIN con 4 condiciones OR
+   OJO: el script del compañero hace LEFT JOIN con 4 condiciones OR
    y un GROUP BY por producto. Con 5050 productos eso tarda minutos
    (hace un cross join de 5050 x 5070 filas).
-   Aqui se hace mas rÃƒÂ¡pido y da el mismo resultado: se une solo
-   con las filas de bitÃƒÂ¡cora que mencionan el ID o el nombre.
+   Aqui se hace mas rápido y da el mismo resultado: se une solo
+   con las filas de bitácora que mencionan el ID o el nombre.
    --------------------------------------------------------- */
 SELECT
     p.ID AS id,
@@ -145,7 +145,7 @@ ORDER BY p.ID ASC;
 -- Para ver los 5000 remotos, cambia el WHERE por:  p.ID >= 5069
 -- Para ver TODOS los productos, quita el WHERE (tarda ~2 minutos).
 
-/* ---------- 11b. Solo los 5000 productos remotos (para tu compaÃƒÂ±ero) ---------- */
+/* ---------- 11b. Solo los 5000 productos remotos (para tu compañero) ---------- */
 SELECT
     p.ID AS id,
     p.sku AS sku,

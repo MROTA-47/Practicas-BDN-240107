@@ -69,7 +69,7 @@
       Pega el bloque LOAD DATA de la Opcion A y dale al rayito.
 
   NOTA IMPORTANTE: el CSV de oliver trae la categoria dentro del campo
-  description (asi lo genero el compaÃ±ero), por eso el SET usa
+  description (asi lo genero el compañero), por eso el SET usa
   SUBSTRING_INDEX sobre 'description' para sacarla. Si el CSV de diego ya
   venia con prefijo de 3 letras en el SKU, por eso ahi se uso LEFT(sku,3).
 
