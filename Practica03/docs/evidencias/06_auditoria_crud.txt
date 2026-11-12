@@ -1,0 +1,24 @@
++----+---------------------+-----------------------------------------------------------+--------+
+| ID | code                | description                                               | status |
++----+---------------------+-----------------------------------------------------------+--------+
+|  9 | PRUEBA-AUDIT-240107 | Cupon temporal para probar los tres triggers de auditoria |      1 |
++----+---------------------+-----------------------------------------------------------+--------+
++----+---------------------+-------------------------------------------+----------------+
+| ID | code                | description                               | discount_value |
++----+---------------------+-------------------------------------------+----------------+
+|  9 | PRUEBA-AUDIT-240107 | Cupon temporal actualizado por superadmin |           7.50 |
++----+---------------------+-------------------------------------------+----------------+
++-----------------+
+| cupon_eliminado |
++-----------------+
+|               0 |
++-----------------+
++-------+------------+-----------------+------------------------+-----------+-----------------------------------------------------------------------------+---------------------+
+| ID    | table_name | table_operation | db_user                | entity_id | operation_description                                                       | operation_date      |
++-------+------------+-----------------+------------------------+-----------+-----------------------------------------------------------------------------+---------------------+
+| 51107 | tb_coupons | Delete          | rene.cabrera@localhost |         9 | Cupon eliminado. ID=9, codigo=PRUEBA-AUDIT-240107                           | 2026-11-12 12:20:09 |
+| 51106 | tb_coupons | Update          | rene.cabrera@localhost |         9 | Cupon actualizado. ID=9, codigo=PRUEBA-AUDIT-240107, usos=0, estado=activo  | 2026-11-12 12:20:09 |
+| 51105 | tb_coupons | Create          | rene.cabrera@localhost |         9 | Cupon creado. ID=9, codigo=PRUEBA-AUDIT-240107, tipo=Porcentaje, valor=5.00 | 2026-11-12 12:20:09 |
+| 51031 | tb_coupons | Update          | rene.cabrera@localhost |         5 | Cupon actualizado. ID=5, codigo=TECH500, usos=6, estado=activo              | 2026-11-12 11:59:50 |
+| 50947 | tb_coupons | Update          | rene.cabrera@localhost |         4 | Cupon actualizado. ID=4, codigo=ENVIOGRATIS, usos=6, estado=activo          | 2026-11-12 11:59:50 |
++-------+------------+-----------------+------------------------+-----------+-----------------------------------------------------------------------------+---------------------+

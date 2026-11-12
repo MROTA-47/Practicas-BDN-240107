@@ -1,0 +1,21 @@
+== 7.1 ARCHIVOS DE RESPALDO Y HUELLA SHA-256 ==
+db_test_20261112_01_esquema_completo.zip	0.02 MB	60F32CFCFF640A03DB3ED8004D375A70881E9B28230D3BB2F647A47625DCB872
+db_test_20261112_02_datos_base.zip	0.05 MB	D7DEB977BBCAE74F60FB92DEB3A65D8AFF104EC32D68113590E2876B032F9CF1
+db_test_20261112_03_usuarios_7500.zip	0.62 MB	59EEA9AF1A745DCA81DDB58BCF7D1F12E7BA9B3F3C0D6969F69E3CDC52D483CC
+db_test_20261112_04_productos_7000.zip	0.9 MB	40EAF1303B2DCD059691A016CB19A4AA1BD53C48631280549B9355A9CF59A01D
+db_test_20261112_05_operaciones_400.zip	0.98 MB	505B1EB575C0E04E5757ABD01E17B10C36B0E5B67FDB594D864234627D6D7A2E
+db_test_20261112_06_final_completo.zip	1.83 MB	8F370F03706B74D6D435EAB076B6DBBD1611BEA44C7F33F3BE8D5F8381278274
+
+== 7.2 RESTAURACION DEL RESPALDO 02 (DATOS BASE) ==
++--------+----------+--------+----------+-----------+------------+
+| tablas | triggers | vistas | usuarios | productos | categorias |
++--------+----------+--------+----------+-----------+------------+
+|     25 |       72 |     25 |        8 |         0 |        100 |
++--------+----------+--------+----------+-----------+------------+
+
+== 7.3 RESTAURACION DEL RESPALDO FINAL 06 ==
++--------+----------+--------+---------+----------+-----------+---------+----------+
+| tablas | triggers | vistas | rutinas | usuarios | productos | ordenes | bitacora |
++--------+----------+--------+---------+----------+-----------+---------+----------+
+|     25 |       72 |     25 |      25 |     7508 |      7000 |     400 |    51107 |
++--------+----------+--------+---------+----------+-----------+---------+----------+

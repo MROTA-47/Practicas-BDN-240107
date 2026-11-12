@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark" data-preset="classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="archify 3.1.0 · db_test">
+<meta name="archify-reader-contract" content="declared-wide-v1">
+<title>db_test — Modelo Entidad-Relación Extendido · Archify</title>
+<script>
+try{
+  if(new URLSearchParams(location.search).get('present')==='1'){
+    document.documentElement.classList.add('present');
+  }
+}catch(_){}
+</script>
+<style>
+:root{
+  --bg:#0b0f17; --panel:#111827; --card:#151d2b; --card-head:#1b2639;
+  --border:#26324a; --text:#e6edf3; --muted:#8b98ab; --dim:#5d6b80;
+  --accent:#58a6ff; --green:#3fb950; --gold:#d29922; --purple:#bc8cff; --red:#f85149;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
+body{min-height:100vh}
+header.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:18px;
+  padding:14px 26px;background:rgba(11,15,23,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#1f6feb,#8957e5);font-weight:800;font-size:15px;color:#fff}
+.brand h1{font-size:16px;margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{margin:2px 0 0;font-size:11.5px;color:var(--muted)}
+.top .spacer{flex:1}
+.search{display:flex;align-items:center;gap:8px;background:var(--panel);
+  border:1px solid var(--border);border-radius:9px;padding:8px 12px}
+.search input{background:transparent;border:0;outline:0;color:var(--text);font-size:13px;width:190px}
+.search svg{opacity:.55}
+.toolbar{display:flex;gap:6px}
+.toolbar button{background:var(--panel);border:1px solid var(--border);color:var(--text);
+  border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:15px;line-height:1}
+.toolbar button:hover{border-color:var(--accent);color:var(--accent)}
+
+.stats{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:16px 26px 4px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:10px 13px}
+.stat b{display:block;font-size:19px;font-weight:700;letter-spacing:.2px}
+.stat span{font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+
+.workspace{position:relative;margin:14px 26px 0;border:1px solid var(--border);
+  border-radius:14px;background:radial-gradient(1200px 600px at 20% 0%,#0f1724 0%,#0b0f17 60%);
+  overflow:hidden}
+#erd{display:block;width:100%;height:74vh;min-height:560px;cursor:grab;touch-action:none}
+#erd.panning{cursor:grabbing}
+.hint{position:absolute;left:14px;bottom:12px;font-size:11px;color:var(--dim);
+  background:rgba(11,15,23,.7);border:1px solid var(--border);border-radius:7px;padding:5px 9px}
+.legend{position:absolute;right:14px;bottom:12px;display:flex;gap:14px;flex-wrap:wrap;
+  font-size:11px;color:var(--muted);background:rgba(11,15,23,.75);border:1px solid var(--border);
+  border-radius:8px;padding:6px 11px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.legend .pk{background:#d29922}.legend .fk{background:#58a6ff}.legend .uk{background:#bc8cff}
+
+svg .lane-band{fill:#0e1521;stroke:#1b2639;stroke-width:1}
+svg .lane-title{font-size:11px;font-weight:700;letter-spacing:.9px;text-transform:uppercase}
+svg .lane-count{font-size:10px;fill:var(--dim)}
+
+svg .entity{cursor:pointer}
+svg .entity .box{fill:var(--card);stroke:var(--border);stroke-width:1.2;transition:stroke .15s,filter .15s}
+svg .entity .head{fill:var(--card-head)}
+svg .entity .accent{stroke-width:3;fill:none}
+svg .entity .tname{font-size:12.5px;font-weight:700;fill:var(--text)}
+svg .entity .sub{font-size:9.5px;fill:var(--muted)}
+svg .entity .attr{font-size:10.4px;fill:#c9d5e4}
+svg .entity .atype{font-size:9.2px;fill:#6d7d94}
+svg .entity .row-sep{stroke:#1d2739;stroke-width:1}
+svg .entity .badge{font-size:8px;font-weight:800;fill:#0b0f17}
+svg .entity .b-pk{fill:#d29922}
+svg .entity .b-fk{fill:#58a6ff}
+svg .entity .b-uk{fill:#bc8cff}
+svg .entity.hit .box{stroke:#e6edf3;filter:drop-shadow(0 0 6px rgba(230,237,243,.45))}
+svg .entity.dim{opacity:.16}
+svg .entity.rel .box{stroke:#58a6ff;filter:drop-shadow(0 0 8px rgba(88,166,255,.4))}
+svg .entity .colhit{fill:rgba(88,166,255,.12)}
+
+svg .edge{fill:none;stroke:#3f5474;stroke-width:1.25;opacity:.62;transition:opacity .15s,stroke .15s}
+svg .edge.dim{opacity:.05}
+svg .edge.hl{stroke:#58a6ff;stroke-width:2;opacity:.95}
+svg .edge-label{font-size:8.5px;fill:#6d7d94;font-weight:700}
+
+.dictionary{max-width:1500px;margin:26px auto 70px;padding:0 26px}
+.dictionary h2{font-size:20px;margin:34px 0 6px}
+.dictionary .lead{color:var(--muted);font-size:13px;margin:0 0 18px;line-height:1.6}
+.dtable{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 22px}
+.dtable th,.dtable td{border:1px solid var(--border);padding:7px 10px;text-align:left;vertical-align:top}
+.dtable th{background:#162032;color:#b9c7da;font-size:11px;text-transform:uppercase;letter-spacing:.5px}
+.dtable tr:nth-child(even) td{background:#0f1623}
+.dtable code{color:#9ecbff;background:#101a29;padding:1px 4px;border-radius:4px;font-size:11.5px}
+details.tbl{background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  margin:9px 0;padding:0;overflow:hidden}
+details.tbl summary{cursor:pointer;padding:11px 15px;font-weight:650;font-size:13.5px;
+  display:flex;align-items:center;gap:10px;list-style:none}
+details.tbl summary::-webkit-details-marker{display:none}
+details.tbl summary .tag{font-size:10px;padding:2px 7px;border-radius:99px;background:#1b2639;
+  color:var(--muted);font-weight:600}
+details.tbl summary .rows{margin-left:auto;color:var(--muted);font-weight:400;font-size:11.5px}
+details.tbl .body{padding:2px 15px 14px;border-top:1px solid var(--border)}
+.k-pk{color:#d29922;font-weight:700}.k-fk{color:#58a6ff;font-weight:700}.k-uk{color:#bc8cff;font-weight:700}
+footer{color:var(--dim);font-size:11.5px;text-align:center;padding:0 26px 34px}
+html.present body{overflow:hidden}
+html.present header.top,html.present .stats,html.present .hint,html.present .legend,
+html.present .dictionary,html.present footer{display:none}
+html.present .workspace{margin:0;border:0;border-radius:0}
+html.present #erd{height:100vh;min-height:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">A</div>
+    <div>
+      <h1>db_test — Modelo Entidad-Relación Extendido</h1>
+      <p>Archify · Práctica 03 · Rene David Cabrera Gonzalez · 240107</p>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <label class="search">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+    </svg>
+    <input id="q" type="search" placeholder="Buscar tabla…" autocomplete="off">
+  </label>
+  <div class="toolbar">
+    <button id="zin" title="Acercar">+</button>
+    <button id="zout" title="Alejar">−</button>
+    <button id="zfit" title="Ajustar a pantalla">⤢</button>
+  </div>
+</header>
+
+<div class="stats"><div class="stat"><b>25</b><span>Tablas</span></div><div class="stat"><b>32</b><span>Llaves foráneas</span></div><div class="stat"><b>72</b><span>Triggers</span></div><div class="stat"><b>25</b><span>Vistas</span></div><div class="stat"><b>25</b><span>Rutinas</span></div><div class="stat"><b>7,508</b><span>Usuarios</span></div><div class="stat"><b>7,000</b><span>Productos</span></div><div class="stat"><b>51,107</b><span>Auditoría</span></div></div>
+
+<div class="workspace">
+  <svg id="erd" data-w="2352" data-h="2086" viewBox="0 0 2352 2086"
+       xmlns="http://www.w3.org/2000/svg" role="img"
+       aria-label="Modelo entidad-relación de db_test">
+    <defs>
+      <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+        <circle cx="1" cy="1" r="1" fill="#1b2639"></circle>
+      </pattern>
+    </defs>
+    <rect x="0" y="0" width="2352" height="2086" fill="url(#dots)"></rect>
+    <rect class="lane-band" x="46" y="74" width="372" height="1912" rx="14"/><text class="lane-title" x="62" y="96" fill="#58a6ff">Identidad y acceso</text><text class="lane-count" x="62" y="111">6 tablas</text><line x1="62" y1="117" x2="402" y2="117" stroke="#58a6ff" opacity=".25"/><rect class="lane-band" x="518" y="74" width="372" height="1912" rx="14"/><text class="lane-title" x="534" y="96" fill="#3fb950">Catálogo y productos</text><text class="lane-count" x="534" y="111">7 tablas</text><line x1="534" y1="117" x2="874" y2="117" stroke="#3fb950" opacity=".25"/><rect class="lane-band" x="990" y="74" width="372" height="1912" rx="14"/><text class="lane-title" x="1006" y="96" fill="#d29922">Comercio y clientes</text><text class="lane-count" x="1006" y="111">7 tablas</text><line x1="1006" y1="117" x2="1346" y2="117" stroke="#d29922" opacity=".25"/><rect class="lane-band" x="1462" y="74" width="372" height="1912" rx="14"/><text class="lane-title" x="1478" y="96" fill="#bc8cff">Pagos y logística</text><text class="lane-count" x="1478" y="111">4 tablas</text><line x1="1478" y1="117" x2="1818" y2="117" stroke="#bc8cff" opacity=".25"/><rect class="lane-band" x="1934" y="74" width="372" height="1912" rx="14"/><text class="lane-title" x="1950" y="96" fill="#f85149">Auditoría</text><text class="lane-count" x="1950" y="111">1 tablas</text><line x1="1950" y1="117" x2="2290" y2="117" stroke="#f85149" opacity=".25"/>
+    <path class="edge" data-from="tb_addresses" data-to="tb_countries" data-col="country_ID" d="M 402 1577.0 C 460 1577.0, 460 1275.0, 402 1275.0"/>
+<circle cx="402" cy="1577.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="1275.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="410" y="1572.0">N</text>
+<path class="edge" data-from="tb_addresses" data-to="tb_users" data-col="user_ID" d="M 402 1577.0 C 460 1577.0, 460 243.0, 402 243.0"/>
+<circle cx="402" cy="1577.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="410" y="1572.0">N</text>
+<path class="edge" data-from="tb_carts" data-to="tb_users" data-col="user_ID" d="M 1006 210.0 C 728.16 210.0, 679.84 243.0, 402 243.0"/>
+<circle cx="1006" cy="210.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="205.0">1</text>
+<path class="edge" data-from="tb_inventory" data-to="tb_products" data-col="product_ID" d="M 874 1544.0 C 932 1544.0, 932 523.0, 874 523.0"/>
+<circle cx="874" cy="1544.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="1539.0">N</text>
+<path class="edge" data-from="tb_inventory" data-to="tb_warehouses" data-col="warehouse_ID" d="M 874 1544.0 C 932 1544.0, 932 1791.0, 874 1791.0"/>
+<circle cx="874" cy="1544.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="1791.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="1539.0">N</text>
+<path class="edge" data-from="tb_orders" data-to="tb_addresses" data-col="shipping_address_ID" d="M 1006 737.0 C 728.16 737.0, 679.84 1577.0, 402 1577.0"/>
+<circle cx="1006" cy="737.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="1577.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="732.0">N</text>
+<path class="edge" data-from="tb_orders" data-to="tb_coupons" data-col="coupon_ID" d="M 1346 737.0 C 1404 737.0, 1404 1330.0, 1346 1330.0"/>
+<circle cx="1346" cy="737.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1346" cy="1330.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1354" y="732.0">N</text>
+<path class="edge" data-from="tb_orders" data-to="tb_users" data-col="user_ID" d="M 1006 737.0 C 728.16 737.0, 679.84 243.0, 402 243.0"/>
+<circle cx="1006" cy="737.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="732.0">N</text>
+<path class="edge" data-from="tb_payments" data-to="tb_orders" data-col="order_ID" d="M 1478 243.0 C 1417.28 243.0, 1406.72 737.0, 1346 737.0"/>
+<circle cx="1478" cy="243.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1346" cy="737.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1486" y="238.0">1</text>
+<path class="edge" data-from="tb_people" data-to="tb_countries" data-col="country_ID" d="M 402 556.0 C 460 556.0, 460 1275.0, 402 1275.0"/>
+<circle cx="402" cy="556.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="1275.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="410" y="551.0">N</text>
+<path class="edge" data-from="tb_people" data-to="tb_users" data-col="user_ID" d="M 402 556.0 C 460 556.0, 460 243.0, 402 243.0"/>
+<circle cx="402" cy="556.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="410" y="551.0">1</text>
+<path class="edge" data-from="tb_products" data-to="tb_suppliers" data-col="supplier_ID" d="M 874 523.0 C 932 523.0, 932 1017.0, 874 1017.0"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="1017.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="518.0">N</text>
+<path class="edge" data-from="tb_reviews" data-to="tb_products" data-col="product_ID" d="M 1006 1632.0 C 945.28 1632.0, 934.72 523.0, 874 523.0"/>
+<circle cx="1006" cy="1632.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="1627.0">N</text>
+<path class="edge" data-from="tb_reviews" data-to="tb_users" data-col="user_ID" d="M 1006 1632.0 C 728.16 1632.0, 679.84 243.0, 402 243.0"/>
+<circle cx="1006" cy="1632.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="1627.0">N</text>
+<path class="edge" data-from="tb_shipments" data-to="tb_addresses" data-col="address_ID" d="M 1478 814.0 C 983.04 814.0, 896.96 1577.0, 402 1577.0"/>
+<circle cx="1478" cy="814.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="1577.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1486" y="809.0">N</text>
+<path class="edge" data-from="tb_shipments" data-to="tb_carriers" data-col="carrier_ID" d="M 1818 814.0 C 1876 814.0, 1876 1083.0, 1818 1083.0"/>
+<circle cx="1818" cy="814.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1818" cy="1083.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1826" y="809.0">N</text>
+<path class="edge" data-from="tb_shipments" data-to="tb_orders" data-col="order_ID" d="M 1478 814.0 C 1417.28 814.0, 1406.72 737.0, 1346 737.0"/>
+<circle cx="1478" cy="814.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1346" cy="737.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1486" y="809.0">1</text>
+<path class="edge" data-from="tb_suppliers" data-to="tb_countries" data-col="country_ID" d="M 534 1017.0 C 473.28 1017.0, 462.72 1275.0, 402 1275.0"/>
+<circle cx="534" cy="1017.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="1275.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="542" y="1012.0">N</text>
+<path class="edge" data-from="tb_transactions" data-to="tb_payments" data-col="payment_ID" d="M 1818 523.0 C 1876 523.0, 1876 243.0, 1818 243.0"/>
+<circle cx="1818" cy="523.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1818" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1826" y="518.0">N</text>
+<path class="edge" data-from="tbc_categories" data-to="tbc_categories" data-col="sup_id_category" d="M 874 156 C 930 156, 930 186, 874 186"/>
+<circle cx="874" cy="156" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="186" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="151">N</text>
+<path class="edge" data-from="tbd_carts_products" data-to="tb_carts" data-col="cart_ID" d="M 1346 435.0 C 1404 435.0, 1404 210.0, 1346 210.0"/>
+<circle cx="1346" cy="435.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1346" cy="210.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1354" y="430.0">N</text>
+<path class="edge" data-from="tbd_carts_products" data-to="tb_products" data-col="product_ID" d="M 1006 435.0 C 945.28 435.0, 934.72 523.0, 874 523.0"/>
+<circle cx="1006" cy="435.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="430.0">N</text>
+<path class="edge" data-from="tbd_orders_products" data-to="tb_orders" data-col="order_ID" d="M 1346 1039.0 C 1404 1039.0, 1404 737.0, 1346 737.0"/>
+<circle cx="1346" cy="1039.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="1346" cy="737.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1354" y="1034.0">N</text>
+<path class="edge" data-from="tbd_orders_products" data-to="tb_products" data-col="product_ID" d="M 1006 1039.0 C 945.28 1039.0, 934.72 523.0, 874 523.0"/>
+<circle cx="1006" cy="1039.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="1034.0">N</text>
+<path class="edge" data-from="tbd_products_categories" data-to="tbc_categories" data-col="category_ID" d="M 874 781.0 C 932 781.0, 932 232.0, 874 232.0"/>
+<circle cx="874" cy="781.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="232.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="776.0">N</text>
+<path class="edge" data-from="tbd_products_categories" data-to="tb_products" data-col="product_ID" d="M 874 781.0 C 932 781.0, 932 523.0, 874 523.0"/>
+<circle cx="874" cy="781.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="776.0">N</text>
+<path class="edge" data-from="tbd_products_users_providers" data-to="tb_products" data-col="product_ID" d="M 874 1286.0 C 932 1286.0, 932 523.0, 874 523.0"/>
+<circle cx="874" cy="1286.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="882" y="1281.0">N</text>
+<path class="edge" data-from="tbd_products_users_providers" data-to="tb_users" data-col="user_ID" d="M 534 1286.0 C 473.28 1286.0, 462.72 243.0, 402 243.0"/>
+<circle cx="534" cy="1286.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="542" y="1281.0">N</text>
+<path class="edge" data-from="tbd_users_roles" data-to="tb_roles" data-col="role_ID" d="M 402 1050.0 C 460 1050.0, 460 836.0, 402 836.0"/>
+<circle cx="402" cy="1050.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="836.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="410" y="1045.0">N</text>
+<path class="edge" data-from="tbd_users_roles" data-to="tb_users" data-col="user_ID" d="M 402 1050.0 C 460 1050.0, 460 243.0, 402 243.0"/>
+<circle cx="402" cy="1050.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="410" y="1045.0">N</text>
+<path class="edge" data-from="tbd_users_wishlist_products" data-to="tb_products" data-col="product_ID" d="M 1006 1868.0 C 945.28 1868.0, 934.72 523.0, 874 523.0"/>
+<circle cx="1006" cy="1868.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="874" cy="523.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="1863.0">N</text>
+<path class="edge" data-from="tbd_users_wishlist_products" data-to="tb_users" data-col="user_ID" d="M 1006 1868.0 C 728.16 1868.0, 679.84 243.0, 402 243.0"/>
+<circle cx="1006" cy="1868.0" r="2.6" fill="#58a6ff" opacity=".8"/>
+<circle cx="402" cy="243.0" r="2.6" fill="#3fb950" opacity=".8"/>
+<text class="edge-label" x="1014" y="1863.0">N</text>
+    <g class="entity" data-id="tb_addresses" transform="translate(62,1412)">
+<rect class="box" x="0" y="0" width="340" height="330" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#58a6ff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_addresses</text>
+<text class="sub" x="14" y="38">1,875 registros · 12 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#58a6ff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-fk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-fk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">country_ID</text>
+<text class="atype" x="328" y="115" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">address_type</text>
+<text class="atype" x="328" y="137" text-anchor="end">enum(&#x27;Envio&#x27;,&#x27;Facturacion&#x27;)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">street</text>
+<text class="atype" x="328" y="159" text-anchor="end">varchar(150)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">city</text>
+<text class="atype" x="328" y="181" text-anchor="end">varchar(80)</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">state</text>
+<text class="atype" x="328" y="203" text-anchor="end">varchar(80)</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">postal_code</text>
+<text class="atype" x="328" y="225" text-anchor="end">varchar(15)</text>
+<line class="row-sep" x1="10" y1="232" x2="330" y2="232"/>
+<text class="attr" x="14" y="247" font-weight="400" fill="#c9d5e4">is_default</text>
+<text class="atype" x="328" y="247" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="254" x2="330" y2="254"/>
+<text class="attr" x="14" y="269" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="269" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="276" x2="330" y2="276"/>
+<text class="attr" x="14" y="291" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="291" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="298" x2="330" y2="298"/>
+<text class="attr" x="14" y="313" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="313" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_carriers" transform="translate(1478,984)">
+<rect class="box" x="0" y="0" width="340" height="198" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#bc8cff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_carriers</text>
+<text class="sub" x="14" y="38">5 registros · 6 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#bc8cff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">name</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(80)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">tracking_url</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(150)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">phone</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(25)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_carts" transform="translate(1006,122)">
+<rect class="box" x="0" y="0" width="340" height="176" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_carts</text>
+<text class="sub" x="14" y="38">400 registros · 5 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="400" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="115" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="137" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="159" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_countries" transform="translate(62,1176)">
+<rect class="box" x="0" y="0" width="340" height="198" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#58a6ff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_countries</text>
+<text class="sub" x="14" y="38">30 registros · 6 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#58a6ff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">iso_code</text>
+<text class="atype" x="328" y="93" text-anchor="end">char(3)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-uk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">name</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(80)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">region</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(50)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_coupons" transform="translate(1006,1176)">
+<rect class="box" x="0" y="0" width="340" height="308" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_coupons</text>
+<text class="sub" x="14" y="38">8 registros · 11 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">code</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(25)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">description</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(150)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">discount_type</text>
+<text class="atype" x="328" y="137" text-anchor="end">enum(&#x27;Porcentaje&#x27;,&#x27;Monto&#x27;)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">discount_value</text>
+<text class="atype" x="328" y="159" text-anchor="end">decimal(10,2)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">valid_from</text>
+<text class="atype" x="328" y="181" text-anchor="end">date</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">valid_to</text>
+<text class="atype" x="328" y="203" text-anchor="end">date</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">usage_limit</text>
+<text class="atype" x="328" y="225" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="232" x2="330" y2="232"/>
+<text class="attr" x="14" y="247" font-weight="400" fill="#c9d5e4">used_count</text>
+<text class="atype" x="328" y="247" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="254" x2="330" y2="254"/>
+<text class="attr" x="14" y="269" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="269" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="276" x2="330" y2="276"/>
+<text class="attr" x="14" y="291" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="291" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_inventory" transform="translate(534,1434)">
+<rect class="box" x="0" y="0" width="340" height="220" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_inventory</text>
+<text class="sub" x="14" y="38">7,000 registros · 7 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-fk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-fk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">warehouse_ID</text>
+<text class="atype" x="328" y="115" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">stock</text>
+<text class="atype" x="328" y="137" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">reserved_stock</text>
+<text class="atype" x="328" y="159" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">reorder_level</text>
+<text class="atype" x="328" y="181" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">last_restock</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_logs" transform="translate(1950,122)">
+<rect class="box" x="0" y="0" width="340" height="242" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#f85149"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_logs</text>
+<text class="sub" x="14" y="38">51,107 registros · 8 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#f85149" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<text class="attr" x="14" y="93" font-weight="400" fill="#c9d5e4">table_name</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(50)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">table_operation</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(20)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">db_user</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(100)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">entity_id</text>
+<text class="atype" x="328" y="159" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">operation_description</text>
+<text class="atype" x="328" y="181" text-anchor="end">text</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">operation_date</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">operation_status</text>
+<text class="atype" x="328" y="225" text-anchor="end">bit(1)</text>
+</g>
+<g class="entity" data-id="tb_orders" transform="translate(1006,572)">
+<rect class="box" x="0" y="0" width="340" height="330" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_orders</text>
+<text class="sub" x="14" y="38">400 registros · 12 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-fk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-uk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">order_number</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(25)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<rect class="badge b-fk" x="14" y="129" width="18" height="10" rx="2"/>
+<text x="23" y="137" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="137" font-weight="400" fill="#e6edf3">shipping_address_ID</text>
+<text class="atype" x="328" y="137" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<rect class="badge b-fk" x="14" y="151" width="18" height="10" rx="2"/>
+<text x="23" y="159" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="159" font-weight="400" fill="#e6edf3">coupon_ID</text>
+<text class="atype" x="328" y="159" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="181" text-anchor="end">enum(&#x27;Pendiente&#x27;,&#x27;Pagada&#x27;,&#x27;Enviada&#x27;,&#x27;Entregada&#x27;,&#x27;Cancelada&#x27;)</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">subtotal</text>
+<text class="atype" x="328" y="203" text-anchor="end">decimal(12,2)</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">tax</text>
+<text class="atype" x="328" y="225" text-anchor="end">decimal(12,2)</text>
+<line class="row-sep" x1="10" y1="232" x2="330" y2="232"/>
+<text class="attr" x="14" y="247" font-weight="400" fill="#c9d5e4">shipping_cost</text>
+<text class="atype" x="328" y="247" text-anchor="end">decimal(10,2)</text>
+<line class="row-sep" x1="10" y1="254" x2="330" y2="254"/>
+<text class="attr" x="14" y="269" font-weight="400" fill="#c9d5e4">total</text>
+<text class="atype" x="328" y="269" text-anchor="end">decimal(12,2)</text>
+<line class="row-sep" x1="10" y1="276" x2="330" y2="276"/>
+<text class="attr" x="14" y="291" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="291" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="298" x2="330" y2="298"/>
+<text class="attr" x="14" y="313" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="313" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_payments" transform="translate(1478,122)">
+<rect class="box" x="0" y="0" width="340" height="242" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#bc8cff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_payments</text>
+<text class="sub" x="14" y="38">240 registros · 8 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#bc8cff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="400" fill="#e6edf3">order_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">method</text>
+<text class="atype" x="328" y="115" text-anchor="end">enum(&#x27;Tarjeta&#x27;,&#x27;PayPal&#x27;,&#x27;Transferencia&#x27;,&#x27;Efectivo&#x27;)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">amount</text>
+<text class="atype" x="328" y="137" text-anchor="end">decimal(12,2)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">enum(&#x27;Pendiente&#x27;,&#x27;Aprobado&#x27;,&#x27;Rechazado&#x27;,&#x27;Reembolsado&#x27;)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<rect class="badge b-uk" x="14" y="173" width="18" height="10" rx="2"/>
+<text x="23" y="181" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="181" font-weight="400" fill="#e6edf3">reference</text>
+<text class="atype" x="328" y="181" text-anchor="end">varchar(50)</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">paid_at</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="225" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_people" transform="translate(62,402)">
+<rect class="box" x="0" y="0" width="340" height="308" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#58a6ff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_people</text>
+<text class="sub" x="14" y="38">7,508 registros · 11 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#58a6ff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="400" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">first_name</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(60)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">last_name</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(60)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">birth_date</text>
+<text class="atype" x="328" y="159" text-anchor="end">date</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">gender</text>
+<text class="atype" x="328" y="181" text-anchor="end">enum(&#x27;M&#x27;,&#x27;F&#x27;,&#x27;Otro&#x27;)</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<rect class="badge b-fk" x="14" y="195" width="18" height="10" rx="2"/>
+<text x="23" y="203" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="203" font-weight="400" fill="#e6edf3">country_ID</text>
+<text class="atype" x="328" y="203" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">phone</text>
+<text class="atype" x="328" y="225" text-anchor="end">varchar(25)</text>
+<line class="row-sep" x1="10" y1="232" x2="330" y2="232"/>
+<text class="attr" x="14" y="247" font-weight="400" fill="#c9d5e4">document_number</text>
+<text class="atype" x="328" y="247" text-anchor="end">varchar(30)</text>
+<line class="row-sep" x1="10" y1="254" x2="330" y2="254"/>
+<text class="attr" x="14" y="269" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="269" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="276" x2="330" y2="276"/>
+<text class="attr" x="14" y="291" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="291" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_products" transform="translate(534,380)">
+<rect class="box" x="0" y="0" width="340" height="286" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_products</text>
+<text class="sub" x="14" y="38">7,000 registros · 10 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">sku</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(30)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">name</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(150)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">description</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(255)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">price</text>
+<text class="atype" x="328" y="159" text-anchor="end">decimal(10,2)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">stock</text>
+<text class="atype" x="328" y="181" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="203" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<rect class="badge b-fk" x="14" y="217" width="18" height="10" rx="2"/>
+<text x="23" y="225" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="225" font-weight="400" fill="#e6edf3">supplier_ID</text>
+<text class="atype" x="328" y="225" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="232" x2="330" y2="232"/>
+<text class="attr" x="14" y="247" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="247" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="254" x2="330" y2="254"/>
+<text class="attr" x="14" y="269" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="269" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_reviews" transform="translate(1006,1522)">
+<rect class="box" x="0" y="0" width="340" height="220" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_reviews</text>
+<text class="sub" x="14" y="38">134 registros · 7 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-fk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-fk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="115" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">rating</text>
+<text class="atype" x="328" y="137" text-anchor="end">tinyint</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">comment</text>
+<text class="atype" x="328" y="159" text-anchor="end">varchar(500)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="181" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_roles" transform="translate(62,748)">
+<rect class="box" x="0" y="0" width="340" height="176" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#58a6ff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_roles</text>
+<text class="sub" x="14" y="38">7 registros · 5 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#58a6ff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">tinyint</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">name</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(30)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">description</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(180)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="137" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="159" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_shipments" transform="translate(1478,682)">
+<rect class="box" x="0" y="0" width="340" height="264" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#bc8cff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_shipments</text>
+<text class="sub" x="14" y="38">151 registros · 9 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#bc8cff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="400" fill="#e6edf3">order_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-fk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">carrier_ID</text>
+<text class="atype" x="328" y="115" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<rect class="badge b-uk" x="14" y="129" width="18" height="10" rx="2"/>
+<text x="23" y="137" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="137" font-weight="400" fill="#e6edf3">tracking_number</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(50)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">enum(&#x27;Preparando&#x27;,&#x27;EnTransito&#x27;,&#x27;Entregado&#x27;,&#x27;Devuelto&#x27;)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">shipped_at</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">delivered_at</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<rect class="badge b-fk" x="14" y="217" width="18" height="10" rx="2"/>
+<text x="23" y="225" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="225" font-weight="400" fill="#e6edf3">address_ID</text>
+<text class="atype" x="328" y="225" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="232" x2="330" y2="232"/>
+<text class="attr" x="14" y="247" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="247" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_suppliers" transform="translate(534,896)">
+<rect class="box" x="0" y="0" width="340" height="242" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_suppliers</text>
+<text class="sub" x="14" y="38">20 registros · 8 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<text class="attr" x="14" y="93" font-weight="400" fill="#c9d5e4">name</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(120)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-uk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">tax_id</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(20)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<rect class="badge b-uk" x="14" y="129" width="18" height="10" rx="2"/>
+<text x="23" y="137" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="137" font-weight="400" fill="#e6edf3">email</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(120)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">phone</text>
+<text class="atype" x="328" y="159" text-anchor="end">varchar(25)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<rect class="badge b-fk" x="14" y="173" width="18" height="10" rx="2"/>
+<text x="23" y="181" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="181" font-weight="400" fill="#e6edf3">country_ID</text>
+<text class="atype" x="328" y="181" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="203" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="225" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_transactions" transform="translate(1478,402)">
+<rect class="box" x="0" y="0" width="340" height="242" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#bc8cff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_transactions</text>
+<text class="sub" x="14" y="38">240 registros · 8 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#bc8cff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-fk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">payment_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-uk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">transaction_code</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(50)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">gateway</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(40)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">amount</text>
+<text class="atype" x="328" y="159" text-anchor="end">decimal(12,2)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="181" text-anchor="end">enum(&#x27;Aprobada&#x27;,&#x27;Rechazada&#x27;,&#x27;Pendiente&#x27;)</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">response_code</text>
+<text class="atype" x="328" y="203" text-anchor="end">varchar(10)</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">created_at</text>
+<text class="atype" x="328" y="225" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_users" transform="translate(62,122)">
+<rect class="box" x="0" y="0" width="340" height="242" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#58a6ff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_users</text>
+<text class="sub" x="14" y="38">7,508 registros · 8 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#58a6ff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">email</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(120)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<rect class="badge b-uk" x="14" y="107" width="18" height="10" rx="2"/>
+<text x="23" y="115" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="115" font-weight="400" fill="#e6edf3">nick</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(50)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">password</text>
+<text class="atype" x="328" y="137" text-anchor="end">varchar(255)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="210" x2="330" y2="210"/>
+<text class="attr" x="14" y="225" font-weight="400" fill="#c9d5e4">last_login</text>
+<text class="atype" x="328" y="225" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tb_warehouses" transform="translate(534,1692)">
+<rect class="box" x="0" y="0" width="340" height="198" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tb_warehouses</text>
+<text class="sub" x="14" y="38">5 registros · 6 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">name</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(80)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">location</text>
+<text class="atype" x="328" y="115" text-anchor="end">varchar(150)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">capacity</text>
+<text class="atype" x="328" y="137" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tbc_categories" transform="translate(534,122)">
+<rect class="box" x="0" y="0" width="340" height="220" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbc_categories</text>
+<text class="sub" x="14" y="38">100 registros · 7 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<text class="attr" x="36" y="71" font-weight="700" fill="#e6edf3">ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int unsigned</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-uk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">UK</text>
+<text class="attr" x="36" y="93" font-weight="400" fill="#e6edf3">name</text>
+<text class="atype" x="328" y="93" text-anchor="end">varchar(120)</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">description</text>
+<text class="atype" x="328" y="115" text-anchor="end">text</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<rect class="badge b-fk" x="14" y="129" width="18" height="10" rx="2"/>
+<text x="23" y="137" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="36" y="137" font-weight="400" fill="#e6edf3">sup_id_category</text>
+<text class="atype" x="328" y="137" text-anchor="end">int unsigned</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tbd_carts_products" transform="translate(1006,336)">
+<rect class="box" x="0" y="0" width="340" height="198" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbd_carts_products</text>
+<text class="sub" x="14" y="38">799 registros · 6 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="63" width="18" height="10" rx="2"/>
+<text x="45" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="71" font-weight="700" fill="#e6edf3">cart_ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-pk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="700" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">quantity</text>
+<text class="atype" x="328" y="115" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">unit_price</text>
+<text class="atype" x="328" y="137" text-anchor="end">decimal(10,2)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="159" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">added_at</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tbd_orders_products" transform="translate(1006,940)">
+<rect class="box" x="0" y="0" width="340" height="198" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbd_orders_products</text>
+<text class="sub" x="14" y="38">799 registros · 6 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="63" width="18" height="10" rx="2"/>
+<text x="45" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="71" font-weight="700" fill="#e6edf3">order_ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-pk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="700" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">quantity</text>
+<text class="atype" x="328" y="115" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">unit_price</text>
+<text class="atype" x="328" y="137" text-anchor="end">decimal(10,2)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">discount</text>
+<text class="atype" x="328" y="159" text-anchor="end">decimal(10,2)</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">subtotal</text>
+<text class="atype" x="328" y="181" text-anchor="end">decimal(12,2)</text>
+</g>
+<g class="entity" data-id="tbd_products_categories" transform="translate(534,704)">
+<rect class="box" x="0" y="0" width="340" height="154" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbd_products_categories</text>
+<text class="sub" x="14" y="38">9,240 registros · 4 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="63" width="18" height="10" rx="2"/>
+<text x="45" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="71" font-weight="700" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-pk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="700" fill="#e6edf3">category_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int unsigned</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="115" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">assigned_at</text>
+<text class="atype" x="328" y="137" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tbd_products_users_providers" transform="translate(534,1176)">
+<rect class="box" x="0" y="0" width="340" height="220" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#3fb950"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbd_products_users_providers</text>
+<text class="sub" x="14" y="38">7,000 registros · 7 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#3fb950" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="63" width="18" height="10" rx="2"/>
+<text x="45" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="71" font-weight="700" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-pk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="700" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">type_ownership</text>
+<text class="atype" x="328" y="115" text-anchor="end">enum(&#x27;Owner&#x27;,&#x27;Reseller&#x27;,&#x27;Distributor&#x27;)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="137" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">avalaible_date</text>
+<text class="atype" x="328" y="159" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="166" x2="330" y2="166"/>
+<text class="attr" x="14" y="181" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="181" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="188" x2="330" y2="188"/>
+<text class="attr" x="14" y="203" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="203" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tbd_users_roles" transform="translate(62,962)">
+<rect class="box" x="0" y="0" width="340" height="176" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#58a6ff"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbd_users_roles</text>
+<text class="sub" x="14" y="38">8 registros · 5 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#58a6ff" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="63" width="18" height="10" rx="2"/>
+<text x="45" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="71" font-weight="700" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-pk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="700" fill="#e6edf3">role_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">tinyint</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">is_default</text>
+<text class="atype" x="328" y="115" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="137" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">assigned_at</text>
+<text class="atype" x="328" y="159" text-anchor="end">datetime</text>
+</g>
+<g class="entity" data-id="tbd_users_wishlist_products" transform="translate(1006,1780)">
+<rect class="box" x="0" y="0" width="340" height="176" rx="9"/>
+<path class="accent" d="M 0 9 Q 0 0 9 0 L 331 0 Q 340 0 340 9" stroke="#d29922"/>
+<rect class="head" x="0" y="0" width="340" height="52" rx="9"/>
+<rect class="head" x="0" y="42" width="340" height="10"/>
+<text class="tname" x="14" y="21">tbd_users_wishlist_products</text>
+<text class="sub" x="14" y="38">134 registros · 5 columnas</text>
+<circle cx="323" cy="26" r="4" fill="#d29922" opacity=".9"/>
+<line class="row-sep" x1="10" y1="56" x2="330" y2="56"/>
+<rect class="badge b-pk" x="14" y="63" width="18" height="10" rx="2"/>
+<text x="23" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="63" width="18" height="10" rx="2"/>
+<text x="45" y="71" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="71" font-weight="700" fill="#e6edf3">user_ID</text>
+<text class="atype" x="328" y="71" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="78" x2="330" y2="78"/>
+<rect class="badge b-pk" x="14" y="85" width="18" height="10" rx="2"/>
+<text x="23" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">PK</text>
+<rect class="badge b-fk" x="36" y="85" width="18" height="10" rx="2"/>
+<text x="45" y="93" text-anchor="middle" font-size="6.6" font-weight="800" fill="#0b0f17">FK</text>
+<text class="attr" x="58" y="93" font-weight="700" fill="#e6edf3">product_ID</text>
+<text class="atype" x="328" y="93" text-anchor="end">int</text>
+<line class="row-sep" x1="10" y1="100" x2="330" y2="100"/>
+<text class="attr" x="14" y="115" font-weight="400" fill="#c9d5e4">status</text>
+<text class="atype" x="328" y="115" text-anchor="end">bit(1)</text>
+<line class="row-sep" x1="10" y1="122" x2="330" y2="122"/>
+<text class="attr" x="14" y="137" font-weight="400" fill="#c9d5e4">creation_date</text>
+<text class="atype" x="328" y="137" text-anchor="end">datetime</text>
+<line class="row-sep" x1="10" y1="144" x2="330" y2="144"/>
+<text class="attr" x="14" y="159" font-weight="400" fill="#c9d5e4">last_update</text>
+<text class="atype" x="328" y="159" text-anchor="end">datetime</text>
+</g>
+  </svg>
+  <div class="hint">Arrastra para mover · rueda para acercar · Esc para restablecer</div>
+  <div class="legend">
+    <span><i class="pk"></i>PK llave primaria</span>
+    <span><i class="fk"></i>FK llave foránea</span>
+    <span><i class="uk"></i>UK llave única</span>
+  </div>
+</div>
+
+<div class="dictionary">
+  <h2>Resumen de objetos</h2>
+  <p class="lead">Base <code>db_test</code> en MySQL 8.0.36, instancia <code>127.0.0.1:40107</code>.
+  25 tablas, 72 triggers, 25 vistas,
+  7 procedimientos, 18 funciones y 2 eventos.
+  Roles del sistema: <code>superadmin</code>, <code>admin</code>, <code>support</code>, <code>seller</code>, <code>buyer</code>, <code>common_user</code>, <code>user_not_registered</code>.</p>
+</div>
+
+<section class="dictionary"><h2>Diccionario de datos</h2><p class="lead">Cada ficha se genera desde <code>information_schema</code>: tipos reales, nulabilidad, valores por omisión, llaves primarias, únicas y foráneas, restricciones referenciales e inventario de triggers y vistas de trazabilidad.</p><details class="tbl" open><summary>Matriz de llaves foráneas<span class="rows">32 relaciones</span></summary><div class="body"><table class="dtable"><thead><tr><th>#</th><th>Tabla hija</th><th>Columna</th><th>Card.</th><th>Tabla padre</th><th>Columna padre</th><th>ON DELETE</th></tr></thead><tbody><tr><td>1</td><td><code>tb_addresses</code></td><td><code>country_ID</code></td><td>N : 1</td><td><code>tb_countries</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>2</td><td><code>tb_addresses</code></td><td><code>user_ID</code></td><td>N : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>3</td><td><code>tb_carts</code></td><td><code>user_ID</code></td><td>1 : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>4</td><td><code>tb_inventory</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>5</td><td><code>tb_inventory</code></td><td><code>warehouse_ID</code></td><td>N : 1</td><td><code>tb_warehouses</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>6</td><td><code>tb_orders</code></td><td><code>shipping_address_ID</code></td><td>N : 1</td><td><code>tb_addresses</code></td><td><code>ID</code></td><td>SET NULL</td></tr><tr><td>7</td><td><code>tb_orders</code></td><td><code>coupon_ID</code></td><td>N : 1</td><td><code>tb_coupons</code></td><td><code>ID</code></td><td>SET NULL</td></tr><tr><td>8</td><td><code>tb_orders</code></td><td><code>user_ID</code></td><td>N : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>9</td><td><code>tb_payments</code></td><td><code>order_ID</code></td><td>1 : 1</td><td><code>tb_orders</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>10</td><td><code>tb_people</code></td><td><code>country_ID</code></td><td>N : 1</td><td><code>tb_countries</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>11</td><td><code>tb_people</code></td><td><code>user_ID</code></td><td>1 : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>12</td><td><code>tb_products</code></td><td><code>supplier_ID</code></td><td>N : 1</td><td><code>tb_suppliers</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>13</td><td><code>tb_reviews</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>14</td><td><code>tb_reviews</code></td><td><code>user_ID</code></td><td>N : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>15</td><td><code>tb_shipments</code></td><td><code>address_ID</code></td><td>N : 1</td><td><code>tb_addresses</code></td><td><code>ID</code></td><td>SET NULL</td></tr><tr><td>16</td><td><code>tb_shipments</code></td><td><code>carrier_ID</code></td><td>N : 1</td><td><code>tb_carriers</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>17</td><td><code>tb_shipments</code></td><td><code>order_ID</code></td><td>1 : 1</td><td><code>tb_orders</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>18</td><td><code>tb_suppliers</code></td><td><code>country_ID</code></td><td>N : 1</td><td><code>tb_countries</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>19</td><td><code>tb_transactions</code></td><td><code>payment_ID</code></td><td>N : 1</td><td><code>tb_payments</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>20</td><td><code>tbc_categories</code></td><td><code>sup_id_category</code></td><td>N : 1</td><td><code>tbc_categories</code></td><td><code>ID</code></td><td>SET NULL</td></tr><tr><td>21</td><td><code>tbd_carts_products</code></td><td><code>cart_ID</code></td><td>N : 1</td><td><code>tb_carts</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>22</td><td><code>tbd_carts_products</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>23</td><td><code>tbd_orders_products</code></td><td><code>order_ID</code></td><td>N : 1</td><td><code>tb_orders</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>24</td><td><code>tbd_orders_products</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>25</td><td><code>tbd_products_categories</code></td><td><code>category_ID</code></td><td>N : 1</td><td><code>tbc_categories</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>26</td><td><code>tbd_products_categories</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>27</td><td><code>tbd_products_users_providers</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>28</td><td><code>tbd_products_users_providers</code></td><td><code>user_ID</code></td><td>N : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>29</td><td><code>tbd_users_roles</code></td><td><code>role_ID</code></td><td>N : 1</td><td><code>tb_roles</code></td><td><code>ID</code></td><td>RESTRICT</td></tr><tr><td>30</td><td><code>tbd_users_roles</code></td><td><code>user_ID</code></td><td>N : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>31</td><td><code>tbd_users_wishlist_products</code></td><td><code>product_ID</code></td><td>N : 1</td><td><code>tb_products</code></td><td><code>ID</code></td><td>CASCADE</td></tr><tr><td>32</td><td><code>tbd_users_wishlist_products</code></td><td><code>user_ID</code></td><td>N : 1</td><td><code>tb_users</code></td><td><code>ID</code></td><td>CASCADE</td></tr></tbody></table></div></details><details class="tbl"><summary><code>tb_addresses</code><span class="tag">2 FK</span><span class="tag">PK ID</span><span class="rows">1,875 registros · 12 columnas</span></summary><div class="body"><p class="lead">Direcciones de envío y facturación registradas por los usuarios.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>country_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>País asociado al registro (FK a tb_countries).</td></tr><tr><td><code>address_type</code></td><td><code>enum(&#x27;Envio&#x27;,&#x27;Facturacion&#x27;)</code></td><td>No</td><td>—</td><td><code>Envio</code></td><td>Tipo de dirección: Envio o Facturacion.</td></tr><tr><td><code>street</code></td><td><code>varchar(150)</code></td><td>No</td><td>—</td><td><code></code></td><td>Calle, número y datos de ubicación de la dirección.</td></tr><tr><td><code>city</code></td><td><code>varchar(80)</code></td><td>No</td><td>—</td><td><code></code></td><td>Ciudad de la dirección.</td></tr><tr><td><code>state</code></td><td><code>varchar(80)</code></td><td>No</td><td>—</td><td><code></code></td><td>Estado o provincia de la dirección.</td></tr><tr><td><code>postal_code</code></td><td><code>varchar(15)</code></td><td>No</td><td>—</td><td><code></code></td><td>Código postal de la dirección.</td></tr><tr><td><code>is_default</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;0&#x27;</code></td><td>Indica si es la dirección predeterminada del usuario (b&#x27;1&#x27; = sí).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Vigencia de la dirección (b&#x27;1&#x27; activa, b&#x27;0&#x27; inactiva).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>country_ID</code> → <code>tb_countries.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_addresses</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_carriers</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">5 registros · 6 columnas</span></summary><div class="body"><p class="lead">Paqueterías que trasladan los envíos a domicilio.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>name</code></td><td><code>varchar(80)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Nombre de la paquetería.</td></tr><tr><td><code>tracking_url</code></td><td><code>varchar(150)</code></td><td>No</td><td>—</td><td><code></code></td><td>URL de rastreo del envío en el sitio de la paquetería.</td></tr><tr><td><code>phone</code></td><td><code>varchar(25)</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Teléfono de contacto.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_carriers</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_carts</code><span class="tag">1 FK</span><span class="tag">PK ID</span><span class="rows">400 registros · 5 columnas</span></summary><div class="body"><p class="lead">Carritos de compra; cada usuario posee como máximo uno activo.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-uk">UK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_carts</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_countries</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">30 registros · 6 columnas</span></summary><div class="body"><p class="lead">Catálogo de países con su región geográfica.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>iso_code</code></td><td><code>char(3)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Código ISO del país (tres letras).</td></tr><tr><td><code>name</code></td><td><code>varchar(80)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Nombre oficial del país.</td></tr><tr><td><code>region</code></td><td><code>varchar(50)</code></td><td>No</td><td>—</td><td><code></code></td><td>Región o continente al que pertenece el país.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_countries</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_coupons</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">8 registros · 11 columnas</span></summary><div class="body"><p class="lead">Cupones de descuento aplicables al total de una orden.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>code</code></td><td><code>varchar(25)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Código único del cupón.</td></tr><tr><td><code>description</code></td><td><code>varchar(150)</code></td><td>No</td><td>—</td><td><code></code></td><td>Descripción o campaña del cupón.</td></tr><tr><td><code>discount_type</code></td><td><code>enum(&#x27;Porcentaje&#x27;,&#x27;Monto&#x27;)</code></td><td>No</td><td>—</td><td><code></code></td><td>Tipo de descuento: Porcentaje o Monto.</td></tr><tr><td><code>discount_value</code></td><td><code>decimal(10,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Valor del descuento aplicado.</td></tr><tr><td><code>valid_from</code></td><td><code>date</code></td><td>No</td><td>—</td><td><code></code></td><td>Fecha de inicio de vigencia del cupón.</td></tr><tr><td><code>valid_to</code></td><td><code>date</code></td><td>No</td><td>—</td><td><code></code></td><td>Fecha de fin de vigencia del cupón.</td></tr><tr><td><code>usage_limit</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>100</code></td><td>Número máximo de usos permitidos.</td></tr><tr><td><code>used_count</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>0</code></td><td>Número de veces que se ha utilizado el cupón.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_coupons</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_inventory</code><span class="tag">2 FK</span><span class="tag">PK ID</span><span class="rows">7,000 registros · 7 columnas</span></summary><div class="body"><p class="lead">Existencias de cada producto por almacén, con stock reservado y punto de reorden.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>warehouse_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Almacén donde se resguarda la existencia (FK a tb_warehouses).</td></tr><tr><td><code>stock</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>0</code></td><td>Existencia física disponible en el almacén.</td></tr><tr><td><code>reserved_stock</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>0</code></td><td>Unidades reservadas por órdenes en proceso.</td></tr><tr><td><code>reorder_level</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>10</code></td><td>Nivel mínimo de existencias que dispara el reabastecimiento.</td></tr><tr><td><code>last_restock</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora del último reabastecimiento.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>product_ID</code> → <code>tb_products.ID</code>; <code>warehouse_ID</code> → <code>tb_warehouses.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_inventory</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_logs</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">51,107 registros · 8 columnas</span></summary><div class="body"><p class="lead">Bitácora central de auditoría. Almacena las operaciones realizadas por los 72 triggers.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador del registro de auditoría.</td></tr><tr><td><code>table_name</code></td><td><code>varchar(50)</code></td><td>No</td><td>—</td><td><code></code></td><td>Nombre de la tabla auditada.</td></tr><tr><td><code>table_operation</code></td><td><code>varchar(20)</code></td><td>No</td><td>—</td><td><code></code></td><td>Tipo de operación auditada: Create, Read, Update o Delete.</td></tr><tr><td><code>db_user</code></td><td><code>varchar(100)</code></td><td>No</td><td>—</td><td><code></code></td><td>Usuario de conexión que ejecutó la operación (USER()).</td></tr><tr><td><code>entity_id</code></td><td><code>int</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Identificador del registro afectado en la tabla auditada.</td></tr><tr><td><code>operation_description</code></td><td><code>text</code></td><td>No</td><td>—</td><td><code></code></td><td>Descripción textual del cambio realizado.</td></tr><tr><td><code>operation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora en que se registró la operación.</td></tr><tr><td><code>operation_status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Resultado de la operación auditada (b&#x27;1&#x27; exitosa).</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>—</code> · <b>Triggers:</b> —</p></div></details><details class="tbl"><summary><code>tb_orders</code><span class="tag">3 FK</span><span class="tag">PK ID</span><span class="rows">400 registros · 12 columnas</span></summary><div class="body"><p class="lead">Órdenes de compra generadas por los usuarios.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>order_number</code></td><td><code>varchar(25)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Folio único de la orden.</td></tr><tr><td><code>shipping_address_ID</code></td><td><code>int</code></td><td>Sí</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Dirección de envío de la orden (FK opcional).</td></tr><tr><td><code>coupon_ID</code></td><td><code>int</code></td><td>Sí</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Cupón aplicado a la orden (FK opcional).</td></tr><tr><td><code>status</code></td><td><code>enum(&#x27;Pendiente&#x27;,&#x27;Pagada&#x27;,&#x27;Enviada&#x27;,&#x27;Entregada&#x27;,&#x27;Cancelada&#x27;)</code></td><td>No</td><td>—</td><td><code>Pendiente</code></td><td>Estado de la orden: Pendiente, Pagada, Enviada, Entregada o Cancelada.</td></tr><tr><td><code>subtotal</code></td><td><code>decimal(12,2)</code></td><td>No</td><td>—</td><td><code>0.00</code></td><td>Importe antes de impuestos y envío.</td></tr><tr><td><code>tax</code></td><td><code>decimal(12,2)</code></td><td>No</td><td>—</td><td><code>0.00</code></td><td>Importe de impuestos de la orden.</td></tr><tr><td><code>shipping_cost</code></td><td><code>decimal(10,2)</code></td><td>No</td><td>—</td><td><code>0.00</code></td><td>Costo de envío de la orden.</td></tr><tr><td><code>total</code></td><td><code>decimal(12,2)</code></td><td>No</td><td>—</td><td><code>0.00</code></td><td>Importe total de la orden.</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>shipping_address_ID</code> → <code>tb_addresses.ID</code>; <code>coupon_ID</code> → <code>tb_coupons.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_orders</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_payments</code><span class="tag">1 FK</span><span class="tag">PK ID</span><span class="rows">240 registros · 8 columnas</span></summary><div class="body"><p class="lead">Pago asociado a cada orden (relación 1:1).</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>order_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-uk">UK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Orden relacionada (FK a tb_orders).</td></tr><tr><td><code>method</code></td><td><code>enum(&#x27;Tarjeta&#x27;,&#x27;PayPal&#x27;,&#x27;Transferencia&#x27;,&#x27;Efectivo&#x27;)</code></td><td>No</td><td>—</td><td><code></code></td><td>Método de pago utilizado.</td></tr><tr><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Monto cobrado en el pago.</td></tr><tr><td><code>status</code></td><td><code>enum(&#x27;Pendiente&#x27;,&#x27;Aprobado&#x27;,&#x27;Rechazado&#x27;,&#x27;Reembolsado&#x27;)</code></td><td>No</td><td>—</td><td><code>Pendiente</code></td><td>Estado del pago: Pendiente, Aprobado, Rechazado o Reembolsado.</td></tr><tr><td><code>reference</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Referencia única del pago.</td></tr><tr><td><code>paid_at</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora en que se confirmó el pago.</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>order_ID</code> → <code>tb_orders.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_payments</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_people</code><span class="tag">2 FK</span><span class="tag">PK ID</span><span class="rows">7,508 registros · 11 columnas</span></summary><div class="body"><p class="lead">Datos personales del usuario (relación 1:1 con tb_users).</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-uk">UK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>first_name</code></td><td><code>varchar(60)</code></td><td>No</td><td>—</td><td><code></code></td><td>Nombre(s) de la persona.</td></tr><tr><td><code>last_name</code></td><td><code>varchar(60)</code></td><td>No</td><td>—</td><td><code></code></td><td>Apellido(s) de la persona.</td></tr><tr><td><code>birth_date</code></td><td><code>date</code></td><td>No</td><td>—</td><td><code></code></td><td>Fecha de nacimiento.</td></tr><tr><td><code>gender</code></td><td><code>enum(&#x27;M&#x27;,&#x27;F&#x27;,&#x27;Otro&#x27;)</code></td><td>No</td><td>—</td><td><code></code></td><td>Género de la persona: M, F u Otro.</td></tr><tr><td><code>country_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>País asociado al registro (FK a tb_countries).</td></tr><tr><td><code>phone</code></td><td><code>varchar(25)</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Teléfono de contacto.</td></tr><tr><td><code>document_number</code></td><td><code>varchar(30)</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Número de documento de identidad (opcional).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>country_ID</code> → <code>tb_countries.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_people</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_products</code><span class="tag">1 FK</span><span class="tag">PK ID</span><span class="rows">7,000 registros · 10 columnas</span></summary><div class="body"><p class="lead">Catálogo de productos publicados por los vendedores remotos.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>sku</code></td><td><code>varchar(30)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Código SKU único del producto.</td></tr><tr><td><code>name</code></td><td><code>varchar(150)</code></td><td>No</td><td>—</td><td><code></code></td><td>Nombre comercial del producto.</td></tr><tr><td><code>description</code></td><td><code>varchar(255)</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Descripción comercial del producto.</td></tr><tr><td><code>price</code></td><td><code>decimal(10,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Precio unitario de venta.</td></tr><tr><td><code>stock</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>0</code></td><td>Existencias totales del producto.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Disponibilidad del producto (b&#x27;1&#x27; activo, b&#x27;0&#x27; descontinuado).</td></tr><tr><td><code>supplier_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Proveedor del producto (FK a tb_suppliers).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>supplier_ID</code> → <code>tb_suppliers.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_products</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_reviews</code><span class="tag">2 FK</span><span class="tag">PK ID</span><span class="rows">134 registros · 7 columnas</span></summary><div class="body"><p class="lead">Reseñas y calificaciones de productos escritas por los usuarios.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>rating</code></td><td><code>tinyint</code></td><td>No</td><td>—</td><td><code></code></td><td>Calificación del producto de 1 a 5.</td></tr><tr><td><code>comment</code></td><td><code>varchar(500)</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Comentario escrito por el usuario.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>product_ID</code> → <code>tb_products.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_reviews</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_roles</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">7 registros · 5 columnas</span></summary><div class="body"><p class="lead">Catálogo de los siete roles del sistema.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>tinyint</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador del rol (llave primaria).</td></tr><tr><td><code>name</code></td><td><code>varchar(30)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Nombre del rol: superadmin, admin, support, seller, buyer, common_user o user_not_registered.</td></tr><tr><td><code>description</code></td><td><code>varchar(180)</code></td><td>No</td><td>—</td><td><code></code></td><td>Responsabilidades y alcance del rol.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_roles</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_shipments</code><span class="tag">3 FK</span><span class="tag">PK ID</span><span class="rows">151 registros · 9 columnas</span></summary><div class="body"><p class="lead">Envíos y guías de rastreo asociados a las órdenes pagadas.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>order_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-uk">UK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Orden relacionada (FK a tb_orders).</td></tr><tr><td><code>carrier_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Paquetería del envío (FK a tb_carriers).</td></tr><tr><td><code>tracking_number</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Número de guía único del envío.</td></tr><tr><td><code>status</code></td><td><code>enum(&#x27;Preparando&#x27;,&#x27;EnTransito&#x27;,&#x27;Entregado&#x27;,&#x27;Devuelto&#x27;)</code></td><td>No</td><td>—</td><td><code>Preparando</code></td><td>Estado del envío: Preparando, EnTransito, Entregado o Devuelto.</td></tr><tr><td><code>shipped_at</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de salida del envío.</td></tr><tr><td><code>delivered_at</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de entrega del envío.</td></tr><tr><td><code>address_ID</code></td><td><code>int</code></td><td>Sí</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Dirección de entrega del envío (FK opcional).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>address_ID</code> → <code>tb_addresses.ID</code>; <code>carrier_ID</code> → <code>tb_carriers.ID</code>; <code>order_ID</code> → <code>tb_orders.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_shipments</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_suppliers</code><span class="tag">1 FK</span><span class="tag">PK ID</span><span class="rows">20 registros · 8 columnas</span></summary><div class="body"><p class="lead">Proveedores que abastecen el catálogo de productos.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>name</code></td><td><code>varchar(120)</code></td><td>No</td><td>—</td><td><code></code></td><td>Razón social del proveedor.</td></tr><tr><td><code>tax_id</code></td><td><code>varchar(20)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Identificación fiscal (RFC) del proveedor.</td></tr><tr><td><code>email</code></td><td><code>varchar(120)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Correo de contacto del proveedor.</td></tr><tr><td><code>phone</code></td><td><code>varchar(25)</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Teléfono de contacto.</td></tr><tr><td><code>country_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>País asociado al registro (FK a tb_countries).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>country_ID</code> → <code>tb_countries.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_suppliers</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_transactions</code><span class="tag">1 FK</span><span class="tag">PK ID</span><span class="rows">240 registros · 8 columnas</span></summary><div class="body"><p class="lead">Transacciones procesadas por la pasarela de pagos.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>payment_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Pago relacionado (FK a tb_payments).</td></tr><tr><td><code>transaction_code</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Código único de la transacción.</td></tr><tr><td><code>gateway</code></td><td><code>varchar(40)</code></td><td>No</td><td>—</td><td><code></code></td><td>Pasarela de pago que procesó la transacción.</td></tr><tr><td><code>amount</code></td><td><code>decimal(12,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Monto procesado por la pasarela.</td></tr><tr><td><code>status</code></td><td><code>enum(&#x27;Aprobada&#x27;,&#x27;Rechazada&#x27;,&#x27;Pendiente&#x27;)</code></td><td>No</td><td>—</td><td><code>Pendiente</code></td><td>Estado de la transacción: Aprobada, Rechazada o Pendiente.</td></tr><tr><td><code>response_code</code></td><td><code>varchar(10)</code></td><td>No</td><td>—</td><td><code></code></td><td>Código de respuesta devuelto por la pasarela.</td></tr><tr><td><code>created_at</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación de la transacción.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>payment_ID</code> → <code>tb_payments.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_transactions</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_users</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">7,508 registros · 8 columnas</span></summary><div class="body"><p class="lead">Cuentas de acceso al sistema (credenciales y estado).</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>email</code></td><td><code>varchar(120)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Correo electrónico único del usuario.</td></tr><tr><td><code>nick</code></td><td><code>varchar(50)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Alias único del usuario en el sistema.</td></tr><tr><td><code>password</code></td><td><code>varchar(255)</code></td><td>No</td><td>—</td><td><code></code></td><td>Hash seguro de la contraseña (nunca en texto plano).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado de la cuenta (b&#x27;1&#x27; activa, b&#x27;0&#x27; inactiva).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora de la última actualización.</td></tr><tr><td><code>last_login</code></td><td><code>datetime</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Fecha y hora del último inicio de sesión.</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_users</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tb_warehouses</code><span class="tag">0 FK</span><span class="tag">PK ID</span><span class="rows">5 registros · 6 columnas</span></summary><div class="body"><p class="lead">Almacenes físicos donde se resguarda el inventario.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>name</code></td><td><code>varchar(80)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Nombre del almacén.</td></tr><tr><td><code>location</code></td><td><code>varchar(150)</code></td><td>No</td><td>—</td><td><code></code></td><td>Ubicación física del almacén.</td></tr><tr><td><code>capacity</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>0</code></td><td>Capacidad máxima de almacenamiento.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr></tbody></table><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tb_warehouses</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbc_categories</code><span class="tag">1 FK</span><span class="tag">PK ID</span><span class="rows">100 registros · 7 columnas</span></summary><div class="body"><p class="lead">Categorías y subcategorías del catálogo; jerarquía por autorreferencia.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="k-pk">PK</span></td><td><code></code></td><td>Identificador único autoincremental del registro (llave primaria).</td></tr><tr><td><code>name</code></td><td><code>varchar(120)</code></td><td>No</td><td><span class="k-uk">UK</span></td><td><code></code></td><td>Nombre de la categoría o subcategoría.</td></tr><tr><td><code>description</code></td><td><code>text</code></td><td>Sí</td><td>—</td><td><code></code></td><td>Descripción de la categoría o subcategoría.</td></tr><tr><td><code>sup_id_category</code></td><td><code>int unsigned</code></td><td>Sí</td><td><span class="k-fk">FK</span></td><td><code></code></td><td>Categoría padre (autorreferencia a tbc_categories.ID).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Estado lógico del registro (b&#x27;1&#x27; activo / b&#x27;0&#x27; inactivo).</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>sup_id_category</code> → <code>tbc_categories.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbc_categories</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbd_carts_products</code><span class="tag">2 FK</span><span class="tag">PK cart_ID, product_ID</span><span class="rows">799 registros · 6 columnas</span></summary><div class="body"><p class="lead">Detalle N:M de productos agregados a cada carrito.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>cart_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Carrito relacionado (FK a tb_carts).</td></tr><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>quantity</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code>1</code></td><td>Cantidad de unidades.</td></tr><tr><td><code>unit_price</code></td><td><code>decimal(10,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Precio unitario al momento de la operación.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Vigencia de la línea dentro del carrito.</td></tr><tr><td><code>added_at</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora en que se agregó la línea al carrito.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>cart_ID</code> → <code>tb_carts.ID</code>; <code>product_ID</code> → <code>tb_products.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbd_carts_products</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbd_orders_products</code><span class="tag">2 FK</span><span class="tag">PK order_ID, product_ID</span><span class="rows">799 registros · 6 columnas</span></summary><div class="body"><p class="lead">Detalle N:M de productos incluidos en cada orden.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>order_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Orden relacionada (FK a tb_orders).</td></tr><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>quantity</code></td><td><code>int</code></td><td>No</td><td>—</td><td><code></code></td><td>Cantidad de unidades.</td></tr><tr><td><code>unit_price</code></td><td><code>decimal(10,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Precio unitario congelado al momento de la venta.</td></tr><tr><td><code>discount</code></td><td><code>decimal(10,2)</code></td><td>No</td><td>—</td><td><code>0.00</code></td><td>Descuento aplicado a la línea.</td></tr><tr><td><code>subtotal</code></td><td><code>decimal(12,2)</code></td><td>No</td><td>—</td><td><code></code></td><td>Importe antes de impuestos y envío.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>order_ID</code> → <code>tb_orders.ID</code>; <code>product_ID</code> → <code>tb_products.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbd_orders_products</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbd_products_categories</code><span class="tag">2 FK</span><span class="tag">PK product_ID, category_ID</span><span class="rows">9,240 registros · 4 columnas</span></summary><div class="body"><p class="lead">Relación N:M entre productos y categorías/subcategorías.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>category_ID</code></td><td><code>int unsigned</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Categoría relacionada (FK a tbc_categories).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Vigencia de la asignación producto–categoría.</td></tr><tr><td><code>assigned_at</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Atributo del registro.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>category_ID</code> → <code>tbc_categories.ID</code>; <code>product_ID</code> → <code>tb_products.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbd_products_categories</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbd_products_users_providers</code><span class="tag">2 FK</span><span class="tag">PK user_ID, product_ID</span><span class="rows">7,000 registros · 7 columnas</span></summary><div class="body"><p class="lead">Relación N:M producto–vendedor con el tipo de propiedad.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>type_ownership</code></td><td><code>enum(&#x27;Owner&#x27;,&#x27;Reseller&#x27;,&#x27;Distributor&#x27;)</code></td><td>No</td><td>—</td><td><code>Owner</code></td><td>Tipo de relación del vendedor con el producto: Owner, Reseller o Distributor.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Vigencia de la relación producto–vendedor.</td></tr><tr><td><code>avalaible_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha desde la que el producto está disponible para el vendedor.</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>product_ID</code> → <code>tb_products.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbd_products_users_providers</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbd_users_roles</code><span class="tag">2 FK</span><span class="tag">PK user_ID, role_ID</span><span class="rows">8 registros · 5 columnas</span></summary><div class="body"><p class="lead">Asignación N:M de roles a usuarios e indicador de rol predeterminado.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>role_ID</code></td><td><code>tinyint</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Rol asignado (FK a tb_roles).</td></tr><tr><td><code>is_default</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;0&#x27;</code></td><td>Indica si el rol se activa por omisión al iniciar sesión.</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Vigencia de la asignación del rol.</td></tr><tr><td><code>assigned_at</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Atributo del registro.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>role_ID</code> → <code>tb_roles.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbd_users_roles</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details><details class="tbl"><summary><code>tbd_users_wishlist_products</code><span class="tag">2 FK</span><span class="tag">PK user_ID, product_ID</span><span class="rows">134 registros · 5 columnas</span></summary><div class="body"><p class="lead">Lista de deseos N:M entre usuarios y productos.</p><table class="dtable"><thead><tr><th>Columna</th><th>Tipo</th><th>Nulo</th><th>Llave</th><th>Default</th><th>Descripción</th></tr></thead><tbody><tr><td><code>user_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Usuario al que pertenece el registro (FK a tb_users).</td></tr><tr><td><code>product_ID</code></td><td><code>int</code></td><td>No</td><td><span class="k-pk">PK</span> <span class="k-fk">FK</span></td><td><code></code></td><td>Producto relacionado (FK a tb_products).</td></tr><tr><td><code>status</code></td><td><code>bit(1)</code></td><td>No</td><td>—</td><td><code>b&#x27;1&#x27;</code></td><td>Vigencia del producto en la lista de deseos.</td></tr><tr><td><code>creation_date</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de creación del registro.</td></tr><tr><td><code>last_update</code></td><td><code>datetime</code></td><td>No</td><td>—</td><td><code>CURRENT_TIMESTAMP</code></td><td>Fecha y hora de la última actualización.</td></tr></tbody></table><p class="lead"><b>Llaves foráneas:</b> <code>product_ID</code> → <code>tb_products.ID</code>; <code>user_ID</code> → <code>tb_users.ID</code></p><p class="lead"><b>Vista de trazabilidad:</b> <code>vw_trazabilidad_tbd_users_wishlist_products</code> · <b>Triggers:</b> AFTER INSERT, AFTER UPDATE, AFTER DELETE</p></div></details></section>
+
+<footer>Generado el 12/11/2026 12:36 desde <code>information_schema</code> · esquema Archify v1 ·
+archify_modelo.json · db_test · 240107</footer>
+<script>
+(function(){
+  const svg = document.getElementById('erd');
+  const W = Number(svg.dataset.w), H = Number(svg.dataset.h);
+  let vb = {x:0,y:0,w:W,h:H};
+  const base = {...vb};
+  function apply(){ svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); }
+  function fit(){ vb = {...base}; apply(); }
+  function zoom(factor, px, py){
+    const cx = px !== undefined ? px : vb.x + vb.w/2;
+    const cy = py !== undefined ? py : vb.y + vb.h/2;
+    const nw = Math.max(420, Math.min(W*3, vb.w*factor));
+    const nh = Math.max(320, Math.min(H*3, vb.h*factor));
+    vb.x = cx - (cx - vb.x) * (nw/vb.w);
+    vb.y = cy - (cy - vb.y) * (nh/vb.h);
+    vb.w = nw; vb.h = nh; apply();
+  }
+  document.getElementById('zin').onclick = () => zoom(0.82);
+  document.getElementById('zout').onclick = () => zoom(1.22);
+  document.getElementById('zfit').onclick = fit;
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = svg.getBoundingClientRect();
+    const px = vb.x + (e.clientX-r.left)/r.width*vb.w;
+    const py = vb.y + (e.clientY-r.top)/r.height*vb.h;
+    zoom(e.deltaY < 0 ? 0.9 : 1.1, px, py);
+  }, {passive:false});
+  let drag = null;
+  svg.addEventListener('pointerdown', e => {
+    drag = {x:e.clientX, y:e.clientY, vx:vb.x, vy:vb.y};
+    svg.classList.add('panning'); svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove', e => {
+    if(!drag) return;
+    const r = svg.getBoundingClientRect();
+    vb.x = drag.vx - (e.clientX-drag.x)/r.width*vb.w;
+    vb.y = drag.vy - (e.clientY-drag.y)/r.height*vb.h;
+    apply();
+  });
+  function endDrag(){ drag=null; svg.classList.remove('panning'); }
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  const entities = [...svg.querySelectorAll('.entity')];
+  const edges = [...svg.querySelectorAll('.edge')];
+  function clearRel(){
+    entities.forEach(el => el.classList.remove('rel','dim'));
+    edges.forEach(el => el.classList.remove('hl','dim'));
+  }
+  entities.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      const id = el.dataset.id;
+      clearRel();
+      const connected = new Set([id]);
+      edges.forEach(edge => {
+        if(edge.dataset.from === id || edge.dataset.to === id){
+          edge.classList.add('hl');
+          connected.add(edge.dataset.from); connected.add(edge.dataset.to);
+        } else { edge.classList.add('dim'); }
+      });
+      entities.forEach(other => {
+        if(!connected.has(other.dataset.id)) other.classList.add('dim');
+      });
+    });
+    el.addEventListener('mouseleave', clearRel);
+  });
+
+  const input = document.getElementById('q');
+  const names = entities.map(e => e.dataset.id);
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    entities.forEach(el => {
+      el.classList.toggle('dim', !!q && !el.dataset.id.toLowerCase().includes(q));
+      el.classList.toggle('hit', !!q && el.dataset.id.toLowerCase().includes(q));
+    });
+    edges.forEach(edge => {
+      const on = !q || edge.dataset.from.includes(q) || edge.dataset.to.includes(q);
+      edge.classList.toggle('dim', !on);
+    });
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape'){ input.value=''; input.dispatchEvent(new Event('input')); fit(); }
+  });
+  fit();
+})();
+</script>
+</body>
+</html>

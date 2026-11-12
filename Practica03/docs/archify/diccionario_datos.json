@@ -1,0 +1,3595 @@
+{
+  "base": "db_test",
+  "engine": "MySQL 8.0.36",
+  "instance": "127.0.0.1:40107",
+  "generated_at": "2026-11-12T12:36:39",
+  "student": {
+    "name": "Rene David Cabrera Gonzalez",
+    "id": "240107"
+  },
+  "stats": {
+    "tables": 25,
+    "triggers": 72,
+    "views": 25,
+    "procedures": 7,
+    "functions": 18,
+    "events": 2,
+    "foreign_keys": 32,
+    "users": 7508,
+    "simulated_users": 7500,
+    "products": 7000,
+    "discontinued": 538,
+    "logs": 51107,
+    "categories": 100
+  },
+  "roles": [
+    "superadmin",
+    "admin",
+    "support",
+    "seller",
+    "buyer",
+    "common_user",
+    "user_not_registered"
+  ],
+  "tables": [
+    {
+      "name": "tb_addresses",
+      "description": "Direcciones de envío y facturación registradas por los usuarios.",
+      "row_count": 1875,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "country_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_countries.ID",
+          "description": "País asociado al registro (FK a tb_countries)."
+        },
+        {
+          "name": "address_type",
+          "type": "enum('Envio','Facturacion')",
+          "nullable": false,
+          "default": "Envio",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Tipo de dirección: Envio o Facturacion."
+        },
+        {
+          "name": "street",
+          "type": "varchar(150)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Calle, número y datos de ubicación de la dirección."
+        },
+        {
+          "name": "city",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Ciudad de la dirección."
+        },
+        {
+          "name": "state",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado o provincia de la dirección."
+        },
+        {
+          "name": "postal_code",
+          "type": "varchar(15)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Código postal de la dirección."
+        },
+        {
+          "name": "is_default",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'0'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Indica si es la dirección predeterminada del usuario (b'1' = sí)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Vigencia de la dirección (b'1' activa, b'0' inactiva)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_addresses_country",
+          "unique": false,
+          "columns": [
+            "country_ID"
+          ]
+        },
+        {
+          "name": "idx_addresses_user",
+          "unique": false,
+          "columns": [
+            "user_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_addresses_country",
+          "column": "country_ID",
+          "references": "tb_countries.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        },
+        {
+          "constraint": "fk_addresses_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_addresses"
+    },
+    {
+      "name": "tb_carriers",
+      "description": "Paqueterías que trasladan los envíos a domicilio.",
+      "row_count": 5,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "name",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Nombre de la paquetería."
+        },
+        {
+          "name": "tracking_url",
+          "type": "varchar(150)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "URL de rastreo del envío en el sitio de la paquetería."
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Teléfono de contacto."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_carriers_name",
+          "unique": true,
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_carriers"
+    },
+    {
+      "name": "tb_carts",
+      "description": "Carritos de compra; cada usuario posee como máximo uno activo.",
+      "row_count": 400,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_carts_user",
+          "unique": true,
+          "columns": [
+            "user_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_carts_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_carts"
+    },
+    {
+      "name": "tb_countries",
+      "description": "Catálogo de países con su región geográfica.",
+      "row_count": 30,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "iso_code",
+          "type": "char(3)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Código ISO del país (tres letras)."
+        },
+        {
+          "name": "name",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Nombre oficial del país."
+        },
+        {
+          "name": "region",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Región o continente al que pertenece el país."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_countries_iso",
+          "unique": true,
+          "columns": [
+            "iso_code"
+          ]
+        },
+        {
+          "name": "uq_countries_name",
+          "unique": true,
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_countries"
+    },
+    {
+      "name": "tb_coupons",
+      "description": "Cupones de descuento aplicables al total de una orden.",
+      "row_count": 8,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "code",
+          "type": "varchar(25)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Código único del cupón."
+        },
+        {
+          "name": "description",
+          "type": "varchar(150)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Descripción o campaña del cupón."
+        },
+        {
+          "name": "discount_type",
+          "type": "enum('Porcentaje','Monto')",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Tipo de descuento: Porcentaje o Monto."
+        },
+        {
+          "name": "discount_value",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Valor del descuento aplicado."
+        },
+        {
+          "name": "valid_from",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha de inicio de vigencia del cupón."
+        },
+        {
+          "name": "valid_to",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha de fin de vigencia del cupón."
+        },
+        {
+          "name": "usage_limit",
+          "type": "int",
+          "nullable": false,
+          "default": "100",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Número máximo de usos permitidos."
+        },
+        {
+          "name": "used_count",
+          "type": "int",
+          "nullable": false,
+          "default": "0",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Número de veces que se ha utilizado el cupón."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_coupons_code",
+          "unique": true,
+          "columns": [
+            "code"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_coupons"
+    },
+    {
+      "name": "tb_inventory",
+      "description": "Existencias de cada producto por almacén, con stock reservado y punto de reorden.",
+      "row_count": 7000,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "warehouse_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_warehouses.ID",
+          "description": "Almacén donde se resguarda la existencia (FK a tb_warehouses)."
+        },
+        {
+          "name": "stock",
+          "type": "int",
+          "nullable": false,
+          "default": "0",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Existencia física disponible en el almacén."
+        },
+        {
+          "name": "reserved_stock",
+          "type": "int",
+          "nullable": false,
+          "default": "0",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Unidades reservadas por órdenes en proceso."
+        },
+        {
+          "name": "reorder_level",
+          "type": "int",
+          "nullable": false,
+          "default": "10",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Nivel mínimo de existencias que dispara el reabastecimiento."
+        },
+        {
+          "name": "last_restock",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora del último reabastecimiento."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_inventory_warehouse",
+          "unique": false,
+          "columns": [
+            "warehouse_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_inventory_product_wh",
+          "unique": true,
+          "columns": [
+            "product_ID",
+            "warehouse_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_inventory_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_inventory_warehouse",
+          "column": "warehouse_ID",
+          "references": "tb_warehouses.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_inventory"
+    },
+    {
+      "name": "tb_logs",
+      "description": "Bitácora central de auditoría. Almacena las operaciones realizadas por los 72 triggers.",
+      "row_count": 51107,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador del registro de auditoría."
+        },
+        {
+          "name": "table_name",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Nombre de la tabla auditada."
+        },
+        {
+          "name": "table_operation",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Tipo de operación auditada: Create, Read, Update o Delete."
+        },
+        {
+          "name": "db_user",
+          "type": "varchar(100)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Usuario de conexión que ejecutó la operación (USER())."
+        },
+        {
+          "name": "entity_id",
+          "type": "int",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Identificador del registro afectado en la tabla auditada."
+        },
+        {
+          "name": "operation_description",
+          "type": "text",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Descripción textual del cambio realizado."
+        },
+        {
+          "name": "operation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora en que se registró la operación."
+        },
+        {
+          "name": "operation_status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Resultado de la operación auditada (b'1' exitosa)."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_logs_date",
+          "unique": false,
+          "columns": [
+            "operation_date"
+          ]
+        },
+        {
+          "name": "idx_logs_entity",
+          "unique": false,
+          "columns": [
+            "entity_id"
+          ]
+        },
+        {
+          "name": "idx_logs_table_op",
+          "unique": false,
+          "columns": [
+            "table_name",
+            "table_operation"
+          ]
+        },
+        {
+          "name": "idx_logs_user",
+          "unique": false,
+          "columns": [
+            "db_user"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [],
+      "trace_view": null
+    },
+    {
+      "name": "tb_orders",
+      "description": "Órdenes de compra generadas por los usuarios.",
+      "row_count": 400,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "order_number",
+          "type": "varchar(25)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Folio único de la orden."
+        },
+        {
+          "name": "shipping_address_ID",
+          "type": "int",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_addresses.ID",
+          "description": "Dirección de envío de la orden (FK opcional)."
+        },
+        {
+          "name": "coupon_ID",
+          "type": "int",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_coupons.ID",
+          "description": "Cupón aplicado a la orden (FK opcional)."
+        },
+        {
+          "name": "status",
+          "type": "enum('Pendiente','Pagada','Enviada','Entregada','Cancelada')",
+          "nullable": false,
+          "default": "Pendiente",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado de la orden: Pendiente, Pagada, Enviada, Entregada o Cancelada."
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "0.00",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Importe antes de impuestos y envío."
+        },
+        {
+          "name": "tax",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "0.00",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Importe de impuestos de la orden."
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": "0.00",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Costo de envío de la orden."
+        },
+        {
+          "name": "total",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": "0.00",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Importe total de la orden."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_orders_address",
+          "unique": false,
+          "columns": [
+            "shipping_address_ID"
+          ]
+        },
+        {
+          "name": "idx_orders_coupon",
+          "unique": false,
+          "columns": [
+            "coupon_ID"
+          ]
+        },
+        {
+          "name": "idx_orders_status",
+          "unique": false,
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_orders_user",
+          "unique": false,
+          "columns": [
+            "user_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_orders_number",
+          "unique": true,
+          "columns": [
+            "order_number"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_orders_address",
+          "column": "shipping_address_ID",
+          "references": "tb_addresses.ID",
+          "on_update": "CASCADE",
+          "on_delete": "SET NULL"
+        },
+        {
+          "constraint": "fk_orders_coupon",
+          "column": "coupon_ID",
+          "references": "tb_coupons.ID",
+          "on_update": "CASCADE",
+          "on_delete": "SET NULL"
+        },
+        {
+          "constraint": "fk_orders_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_orders"
+    },
+    {
+      "name": "tb_payments",
+      "description": "Pago asociado a cada orden (relación 1:1).",
+      "row_count": 240,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "order_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_orders.ID",
+          "description": "Orden relacionada (FK a tb_orders)."
+        },
+        {
+          "name": "method",
+          "type": "enum('Tarjeta','PayPal','Transferencia','Efectivo')",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Método de pago utilizado."
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Monto cobrado en el pago."
+        },
+        {
+          "name": "status",
+          "type": "enum('Pendiente','Aprobado','Rechazado','Reembolsado')",
+          "nullable": false,
+          "default": "Pendiente",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado del pago: Pendiente, Aprobado, Rechazado o Reembolsado."
+        },
+        {
+          "name": "reference",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Referencia única del pago."
+        },
+        {
+          "name": "paid_at",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora en que se confirmó el pago."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_payments_order",
+          "unique": true,
+          "columns": [
+            "order_ID"
+          ]
+        },
+        {
+          "name": "uq_payments_reference",
+          "unique": true,
+          "columns": [
+            "reference"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_payments_order",
+          "column": "order_ID",
+          "references": "tb_orders.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_payments"
+    },
+    {
+      "name": "tb_people",
+      "description": "Datos personales del usuario (relación 1:1 con tb_users).",
+      "row_count": 7508,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "first_name",
+          "type": "varchar(60)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Nombre(s) de la persona."
+        },
+        {
+          "name": "last_name",
+          "type": "varchar(60)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Apellido(s) de la persona."
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha de nacimiento."
+        },
+        {
+          "name": "gender",
+          "type": "enum('M','F','Otro')",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Género de la persona: M, F u Otro."
+        },
+        {
+          "name": "country_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_countries.ID",
+          "description": "País asociado al registro (FK a tb_countries)."
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Teléfono de contacto."
+        },
+        {
+          "name": "document_number",
+          "type": "varchar(30)",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Número de documento de identidad (opcional)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_people_country",
+          "unique": false,
+          "columns": [
+            "country_ID"
+          ]
+        },
+        {
+          "name": "idx_people_gender",
+          "unique": false,
+          "columns": [
+            "gender"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_people_user",
+          "unique": true,
+          "columns": [
+            "user_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_people_country",
+          "column": "country_ID",
+          "references": "tb_countries.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        },
+        {
+          "constraint": "fk_people_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_people"
+    },
+    {
+      "name": "tb_products",
+      "description": "Catálogo de productos publicados por los vendedores remotos.",
+      "row_count": 7000,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "sku",
+          "type": "varchar(30)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Código SKU único del producto."
+        },
+        {
+          "name": "name",
+          "type": "varchar(150)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Nombre comercial del producto."
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Descripción comercial del producto."
+        },
+        {
+          "name": "price",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Precio unitario de venta."
+        },
+        {
+          "name": "stock",
+          "type": "int",
+          "nullable": false,
+          "default": "0",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Existencias totales del producto."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Disponibilidad del producto (b'1' activo, b'0' descontinuado)."
+        },
+        {
+          "name": "supplier_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_suppliers.ID",
+          "description": "Proveedor del producto (FK a tb_suppliers)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_products_status",
+          "unique": false,
+          "columns": [
+            "status"
+          ]
+        },
+        {
+          "name": "idx_products_supplier",
+          "unique": false,
+          "columns": [
+            "supplier_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_products_sku",
+          "unique": true,
+          "columns": [
+            "sku"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_products_supplier",
+          "column": "supplier_ID",
+          "references": "tb_suppliers.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_products"
+    },
+    {
+      "name": "tb_reviews",
+      "description": "Reseñas y calificaciones de productos escritas por los usuarios.",
+      "row_count": 134,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "rating",
+          "type": "tinyint",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Calificación del producto de 1 a 5."
+        },
+        {
+          "name": "comment",
+          "type": "varchar(500)",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Comentario escrito por el usuario."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_reviews_user",
+          "unique": false,
+          "columns": [
+            "user_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_reviews_product_user",
+          "unique": true,
+          "columns": [
+            "product_ID",
+            "user_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_reviews_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_reviews_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_reviews"
+    },
+    {
+      "name": "tb_roles",
+      "description": "Catálogo de los siete roles del sistema.",
+      "row_count": 7,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "tinyint",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador del rol (llave primaria)."
+        },
+        {
+          "name": "name",
+          "type": "varchar(30)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Nombre del rol: superadmin, admin, support, seller, buyer, common_user o user_not_registered."
+        },
+        {
+          "name": "description",
+          "type": "varchar(180)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Responsabilidades y alcance del rol."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_roles_name",
+          "unique": true,
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_roles"
+    },
+    {
+      "name": "tb_shipments",
+      "description": "Envíos y guías de rastreo asociados a las órdenes pagadas.",
+      "row_count": 151,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "order_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_orders.ID",
+          "description": "Orden relacionada (FK a tb_orders)."
+        },
+        {
+          "name": "carrier_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_carriers.ID",
+          "description": "Paquetería del envío (FK a tb_carriers)."
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Número de guía único del envío."
+        },
+        {
+          "name": "status",
+          "type": "enum('Preparando','EnTransito','Entregado','Devuelto')",
+          "nullable": false,
+          "default": "Preparando",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado del envío: Preparando, EnTransito, Entregado o Devuelto."
+        },
+        {
+          "name": "shipped_at",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de salida del envío."
+        },
+        {
+          "name": "delivered_at",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de entrega del envío."
+        },
+        {
+          "name": "address_ID",
+          "type": "int",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_addresses.ID",
+          "description": "Dirección de entrega del envío (FK opcional)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_shipments_address",
+          "unique": false,
+          "columns": [
+            "address_ID"
+          ]
+        },
+        {
+          "name": "idx_shipments_carrier",
+          "unique": false,
+          "columns": [
+            "carrier_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_shipments_order",
+          "unique": true,
+          "columns": [
+            "order_ID"
+          ]
+        },
+        {
+          "name": "uq_shipments_tracking",
+          "unique": true,
+          "columns": [
+            "tracking_number"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_shipments_address",
+          "column": "address_ID",
+          "references": "tb_addresses.ID",
+          "on_update": "CASCADE",
+          "on_delete": "SET NULL"
+        },
+        {
+          "constraint": "fk_shipments_carrier",
+          "column": "carrier_ID",
+          "references": "tb_carriers.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        },
+        {
+          "constraint": "fk_shipments_order",
+          "column": "order_ID",
+          "references": "tb_orders.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_shipments"
+    },
+    {
+      "name": "tb_suppliers",
+      "description": "Proveedores que abastecen el catálogo de productos.",
+      "row_count": 20,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Razón social del proveedor."
+        },
+        {
+          "name": "tax_id",
+          "type": "varchar(20)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Identificación fiscal (RFC) del proveedor."
+        },
+        {
+          "name": "email",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Correo de contacto del proveedor."
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Teléfono de contacto."
+        },
+        {
+          "name": "country_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_countries.ID",
+          "description": "País asociado al registro (FK a tb_countries)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_suppliers_country",
+          "unique": false,
+          "columns": [
+            "country_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_suppliers_email",
+          "unique": true,
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "uq_suppliers_tax",
+          "unique": true,
+          "columns": [
+            "tax_id"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_suppliers_country",
+          "column": "country_ID",
+          "references": "tb_countries.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_suppliers"
+    },
+    {
+      "name": "tb_transactions",
+      "description": "Transacciones procesadas por la pasarela de pagos.",
+      "row_count": 240,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "payment_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_payments.ID",
+          "description": "Pago relacionado (FK a tb_payments)."
+        },
+        {
+          "name": "transaction_code",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Código único de la transacción."
+        },
+        {
+          "name": "gateway",
+          "type": "varchar(40)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Pasarela de pago que procesó la transacción."
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Monto procesado por la pasarela."
+        },
+        {
+          "name": "status",
+          "type": "enum('Aprobada','Rechazada','Pendiente')",
+          "nullable": false,
+          "default": "Pendiente",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado de la transacción: Aprobada, Rechazada o Pendiente."
+        },
+        {
+          "name": "response_code",
+          "type": "varchar(10)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Código de respuesta devuelto por la pasarela."
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación de la transacción."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_transactions_payment",
+          "unique": false,
+          "columns": [
+            "payment_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_transactions_code",
+          "unique": true,
+          "columns": [
+            "transaction_code"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_transactions_payment",
+          "column": "payment_ID",
+          "references": "tb_payments.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_transactions"
+    },
+    {
+      "name": "tb_users",
+      "description": "Cuentas de acceso al sistema (credenciales y estado).",
+      "row_count": 7508,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "email",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Correo electrónico único del usuario."
+        },
+        {
+          "name": "nick",
+          "type": "varchar(50)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Alias único del usuario en el sistema."
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Hash seguro de la contraseña (nunca en texto plano)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado de la cuenta (b'1' activa, b'0' inactiva)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        },
+        {
+          "name": "last_login",
+          "type": "datetime",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora del último inicio de sesión."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_users_email",
+          "unique": true,
+          "columns": [
+            "email"
+          ]
+        },
+        {
+          "name": "uq_users_nick",
+          "unique": true,
+          "columns": [
+            "nick"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_users"
+    },
+    {
+      "name": "tb_warehouses",
+      "description": "Almacenes físicos donde se resguarda el inventario.",
+      "row_count": 5,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "name",
+          "type": "varchar(80)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Nombre del almacén."
+        },
+        {
+          "name": "location",
+          "type": "varchar(150)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Ubicación física del almacén."
+        },
+        {
+          "name": "capacity",
+          "type": "int",
+          "nullable": false,
+          "default": "0",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Capacidad máxima de almacenamiento."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_warehouses_name",
+          "unique": true,
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "foreign_keys": [],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tb_warehouses"
+    },
+    {
+      "name": "tbc_categories",
+      "description": "Categorías y subcategorías del catálogo; jerarquía por autorreferencia.",
+      "row_count": 100,
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "extra": "auto_increment",
+          "keys": [
+            "pk"
+          ],
+          "references": null,
+          "description": "Identificador único autoincremental del registro (llave primaria)."
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "uk"
+          ],
+          "references": null,
+          "description": "Nombre de la categoría o subcategoría."
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Descripción de la categoría o subcategoría."
+        },
+        {
+          "name": "sup_id_category",
+          "type": "int unsigned",
+          "nullable": true,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "fk"
+          ],
+          "references": "tbc_categories.ID",
+          "description": "Categoría padre (autorreferencia a tbc_categories.ID)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Estado lógico del registro (b'1' activo / b'0' inactivo)."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_categories_parent",
+          "unique": false,
+          "columns": [
+            "sup_id_category"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "ID"
+          ]
+        },
+        {
+          "name": "uq_categories_name",
+          "unique": true,
+          "columns": [
+            "name"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_categories_parent",
+          "column": "sup_id_category",
+          "references": "tbc_categories.ID",
+          "on_update": "CASCADE",
+          "on_delete": "SET NULL"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbc_categories"
+    },
+    {
+      "name": "tbd_carts_products",
+      "description": "Detalle N:M de productos agregados a cada carrito.",
+      "row_count": 799,
+      "columns": [
+        {
+          "name": "cart_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_carts.ID",
+          "description": "Carrito relacionado (FK a tb_carts)."
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "nullable": false,
+          "default": "1",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Cantidad de unidades."
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Precio unitario al momento de la operación."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Vigencia de la línea dentro del carrito."
+        },
+        {
+          "name": "added_at",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora en que se agregó la línea al carrito."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_cart_items_product",
+          "unique": false,
+          "columns": [
+            "product_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "cart_ID",
+            "product_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_cart_items_cart",
+          "column": "cart_ID",
+          "references": "tb_carts.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_cart_items_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbd_carts_products"
+    },
+    {
+      "name": "tbd_orders_products",
+      "description": "Detalle N:M de productos incluidos en cada orden.",
+      "row_count": 799,
+      "columns": [
+        {
+          "name": "order_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_orders.ID",
+          "description": "Orden relacionada (FK a tb_orders)."
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Cantidad de unidades."
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Precio unitario congelado al momento de la venta."
+        },
+        {
+          "name": "discount",
+          "type": "decimal(10,2)",
+          "nullable": false,
+          "default": "0.00",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Descuento aplicado a la línea."
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Importe antes de impuestos y envío."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_order_items_product",
+          "unique": false,
+          "columns": [
+            "product_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "order_ID",
+            "product_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_order_items_order",
+          "column": "order_ID",
+          "references": "tb_orders.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_order_items_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbd_orders_products"
+    },
+    {
+      "name": "tbd_products_categories",
+      "description": "Relación N:M entre productos y categorías/subcategorías.",
+      "row_count": 9240,
+      "columns": [
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "category_ID",
+          "type": "int unsigned",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tbc_categories.ID",
+          "description": "Categoría relacionada (FK a tbc_categories)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Vigencia de la asignación producto–categoría."
+        },
+        {
+          "name": "assigned_at",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Atributo del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_prod_cat_category",
+          "unique": false,
+          "columns": [
+            "category_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "product_ID",
+            "category_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_prod_cat_category",
+          "column": "category_ID",
+          "references": "tbc_categories.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_prod_cat_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbd_products_categories"
+    },
+    {
+      "name": "tbd_products_users_providers",
+      "description": "Relación N:M producto–vendedor con el tipo de propiedad.",
+      "row_count": 7000,
+      "columns": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "type_ownership",
+          "type": "enum('Owner','Reseller','Distributor')",
+          "nullable": false,
+          "default": "Owner",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Tipo de relación del vendedor con el producto: Owner, Reseller o Distributor."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Vigencia de la relación producto–vendedor."
+        },
+        {
+          "name": "avalaible_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha desde la que el producto está disponible para el vendedor."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_pup_product",
+          "unique": false,
+          "columns": [
+            "product_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "user_ID",
+            "product_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_pup_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_pup_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbd_products_users_providers"
+    },
+    {
+      "name": "tbd_users_roles",
+      "description": "Asignación N:M de roles a usuarios e indicador de rol predeterminado.",
+      "row_count": 8,
+      "columns": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "role_ID",
+          "type": "tinyint",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_roles.ID",
+          "description": "Rol asignado (FK a tb_roles)."
+        },
+        {
+          "name": "is_default",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'0'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Indica si el rol se activa por omisión al iniciar sesión."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Vigencia de la asignación del rol."
+        },
+        {
+          "name": "assigned_at",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Atributo del registro."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_user_roles_role",
+          "unique": false,
+          "columns": [
+            "role_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "user_ID",
+            "role_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_user_roles_role",
+          "column": "role_ID",
+          "references": "tb_roles.ID",
+          "on_update": "CASCADE",
+          "on_delete": "RESTRICT"
+        },
+        {
+          "constraint": "fk_user_roles_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbd_users_roles"
+    },
+    {
+      "name": "tbd_users_wishlist_products",
+      "description": "Lista de deseos N:M entre usuarios y productos.",
+      "row_count": 134,
+      "columns": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID",
+          "description": "Usuario al que pertenece el registro (FK a tb_users)."
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "nullable": false,
+          "default": null,
+          "extra": "",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID",
+          "description": "Producto relacionado (FK a tb_products)."
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "nullable": false,
+          "default": "b'1'",
+          "extra": "",
+          "keys": [],
+          "references": null,
+          "description": "Vigencia del producto en la lista de deseos."
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de creación del registro."
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP",
+          "extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP",
+          "keys": [],
+          "references": null,
+          "description": "Fecha y hora de la última actualización."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "idx_wishlist_product",
+          "unique": false,
+          "columns": [
+            "product_ID"
+          ]
+        },
+        {
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "user_ID",
+            "product_ID"
+          ]
+        }
+      ],
+      "foreign_keys": [
+        {
+          "constraint": "fk_wishlist_product",
+          "column": "product_ID",
+          "references": "tb_products.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        },
+        {
+          "constraint": "fk_wishlist_user",
+          "column": "user_ID",
+          "references": "tb_users.ID",
+          "on_update": "CASCADE",
+          "on_delete": "CASCADE"
+        }
+      ],
+      "triggers": [
+        "AFTER INSERT",
+        "AFTER UPDATE",
+        "AFTER DELETE"
+      ],
+      "trace_view": "vw_trazabilidad_tbd_users_wishlist_products"
+    }
+  ],
+  "routines": [
+    {
+      "type": "FUNCTION",
+      "name": "fn_aleatorio_entre"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_apellido_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_categoria_total"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_ciudad_aleatoria"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_documento_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_edad"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_estado_geografico"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_fecha_nacimiento"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_genero_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_nombre_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_nombre_producto"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_pais_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_precio_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_probabilidad"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_promedio_rating"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_sku"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_telefono_aleatorio"
+    },
+    {
+      "type": "FUNCTION",
+      "name": "fn_valor_inventario"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_actualizar_stock"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_generar_direcciones"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_generar_operaciones_comerciales"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_generar_productos"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_insert_product"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_simular_usuarios"
+    },
+    {
+      "type": "PROCEDURE",
+      "name": "sp_soft_delete_user"
+    }
+  ],
+  "events": [
+    {
+      "name": "ev_desactivar_productos_sin_stock",
+      "status": "ENABLED",
+      "interval_value": "1",
+      "interval_field": "DAY"
+    },
+    {
+      "name": "ev_limpieza_bitacora",
+      "status": "ENABLED",
+      "interval_value": "1",
+      "interval_field": "MONTH"
+    }
+  ],
+  "foreign_keys": [
+    {
+      "from": "tb_addresses",
+      "column": "country_ID",
+      "to": "tb_countries",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_addresses",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_carts",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_inventory",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_inventory",
+      "column": "warehouse_ID",
+      "to": "tb_warehouses",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_orders",
+      "column": "shipping_address_ID",
+      "to": "tb_addresses",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL"
+    },
+    {
+      "from": "tb_orders",
+      "column": "coupon_ID",
+      "to": "tb_coupons",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL"
+    },
+    {
+      "from": "tb_orders",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_payments",
+      "column": "order_ID",
+      "to": "tb_orders",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_people",
+      "column": "country_ID",
+      "to": "tb_countries",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_people",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_products",
+      "column": "supplier_ID",
+      "to": "tb_suppliers",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_reviews",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_reviews",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_shipments",
+      "column": "address_ID",
+      "to": "tb_addresses",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL"
+    },
+    {
+      "from": "tb_shipments",
+      "column": "carrier_ID",
+      "to": "tb_carriers",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_shipments",
+      "column": "order_ID",
+      "to": "tb_orders",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tb_suppliers",
+      "column": "country_ID",
+      "to": "tb_countries",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tb_transactions",
+      "column": "payment_ID",
+      "to": "tb_payments",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbc_categories",
+      "column": "sup_id_category",
+      "to": "tbc_categories",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL"
+    },
+    {
+      "from": "tbd_carts_products",
+      "column": "cart_ID",
+      "to": "tb_carts",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_carts_products",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_orders_products",
+      "column": "order_ID",
+      "to": "tb_orders",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_orders_products",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tbd_products_categories",
+      "column": "category_ID",
+      "to": "tbc_categories",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_products_categories",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_products_users_providers",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_products_users_providers",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_users_roles",
+      "column": "role_ID",
+      "to": "tb_roles",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT"
+    },
+    {
+      "from": "tbd_users_roles",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_users_wishlist_products",
+      "column": "product_ID",
+      "to": "tb_products",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    },
+    {
+      "from": "tbd_users_wishlist_products",
+      "column": "user_ID",
+      "to": "tb_users",
+      "ref_column": "ID",
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE"
+    }
+  ]
+}

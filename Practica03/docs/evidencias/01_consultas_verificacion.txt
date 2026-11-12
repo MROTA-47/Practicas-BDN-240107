@@ -1,0 +1,733 @@
++------------------------------+
+| bloque                       |
++------------------------------+
+| 1.1 CONTEO GLOBAL DE OBJETOS |
++------------------------------+
++--------+----------+--------+----------------+-----------+---------+-----------------+
+| tablas | triggers | vistas | procedimientos | funciones | eventos | llaves_foraneas |
++--------+----------+--------+----------------+-----------+---------+-----------------+
+|     25 |       72 |     25 |              7 |        18 |       2 |              32 |
++--------+----------+--------+----------------+-----------+---------+-----------------+
++---------------------------------------------------------------+
+| bloque                                                        |
++---------------------------------------------------------------+
+| 1.2 TRIGGERS POR TABLA (deben ser 3: Create, Update y Delete) |
++---------------------------------------------------------------+
++------------------------------+---------+---------+---------+-------+
+| tabla                        | create_ | update_ | delete_ | total |
++------------------------------+---------+---------+---------+-------+
+| tb_addresses                 |       1 |       1 |       1 |     3 |
+| tb_carriers                  |       1 |       1 |       1 |     3 |
+| tb_carts                     |       1 |       1 |       1 |     3 |
+| tb_countries                 |       1 |       1 |       1 |     3 |
+| tb_coupons                   |       1 |       1 |       1 |     3 |
+| tb_inventory                 |       1 |       1 |       1 |     3 |
+| tb_orders                    |       1 |       1 |       1 |     3 |
+| tb_payments                  |       1 |       1 |       1 |     3 |
+| tb_people                    |       1 |       1 |       1 |     3 |
+| tb_products                  |       1 |       1 |       1 |     3 |
+| tb_reviews                   |       1 |       1 |       1 |     3 |
+| tb_roles                     |       1 |       1 |       1 |     3 |
+| tb_shipments                 |       1 |       1 |       1 |     3 |
+| tb_suppliers                 |       1 |       1 |       1 |     3 |
+| tb_transactions              |       1 |       1 |       1 |     3 |
+| tb_users                     |       1 |       1 |       1 |     3 |
+| tb_warehouses                |       1 |       1 |       1 |     3 |
+| tbc_categories               |       1 |       1 |       1 |     3 |
+| tbd_carts_products           |       1 |       1 |       1 |     3 |
+| tbd_orders_products          |       1 |       1 |       1 |     3 |
+| tbd_products_categories      |       1 |       1 |       1 |     3 |
+| tbd_products_users_providers |       1 |       1 |       1 |     3 |
+| tbd_users_roles              |       1 |       1 |       1 |     3 |
+| tbd_users_wishlist_products  |       1 |       1 |       1 |     3 |
++------------------------------+---------+---------+---------+-------+
++------------------------+
+| bloque                 |
++------------------------+
+| 1.3 VISTAS DISPONIBLES |
++------------------------+
++----------------------------------------------+
+| vista                                        |
++----------------------------------------------+
+| vw_productos_por_categoria                   |
+| vw_trazabilidad_tb_addresses                 |
+| vw_trazabilidad_tb_carriers                  |
+| vw_trazabilidad_tb_carts                     |
+| vw_trazabilidad_tb_countries                 |
+| vw_trazabilidad_tb_coupons                   |
+| vw_trazabilidad_tb_inventory                 |
+| vw_trazabilidad_tb_orders                    |
+| vw_trazabilidad_tb_payments                  |
+| vw_trazabilidad_tb_people                    |
+| vw_trazabilidad_tb_products                  |
+| vw_trazabilidad_tb_reviews                   |
+| vw_trazabilidad_tb_roles                     |
+| vw_trazabilidad_tb_shipments                 |
+| vw_trazabilidad_tb_suppliers                 |
+| vw_trazabilidad_tb_transactions              |
+| vw_trazabilidad_tb_users                     |
+| vw_trazabilidad_tb_warehouses                |
+| vw_trazabilidad_tbc_categories               |
+| vw_trazabilidad_tbd_carts_products           |
+| vw_trazabilidad_tbd_orders_products          |
+| vw_trazabilidad_tbd_products_categories      |
+| vw_trazabilidad_tbd_products_users_providers |
+| vw_trazabilidad_tbd_users_roles              |
+| vw_trazabilidad_tbd_users_wishlist_products  |
++----------------------------------------------+
++-----------------------+
+| bloque                |
++-----------------------+
+| 1.4 RUTINAS Y EVENTOS |
++-----------------------+
++--------------+------------------------------------+
+| ROUTINE_TYPE | ROUTINE_NAME                       |
++--------------+------------------------------------+
+| FUNCTION     | fn_aleatorio_entre                 |
+| FUNCTION     | fn_apellido_aleatorio              |
+| FUNCTION     | fn_categoria_total                 |
+| FUNCTION     | fn_ciudad_aleatoria                |
+| FUNCTION     | fn_documento_aleatorio             |
+| FUNCTION     | fn_edad                            |
+| FUNCTION     | fn_estado_geografico               |
+| FUNCTION     | fn_fecha_nacimiento                |
+| FUNCTION     | fn_genero_aleatorio                |
+| FUNCTION     | fn_nombre_aleatorio                |
+| FUNCTION     | fn_nombre_producto                 |
+| FUNCTION     | fn_pais_aleatorio                  |
+| FUNCTION     | fn_precio_aleatorio                |
+| FUNCTION     | fn_probabilidad                    |
+| FUNCTION     | fn_promedio_rating                 |
+| FUNCTION     | fn_sku                             |
+| FUNCTION     | fn_telefono_aleatorio              |
+| FUNCTION     | fn_valor_inventario                |
+| PROCEDURE    | sp_actualizar_stock                |
+| PROCEDURE    | sp_generar_direcciones             |
+| PROCEDURE    | sp_generar_operaciones_comerciales |
+| PROCEDURE    | sp_generar_productos               |
+| PROCEDURE    | sp_insert_product                  |
+| PROCEDURE    | sp_simular_usuarios                |
+| PROCEDURE    | sp_soft_delete_user                |
++--------------+------------------------------------+
++-----------------------------------+---------+----------------+----------------+
+| EVENT_NAME                        | STATUS  | INTERVAL_VALUE | INTERVAL_FIELD |
++-----------------------------------+---------+----------------+----------------+
+| ev_desactivar_productos_sin_stock | ENABLED | 1              | DAY            |
+| ev_limpieza_bitacora              | ENABLED | 1              | MONTH          |
++-----------------------------------+---------+----------------+----------------+
++----------------------------------+
+| bloque                           |
++----------------------------------+
+| 2. CONTEO DE REGISTROS POR TABLA |
++----------------------------------+
++------------------------------+-----------+
+| tabla                        | registros |
++------------------------------+-----------+
+| tb_countries                 |        30 |
+| tb_roles                     |         7 |
+| tb_users                     |      7508 |
+| tb_people                    |      7508 |
+| tbd_users_roles              |         8 |
+| tb_addresses                 |      1875 |
+| tbc_categories               |       100 |
+| tb_suppliers                 |        20 |
+| tb_products                  |      7000 |
+| tbd_products_categories      |      9240 |
+| tbd_products_users_providers |      7000 |
+| tb_warehouses                |         5 |
+| tb_inventory                 |      7000 |
+| tb_carts                     |       400 |
+| tbd_carts_products           |       799 |
+| tb_coupons                   |         8 |
+| tb_orders                    |       400 |
+| tbd_orders_products          |       799 |
+| tb_payments                  |       240 |
+| tb_transactions              |       240 |
+| tb_carriers                  |         5 |
+| tb_shipments                 |       151 |
+| tb_reviews                   |       134 |
+| tbd_users_wishlist_products  |       134 |
+| tb_logs                      |     51107 |
++------------------------------+-----------+
++-------------------------------------------------------+
+| bloque                                                |
++-------------------------------------------------------+
+| 3.1 TOTAL DE USUARIOS Y RELACION tb_users / tb_people |
++-------------------------------------------------------+
++--------------------+----------------------+----------------------+--------------------+
+| usuarios_simulados | usuarios_con_persona | usuarios_sin_persona | personas_huerfanas |
++--------------------+----------------------+----------------------+--------------------+
+|               7500 |                 7500 |                    0 |                  0 |
++--------------------+----------------------+----------------------+--------------------+
++----------------------------------------+
+| bloque                                 |
++----------------------------------------+
+| 3.2 VALIDACION POR ESCENARIO DE PRUEBA |
++----------------------------------------+
++--------------------------------------+-------+------------+-------------------+------------------+---------+-------------+-------------+
+| escenario                            | total | masculinos | de_estados_unidos | paises_distintos | activos | edad_minima | edad_maxima |
++--------------------------------------+-------+------------+-------------------+------------------+---------+-------------+-------------+
+| Test 1: 500 hombres de EUA           |   500 |        500 |               500 |                1 |     500 |          18 |          65 |
+| Test 2: 2,000 mixtos de 19 a 35 anos |  2000 |        795 |                72 |               30 |    1788 |          19 |          35 |
+| Test 3: 5,000 con probabilidad 80/20 |  5000 |       2044 |               181 |               30 |    3999 |          18 |          65 |
++--------------------------------------+-------+------------+-------------------+------------------+---------+-------------+-------------+
++--------------------------------------------------------+
+| bloque                                                 |
++--------------------------------------------------------+
+| 3.3 PROPORCION DE CUENTAS ACTIVAS E INACTIVAS (Test 3) |
++--------------------------------------------------------+
++-------------+---------+-----------+--------------------+----------------------+
+| total_test3 | activos | inactivos | porcentaje_activos | porcentaje_inactivos |
++-------------+---------+-----------+--------------------+----------------------+
+|        5000 |    3999 |      1001 |              79.98 |                20.02 |
++-------------+---------+-----------+--------------------+----------------------+
++------------------------------------------+
+| bloque                                   |
++------------------------------------------+
+| 3.4 DISTRIBUCION POR GENERO, PAIS Y EDAD |
++------------------------------------------+
++--------+-------+
+| genero | total |
++--------+-------+
+| M      |  3339 |
+| F      |  2764 |
+| Otro   |  1397 |
++--------+-------+
++----------------------+-------+
+| pais                 | total |
++----------------------+-------+
+| Estados Unidos       |   753 |
+| Alemania             |   266 |
+| Italia               |   263 |
+| Paraguay             |   263 |
+| Francia              |   252 |
+| Nicaragua            |   252 |
+| Peru                 |   252 |
+| China                |   250 |
+| Republica Dominicana |   244 |
+| Espana               |   242 |
++----------------------+-------+
++-------------+---------------+-------------+
+| edad_minima | edad_promedio | edad_maxima |
++-------------+---------------+-------------+
+|          18 |          37.7 |          65 |
++-------------+---------------+-------------+
++------------------------------------------------------+
+| bloque                                               |
++------------------------------------------------------+
+| 4.1 TOTAL DE PRODUCTOS Y REPARTO POR VENDEDOR REMOTO |
++------------------------------------------------------+
++----------+-----------+---------+----------------+-----------------+-------------+
+| vendedor | productos | activos | descontinuados | precio_promedio | existencias |
++----------+-----------+---------+----------------+-----------------+-------------+
+| seller1  |      5000 |    4616 |            384 |        10069.78 |     1500294 |
+| seller2  |      2000 |    1846 |            154 |         9917.19 |      593607 |
++----------+-----------+---------+----------------+-----------------+-------------+
++-------------------+---------+----------------+---------------------------+
+| productos_totales | activos | descontinuados | porcentaje_descontinuados |
++-------------------+---------+----------------+---------------------------+
+|              7000 |    6462 |            538 |                      7.69 |
++-------------------+---------+----------------+---------------------------+
++-------------------------------------------------------+
+| bloque                                                |
++-------------------------------------------------------+
+| 4.2 PRODUCTOS POR CATEGORIA Y SUBCATEGORIA (minimo 5) |
++-------------------------------------------------------+
++----------------------------+----------------+------------+------------------+------------------+
+| categorias_y_subcategorias | cumplen_minimo | no_cumplen | minimo_productos | maximo_productos |
++----------------------------+----------------+------------+------------------+------------------+
+|                        100 |            100 |          0 |               70 |              140 |
++----------------------------+----------------+------------+------------------+------------------+
++-------------+----------------+-----------------------+--------------+-----------------+-----------------------+--------------------------+--------------+
+| category_id | categoria      | categoria_padre       | tipo         | total_productos | productos_disponibles | productos_descontinuados | minimo_cinco |
++-------------+----------------+-----------------------+--------------+-----------------+-----------------------+--------------------------+--------------+
+|           1 | Ropa           | (sin categoria padre) | Categoria    |              70 |                    65 |                        5 | CUMPLE       |
+|           3 | Mujer          | Ropa                  | Subcategoria |              70 |                    64 |                        6 | CUMPLE       |
+|           4 | Unisex         | Ropa                  | Subcategoria |              70 |                    64 |                        6 | CUMPLE       |
+|           6 | Juvenil Hombre | Hombre                | Subcategoria |              70 |                    65 |                        5 | CUMPLE       |
+|           8 | Juvenil Mujer  | Mujer                 | Subcategoria |              70 |                    64 |                        6 | CUMPLE       |
+|          10 | Niños          | Unisex                | Subcategoria |              70 |                    65 |                        5 | CUMPLE       |
+|          11 | Niñas          | Unisex                | Subcategoria |              70 |                    65 |                        5 | CUMPLE       |
+|          12 | Adolescentes   | Unisex                | Subcategoria |              70 |                    64 |                        6 | CUMPLE       |
+|          13 | Playeras       | Hombre                | Subcategoria |              70 |                    64 |                        6 | CUMPLE       |
+|          14 | Pantalones     | Hombre                | Subcategoria |              70 |                    65 |                        5 | CUMPLE       |
++-------------+----------------+-----------------------+--------------+-----------------+-----------------------+--------------------------+--------------+
++-------------+-------------------+------------------+--------------+-----------------+-----------------------+--------------------------+--------------+
+| category_id | categoria         | categoria_padre  | tipo         | total_productos | productos_disponibles | productos_descontinuados | minimo_cinco |
++-------------+-------------------+------------------+--------------+-----------------+-----------------------+--------------------------+--------------+
+|           2 | Hombre            | Ropa             | Subcategoria |             140 |                   130 |                       10 | CUMPLE       |
+|           5 | Caballero         | Hombre           | Subcategoria |             140 |                   130 |                       10 | CUMPLE       |
+|           7 | Dama              | Mujer            | Subcategoria |             140 |                   129 |                       11 | CUMPLE       |
+|           9 | Bebés             | Unisex           | Subcategoria |             140 |                   129 |                       11 | CUMPLE       |
+|          20 | Calzado Hombre    | Calzado          | Subcategoria |             140 |                   130 |                       10 | CUMPLE       |
+|          23 | Tenis             | Calzado Hombre   | Subcategoria |             140 |                   130 |                       10 | CUMPLE       |
+|          25 | Tacones           | Calzado Mujer    | Subcategoria |             140 |                   128 |                       12 | CUMPLE       |
+|          27 | Sandalias         | Calzado Infantil | Subcategoria |             140 |                   130 |                       10 | CUMPLE       |
+|          29 | Bolsas y Mochilas | Accesorios       | Subcategoria |             140 |                   129 |                       11 | CUMPLE       |
+|          37 | Computación       | Electrónica      | Subcategoria |             140 |                   130 |                       10 | CUMPLE       |
++-------------+-------------------+------------------+--------------+-----------------+-----------------------+--------------------------+--------------+
++------------------------------------------------------------+
+| bloque                                                     |
++------------------------------------------------------------+
+| 4.3 CATEGORIAS QUE NO CUMPLEN EL MINIMO DE CINCO PRODUCTOS |
++------------------------------------------------------------+
++----------------------------------------------+
+| bloque                                       |
++----------------------------------------------+
+| 4.4 PRODUCTOS DESCONTINUADOS (status = b'0') |
++----------------------------------------------+
++--------------------------+-----------------+-----------------+
+| productos_descontinuados | sin_existencias | con_existencias |
++--------------------------+-----------------+-----------------+
+|                      538 |               1 |             537 |
++--------------------------+-----------------+-----------------+
++-----+----------------+------------------------------------+----------+-------+--------+
+| ID  | sku            | name                               | price    | stock | status |
++-----+----------------+------------------------------------+----------+-------+--------+
+|  13 | S1-2026-000013 | Playeras Essential 0013            | 14566.55 |     1 |      0 |
+|  26 | S1-2026-000026 | Botas Clasico 0026                 | 16516.72 |    86 |      0 |
+|  39 | S1-2026-000039 | Audio Clasico 0039                 |  6716.94 |   257 |      0 |
+|  52 | S1-2026-000052 | Muebles Premium 0052               |  8813.09 |   278 |      0 |
+|  65 | S1-2026-000065 | Labios Eco 0065                    | 19112.97 |   279 |      0 |
+|  78 | S1-2026-000078 | Juguetes Educativos Essential 0078 | 19504.75 |   444 |      0 |
+|  91 | S1-2026-000091 | Cuidado Automotriz Max 0091        | 11918.27 |    37 |      0 |
+| 104 | S1-2026-000104 | Unisex Max 0104                    | 10219.46 |     8 |      0 |
+| 117 | S1-2026-000117 | Sudaderas Plus 0117                |   910.65 |   578 |      0 |
+| 130 | S1-2026-000130 | Joyería Max 0130                   |  2440.36 |   354 |      0 |
++-----+----------------+------------------------------------+----------+-------+--------+
++--------------------------------------+
+| bloque                               |
++--------------------------------------+
+| 5.1 BITACORA POR USUARIO DE CONEXION |
++--------------------------------------+
++------------------------+-------------+---------+---------+---------+
+| db_user                | operaciones | create_ | update_ | delete_ |
++------------------------+-------------+---------+---------+---------+
+| seller1@localhost      |       21601 |   21600 |       1 |       0 |
+| rene.cabrera@localhost |       20630 |   20182 |     447 |       1 |
+| seller2@localhost      |        8640 |    8640 |       0 |       0 |
+| root@localhost         |         236 |     199 |      28 |       9 |
++------------------------+-------------+---------+---------+---------+
++---------------------------------+
+| bloque                          |
++---------------------------------+
+| 5.2 BITACORA POR TABLA AUDITADA |
++---------------------------------+
++------------------------------+-------------+
+| table_name                   | operaciones |
++------------------------------+-------------+
+| tbd_products_categories      |        9240 |
+| tb_people                    |        7508 |
+| tb_users                     |        7508 |
+| tb_inventory                 |        7001 |
+| tb_products                  |        7001 |
+| tbd_products_users_providers |        7000 |
+| tb_addresses                 |        1875 |
+| tb_orders                    |         814 |
+| tbd_carts_products           |         799 |
+| tbd_orders_products          |         799 |
+| tb_carts                     |         400 |
+| tb_payments                  |         254 |
+| tb_transactions              |         240 |
+| tb_shipments                 |         169 |
+| tb_reviews                   |         134 |
+| tbd_users_wishlist_products  |         134 |
+| tbc_categories               |         100 |
+| tb_coupons                   |          56 |
+| tb_countries                 |          30 |
+| tb_suppliers                 |          20 |
+| tbd_users_roles              |           8 |
+| tb_roles                     |           7 |
+| tb_carriers                  |           5 |
+| tb_warehouses                |           5 |
++------------------------------+-------------+
++---------------------------------------------------------------+
+| bloque                                                        |
++---------------------------------------------------------------+
+| 5.3 TRAZABILIDAD DE LOS PRODUCTOS CARGADOS POR LOS VENDEDORES |
++---------------------------------------------------------------+
++-------------------+-----------------------+
+| db_user           | productos_registrados |
++-------------------+-----------------------+
+| seller1@localhost |                  5001 |
+| seller2@localhost |                  2000 |
++-------------------+-----------------------+
++--------+-------------+-----------------+-------------------+-----------+---------------------+----------------+-------------------------------+-----------------+
+| log_id | table_name  | table_operation | db_user           | entity_id | operation_date      | registro_sku   | registro_nombre               | registro_estado |
++--------+-------------+-----------------+-------------------+-----------+---------------------+----------------+-------------------------------+-----------------+
+|  15200 | tb_products | Create          | seller1@localhost |         1 | 2026-11-12 11:59:09 | S1-2026-000001 | Ropa Plus 0001                | disponible      |
+|  15205 | tb_products | Create          | seller1@localhost |         2 | 2026-11-12 11:59:09 | S1-2026-000002 | Hombre Eco 0002               | disponible      |
+|  15210 | tb_products | Create          | seller1@localhost |         3 | 2026-11-12 11:59:09 | S1-2026-000003 | Mujer Clasico 0003            | disponible      |
+|  15215 | tb_products | Create          | seller1@localhost |         4 | 2026-11-12 11:59:09 | S1-2026-000004 | Unisex Clasico 0004           | disponible      |
+|  15220 | tb_products | Create          | seller1@localhost |         5 | 2026-11-12 11:59:09 | S1-2026-000005 | Caballero Eco 0005            | disponible      |
+|  15224 | tb_products | Create          | seller1@localhost |         6 | 2026-11-12 11:59:09 | S1-2026-000006 | Juvenil Hombre Signature 0006 | disponible      |
+|  15228 | tb_products | Create          | seller1@localhost |         7 | 2026-11-12 11:59:09 | S1-2026-000007 | Dama Signature 0007           | disponible      |
+|  15232 | tb_products | Create          | seller1@localhost |         8 | 2026-11-12 11:59:09 | S1-2026-000008 | Juvenil Mujer Essential 0008  | disponible      |
+|  15236 | tb_products | Create          | seller1@localhost |         9 | 2026-11-12 11:59:09 | S1-2026-000009 | Bebés Eco 0009                | disponible      |
+|  15240 | tb_products | Create          | seller1@localhost |        10 | 2026-11-12 11:59:09 | S1-2026-000010 | Niños Clasico 0010            | disponible      |
++--------+-------------+-----------------+-------------------+-----------+---------------------+----------------+-------------------------------+-----------------+
++--------------------------------------------------------+
+| bloque                                                 |
++--------------------------------------------------------+
+| 5.4 TRAZABILIDAD DE USUARIOS INSERTADOS POR SUPERADMIN |
++--------------------------------------------------------+
++------------------------+---------------------+
+| db_user                | usuarios_insertados |
++------------------------+---------------------+
+| rene.cabrera@localhost |                7500 |
+| root@localhost         |                   8 |
++------------------------+---------------------+
++--------+------------------------+-----------+---------------------+----------------------------------+---------------+-----------------+
+| log_id | db_user                | entity_id | operation_date      | registro_email                   | registro_nick | registro_estado |
++--------+------------------------+-----------+---------------------+----------------------------------+---------------+-----------------+
+|     38 | root@localhost         |         1 | 2026-11-12 11:58:45 | rene.cabrera@correo.itc.mx       | rene.cabrera  | activo          |
+|     39 | root@localhost         |         2 | 2026-11-12 11:58:45 | marco.ramirez@utxicotepec.edu.mx | marco.ramirez | activo          |
+|     40 | root@localhost         |         3 | 2026-11-12 11:58:45 | aaron@correo.itc.mx              | aaron         | activo          |
+|     41 | root@localhost         |         4 | 2026-11-12 11:58:45 | seller1@correo.itc.mx            | seller1       | activo          |
+|     42 | root@localhost         |         5 | 2026-11-12 11:58:45 | seller2@correo.itc.mx            | seller2       | activo          |
+|     43 | root@localhost         |         6 | 2026-11-12 11:58:45 | karina.lopez@correo.itc.mx       | karina.lopez  | activo          |
+|     44 | root@localhost         |         7 | 2026-11-12 11:58:45 | paola.serrano@correo.itc.mx      | paola.serrano | activo          |
+|     45 | root@localhost         |         8 | 2026-11-12 11:58:45 | invitado@correo.itc.mx           | invitado      | activo          |
+|    200 | rene.cabrera@localhost |         9 | 2026-11-12 11:58:58 | sim000009@correo.itc.mx          | sim000009     | activo          |
+|    202 | rene.cabrera@localhost |        10 | 2026-11-12 11:58:58 | sim000010@correo.itc.mx          | sim000010     | activo          |
++--------+------------------------+-----------+---------------------+----------------------------------+---------------+-----------------+
++----------------------------------------------------------------+
+| bloque                                                         |
++----------------------------------------------------------------+
+| 5.5 OPERACIONES DIRECTAS DE PRUEBA (UPDATE / DELETE AUDITADOS) |
++----------------------------------------------------------------+
++--------+--------------+-----------------+------------------------+-----------+-----------------------------------------------------------------------------------------------+---------------------+
+| log_id | table_name   | table_operation | db_user                | entity_id | operation_description                                                                         | operation_date      |
++--------+--------------+-----------------+------------------------+-----------+-----------------------------------------------------------------------------------------------+---------------------+
+|  51107 | tb_coupons   | Delete          | rene.cabrera@localhost |         9 | Cupon eliminado. ID=9, codigo=PRUEBA-AUDIT-240107                                             | 2026-11-12 12:20:09 |
+|  51106 | tb_coupons   | Update          | rene.cabrera@localhost |         9 | Cupon actualizado. ID=9, codigo=PRUEBA-AUDIT-240107, usos=0, estado=activo                    | 2026-11-12 12:20:09 |
+|  51104 | tb_products  | Update          | seller1@localhost      |         1 | Producto actualizado. ID=1, SKU=S1-2026-000001, precio=19927.16, stock=563, estado=disponible | 2026-11-12 12:09:35 |
+|  51103 | tb_shipments | Delete          | root@localhost         |       143 | Envio eliminado. ID=143, orden=358, guia=TRK000000358                                         | 2026-11-12 12:00:15 |
+|  51102 | tb_shipments | Delete          | root@localhost         |       130 | Envio eliminado. ID=130, orden=324, guia=TRK000000324                                         | 2026-11-12 12:00:15 |
+|  51101 | tb_shipments | Delete          | root@localhost         |       109 | Envio eliminado. ID=109, orden=273, guia=TRK000000273                                         | 2026-11-12 12:00:15 |
+|  51100 | tb_shipments | Delete          | root@localhost         |        96 | Envio eliminado. ID=96, orden=239, guia=TRK000000239                                          | 2026-11-12 12:00:15 |
+|  51099 | tb_shipments | Delete          | root@localhost         |        75 | Envio eliminado. ID=75, orden=188, guia=TRK000000188                                          | 2026-11-12 12:00:15 |
+|  51098 | tb_shipments | Delete          | root@localhost         |        62 | Envio eliminado. ID=62, orden=154, guia=TRK000000154                                          | 2026-11-12 12:00:15 |
+|  51097 | tb_shipments | Delete          | root@localhost         |        41 | Envio eliminado. ID=41, orden=103, guia=TRK000000103                                          | 2026-11-12 12:00:15 |
+|  51096 | tb_shipments | Delete          | root@localhost         |        28 | Envio eliminado. ID=28, orden=69, guia=TRK000000069                                           | 2026-11-12 12:00:15 |
+|  51095 | tb_shipments | Delete          | root@localhost         |         7 | Envio eliminado. ID=7, orden=18, guia=TRK000000018                                            | 2026-11-12 12:00:15 |
+|  51094 | tb_orders    | Update          | root@localhost         |       392 | Orden actualizada. ID=392, folio=ORD-2026-000392, total=77586.35, estado=Pendiente            | 2026-11-12 12:00:15 |
+|  51093 | tb_orders    | Update          | root@localhost         |       358 | Orden actualizada. ID=358, folio=ORD-2026-000358, total=76582.03, estado=Pendiente            | 2026-11-12 12:00:15 |
+|  51092 | tb_orders    | Update          | root@localhost         |       324 | Orden actualizada. ID=324, folio=ORD-2026-000324, total=10531.84, estado=Pendiente            | 2026-11-12 12:00:15 |
++--------+--------------+-----------------+------------------------+-----------+-----------------------------------------------------------------------------------------------+---------------------+
++--------------------------------------------------+
+| bloque                                           |
++--------------------------------------------------+
+| 6.1 RESUMEN DE CARRITOS, ORDENES, PAGOS Y ENVIOS |
++--------------------------------------------------+
++----------+----------------+---------+--------------+-------+---------------+--------+---------+--------------+
+| carritos | lineas_carrito | ordenes | lineas_orden | pagos | transacciones | envios | resenas | lista_deseos |
++----------+----------------+---------+--------------+-------+---------------+--------+---------+--------------+
+|      400 |            799 |     400 |          799 |   240 |           240 |    151 |     134 |          134 |
++----------+----------------+---------+--------------+-------+---------------+--------+---------+--------------+
++---------------------------------------------+
+| bloque                                      |
++---------------------------------------------+
+| 6.2 DISTRIBUCION DE ORDENES, PAGOS Y ENVIOS |
++---------------------------------------------+
++--------------+-------+
+| estado_orden | total |
++--------------+-------+
+| Pendiente    |    94 |
+| Cancelada    |    80 |
+| Entregada    |    76 |
+| Pagada       |    75 |
+| Enviada      |    75 |
++--------------+-------+
++---------------+-------------+-------+
+| metodo_pago   | estado_pago | total |
++---------------+-------------+-------+
+| Transferencia | Aprobado    |    57 |
+| Tarjeta       | Aprobado    |    57 |
+| PayPal        | Aprobado    |    56 |
+| Efectivo      | Aprobado    |    56 |
+| PayPal        | Rechazado   |     4 |
+| Efectivo      | Rechazado   |     4 |
+| Tarjeta       | Rechazado   |     3 |
+| Transferencia | Rechazado   |     3 |
++---------------+-------------+-------+
++--------------+-------+
+| estado_envio | total |
++--------------+-------+
+| Entregado    |    76 |
+| EnTransito   |    75 |
++--------------+-------+
++-----------------------------------+
+| bloque                            |
++-----------------------------------+
+| 6.3 VENTAS POR CATEGORIA (TOP 10) |
++-----------------------------------+
++----------------------+---------+-----------------+-----------+
+| categoria            | ordenes | piezas_vendidas | importe   |
++----------------------+---------+-----------------+-----------+
+| Fitness              |      19 |              65 | 714674.33 |
+| Labios               |      19 |              53 | 682464.43 |
+| Maquillaje           |      18 |              50 | 626695.24 |
+| Sandalias            |      21 |              56 | 622147.92 |
+| Pesas y Mancuernas   |      17 |              53 | 609370.98 |
+| Hombre               |      19 |              65 | 608388.76 |
+| Tacones              |      17 |              54 | 586728.61 |
+| Cocina               |      19 |              58 | 581559.74 |
+| Iluminación          |      18 |              58 | 576886.17 |
+| Accesorios para Auto |      17 |              53 | 574347.98 |
++----------------------+---------+-----------------+-----------+
++-----------------------------------------------+
+| bloque                                        |
++-----------------------------------------------+
+| 7. HUERFANOS POR RELACION (todos deben ser 0) |
++-----------------------------------------------+
++---------------------------------------------+-----------+
+| relacion                                    | huerfanos |
++---------------------------------------------+-----------+
+| tb_people -> tb_users                       |         0 |
+| tb_addresses -> tb_users                    |         0 |
+| tb_addresses -> tb_countries                |         0 |
+| tb_products -> tb_suppliers                 |         0 |
+| tbd_products_categories -> tb_products      |         0 |
+| tbd_products_categories -> tbc_categories   |         0 |
+| tbd_products_users_providers -> tb_users    |         0 |
+| tbd_products_users_providers -> tb_products |         0 |
+| tb_inventory -> tb_products                 |         0 |
+| tb_inventory -> tb_warehouses               |         0 |
+| tbd_carts_products -> tb_carts              |         0 |
+| tbd_carts_products -> tb_products           |         0 |
+| tb_orders -> tb_users                       |         0 |
+| tb_orders -> tb_addresses                   |         0 |
+| tbd_orders_products -> tb_orders            |         0 |
+| tbd_orders_products -> tb_products          |         0 |
+| tb_payments -> tb_orders                    |         0 |
+| tb_transactions -> tb_payments              |         0 |
+| tb_shipments -> tb_orders                   |         0 |
+| tb_shipments -> tb_carriers                 |         0 |
+| tb_reviews -> tb_products                   |         0 |
+| tb_reviews -> tb_users                      |         0 |
+| tbd_users_wishlist_products -> tb_users     |         0 |
+| tbd_users_wishlist_products -> tb_products  |         0 |
+| tbd_users_roles -> tb_users                 |         0 |
+| tbd_users_roles -> tb_roles                 |         0 |
+| tbc_categories -> tbc_categories (padre)    |         0 |
++---------------------------------------------+-----------+
++---------------------------------------+
+| bloque                                |
++---------------------------------------+
+| 7.2 REGLAS DE NEGOCIO Y RESTRICCIONES |
++---------------------------------------+
++-------------------+-----------------------+---------------------+-------------------+-------------------+-------------------------+--------------------------+------------------------+
+| precios_negativos | existencias_negativas | inventario_negativo | ratings_invalidos | totales_negativos | productos_sin_categoria | productos_sin_inventario | productos_sin_vendedor |
++-------------------+-----------------------+---------------------+-------------------+-------------------+-------------------------+--------------------------+------------------------+
+|                 0 |                     0 |                   0 |                 0 |                 0 |                       0 |                        0 |                      0 |
++-------------------+-----------------------+---------------------+-------------------+-------------------+-------------------------+--------------------------+------------------------+
++------------------------------+
+| bloque                       |
++------------------------------+
+| 8.1 USUARIOS REMOTOS CREADOS |
++------------------------------+
++---------------+------+
+| User          | Host |
++---------------+------+
+| aaron         | %    |
+| invitado      | %    |
+| karina.lopez  | %    |
+| marco.ramirez | %    |
+| paola.serrano | %    |
+| rene.cabrera  | %    |
+| seller1       | %    |
+| seller2       | %    |
++---------------+------+
++------------------------------------------+
+| bloque                                   |
++------------------------------------------+
+| 8.2 ROLES ASIGNADOS Y ROL PREDETERMINADO |
++------------------------------------------+
++---------------------+------+---------------+
+| usuario             | host | rol           |
++---------------------+------+---------------+
+| admin               | %    | marco.ramirez |
+| buyer               | %    | karina.lopez  |
+| common_user         | %    | paola.serrano |
+| seller              | %    | seller1       |
+| seller              | %    | seller2       |
+| superadmin          | %    | rene.cabrera  |
+| support             | %    | aaron         |
+| user_not_registered | %    | invitado      |
++---------------------+------+---------------+
++---------------+------+---------------------+
+| usuario       | host | rol_predeterminado  |
++---------------+------+---------------------+
+| aaron         | %    | support             |
+| invitado      | %    | user_not_registered |
+| karina.lopez  | %    | buyer               |
+| marco.ramirez | %    | admin               |
+| paola.serrano | %    | common_user         |
+| rene.cabrera  | %    | superadmin          |
+| seller1       | %    | seller              |
+| seller2       | %    | seller              |
++---------------+------+---------------------+
++--------------------------------------+
+| bloque                               |
++--------------------------------------+
+| 8.3 PRIVILEGIOS EFECTIVOS DE seller1 |
++--------------------------------------+
++-------------------------------------+
+| Grants for seller1@%                |
++-------------------------------------+
+| GRANT USAGE ON *.* TO `seller1`@`%` |
+| GRANT `seller`@`%` TO `seller1`@`%` |
++-------------------------------------+
++---------------------------------+
+| bloque                          |
++---------------------------------+
+| 8.3b PRIVILEGIOS DEL ROL seller |
++---------------------------------+
++------------------------------------------------------------------------------------------+
+| Grants for seller@%                                                                      |
++------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `seller`@`%`                                                       |
+| GRANT SELECT ON `db_test`.`tb_carriers` TO `seller`@`%`                                  |
+| GRANT SELECT ON `db_test`.`tb_countries` TO `seller`@`%`                                 |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tb_inventory` TO `seller`@`%`                 |
+| GRANT SELECT ON `db_test`.`tb_orders` TO `seller`@`%`                                    |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tb_products` TO `seller`@`%`                  |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tb_reviews` TO `seller`@`%`                   |
+| GRANT SELECT ON `db_test`.`tb_suppliers` TO `seller`@`%`                                 |
+| GRANT SELECT (`ID`, `email`, `nick`, `status`) ON `db_test`.`tb_users` TO `seller`@`%`   |
+| GRANT SELECT ON `db_test`.`tb_warehouses` TO `seller`@`%`                                |
+| GRANT SELECT ON `db_test`.`tbc_categories` TO `seller`@`%`                               |
+| GRANT SELECT ON `db_test`.`tbd_orders_products` TO `seller`@`%`                          |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tbd_products_categories` TO `seller`@`%`      |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tbd_products_users_providers` TO `seller`@`%` |
+| GRANT SELECT ON `db_test`.`vw_productos_por_categoria` TO `seller`@`%`                   |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_addresses` TO `seller`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_carriers` TO `seller`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_carts` TO `seller`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_countries` TO `seller`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_coupons` TO `seller`@`%`                   |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_inventory` TO `seller`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_orders` TO `seller`@`%`                    |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_payments` TO `seller`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_people` TO `seller`@`%`                    |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_products` TO `seller`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_reviews` TO `seller`@`%`                   |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_roles` TO `seller`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_shipments` TO `seller`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_suppliers` TO `seller`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_transactions` TO `seller`@`%`              |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_users` TO `seller`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_warehouses` TO `seller`@`%`                |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbc_categories` TO `seller`@`%`               |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_carts_products` TO `seller`@`%`           |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_orders_products` TO `seller`@`%`          |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_products_categories` TO `seller`@`%`      |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_products_users_providers` TO `seller`@`%` |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_users_roles` TO `seller`@`%`              |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_users_wishlist_products` TO `seller`@`%`  |
+| GRANT EXECUTE ON PROCEDURE `db_test`.`sp_actualizar_stock` TO `seller`@`%`               |
+| GRANT EXECUTE ON PROCEDURE `db_test`.`sp_generar_productos` TO `seller`@`%`              |
+| GRANT EXECUTE ON PROCEDURE `db_test`.`sp_insert_product` TO `seller`@`%`                 |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_categoria_total` TO `seller`@`%`                 |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_promedio_rating` TO `seller`@`%`                 |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_sku` TO `seller`@`%`                             |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_valor_inventario` TO `seller`@`%`                |
++------------------------------------------------------------------------------------------+
++-------------------------------------+
+| bloque                              |
++-------------------------------------+
+| 8.3c PRIVILEGIOS DEL ROL superadmin |
++-------------------------------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| Grants for superadmin@%                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, RELOAD, SHUTDOWN, PROCESS, FILE, REFERENCES, INDEX, ALTER, SHOW DATABASES, SUPER, CREATE TEMPORARY TABLES, LOCK TABLES, EXECUTE, REPLICATION SLAVE, REPLICATION CLIENT, CREATE VIEW, SHOW VIEW, CREATE ROUTINE, ALTER ROUTINE, CREATE USER, EVENT, TRIGGER, CREATE TABLESPACE, CREATE ROLE, DROP ROLE ON *.* TO `superadmin`@`%` WITH GRANT OPTION                                                                                                                                                                                                                                                                                                                                                                                     |
+| GRANT APPLICATION_PASSWORD_ADMIN,AUDIT_ABORT_EXEMPT,AUDIT_ADMIN,AUTHENTICATION_POLICY_ADMIN,BACKUP_ADMIN,BINLOG_ADMIN,BINLOG_ENCRYPTION_ADMIN,CLONE_ADMIN,CONNECTION_ADMIN,ENCRYPTION_KEY_ADMIN,FIREWALL_EXEMPT,FLUSH_OPTIMIZER_COSTS,FLUSH_STATUS,FLUSH_TABLES,FLUSH_USER_RESOURCES,GROUP_REPLICATION_ADMIN,GROUP_REPLICATION_STREAM,INNODB_REDO_LOG_ARCHIVE,INNODB_REDO_LOG_ENABLE,PASSWORDLESS_USER_ADMIN,PERSIST_RO_VARIABLES_ADMIN,REPLICATION_APPLIER,REPLICATION_SLAVE_ADMIN,RESOURCE_GROUP_ADMIN,RESOURCE_GROUP_USER,ROLE_ADMIN,SENSITIVE_VARIABLES_OBSERVER,SERVICE_CONNECTION_ADMIN,SESSION_VARIABLES_ADMIN,SET_USER_ID,SHOW_ROUTINE,SYSTEM_USER,SYSTEM_VARIABLES_ADMIN,TABLE_ENCRYPTION_ADMIN,TELEMETRY_LOG_ADMIN,XA_RECOVER_ADMIN ON *.* TO `superadmin`@`%` WITH GRANT OPTION |
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
++--------------------------------+
+| bloque                         |
++--------------------------------+
+| 8.3d PRIVILEGIOS DEL ROL buyer |
++--------------------------------+
++------------------------------------------------------------------------------------------------+
+| Grants for buyer@%                                                                             |
++------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `buyer`@`%`                                                              |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_addresses` TO `buyer`@`%`                |
+| GRANT SELECT ON `db_test`.`tb_carriers` TO `buyer`@`%`                                         |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_carts` TO `buyer`@`%`                    |
+| GRANT SELECT ON `db_test`.`tb_countries` TO `buyer`@`%`                                        |
+| GRANT SELECT ON `db_test`.`tb_coupons` TO `buyer`@`%`                                          |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_orders` TO `buyer`@`%`                   |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_payments` TO `buyer`@`%`                 |
+| GRANT SELECT ON `db_test`.`tb_products` TO `buyer`@`%`                                         |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_reviews` TO `buyer`@`%`                  |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_shipments` TO `buyer`@`%`                |
+| GRANT SELECT ON `db_test`.`tb_suppliers` TO `buyer`@`%`                                        |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tb_transactions` TO `buyer`@`%`             |
+| GRANT SELECT ON `db_test`.`tbc_categories` TO `buyer`@`%`                                      |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tbd_carts_products` TO `buyer`@`%`          |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tbd_orders_products` TO `buyer`@`%`         |
+| GRANT SELECT ON `db_test`.`tbd_products_categories` TO `buyer`@`%`                             |
+| GRANT SELECT, INSERT, UPDATE, DELETE ON `db_test`.`tbd_users_wishlist_products` TO `buyer`@`%` |
+| GRANT SELECT ON `db_test`.`vw_productos_por_categoria` TO `buyer`@`%`                          |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_addresses` TO `buyer`@`%`                        |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_carriers` TO `buyer`@`%`                         |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_carts` TO `buyer`@`%`                            |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_countries` TO `buyer`@`%`                        |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_coupons` TO `buyer`@`%`                          |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_inventory` TO `buyer`@`%`                        |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_orders` TO `buyer`@`%`                           |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_payments` TO `buyer`@`%`                         |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_people` TO `buyer`@`%`                           |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_products` TO `buyer`@`%`                         |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_reviews` TO `buyer`@`%`                          |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_roles` TO `buyer`@`%`                            |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_shipments` TO `buyer`@`%`                        |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_suppliers` TO `buyer`@`%`                        |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_transactions` TO `buyer`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_users` TO `buyer`@`%`                            |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_warehouses` TO `buyer`@`%`                       |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbc_categories` TO `buyer`@`%`                      |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_carts_products` TO `buyer`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_orders_products` TO `buyer`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_products_categories` TO `buyer`@`%`             |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_products_users_providers` TO `buyer`@`%`        |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_users_roles` TO `buyer`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_users_wishlist_products` TO `buyer`@`%`         |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_categoria_total` TO `buyer`@`%`                        |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_promedio_rating` TO `buyer`@`%`                        |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_valor_inventario` TO `buyer`@`%`                       |
++------------------------------------------------------------------------------------------------+
++---------------------------------------------------+
+| bloque                                            |
++---------------------------------------------------+
+| 8.4 PRIVILEGIOS EFECTIVOS DE buyer (karina.lopez) |
++---------------------------------------------------+
++------------------------------------------+
+| Grants for karina.lopez@%                |
++------------------------------------------+
+| GRANT USAGE ON *.* TO `karina.lopez`@`%` |
+| GRANT `buyer`@`%` TO `karina.lopez`@`%`  |
++------------------------------------------+
++-----------------------------------------+
+| bloque                                  |
++-----------------------------------------+
+| 8.5 ROLES ACTIVOS EN LA CONEXION ACTUAL |
++-----------------------------------------+
++-------------------+------------+
+| usuario_conectado | rol_activo |
++-------------------+------------+
+| root@localhost    | NONE       |
++-------------------+------------+
++----------------------+
+| bloque               |
++----------------------+
+| 9. RESUMEN EJECUTIVO |
++----------------------+
++-----------+-------------+-----------+------------------+--------------+-----------+---------------+----------------+------------------------+
+| tablas_25 | triggers_72 | vistas_25 | procedimientos_7 | funciones_18 | eventos_2 | usuarios_7500 | productos_7000 | categorias_bajo_minimo |
++-----------+-------------+-----------+------------------+--------------+-----------+---------------+----------------+------------------------+
+|        25 |          72 |        25 |                7 |           18 |         2 |          7500 |           7000 |                      0 |
++-----------+-------------+-----------+------------------+--------------+-----------+---------------+----------------+------------------------+

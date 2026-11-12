@@ -1,7 +1,8 @@
-# NO commitear basura de la Practica 03 (ni respaldos ni EER generados).
-# Solo se versionan .sql pequenos, .md, .yml y PNG finales de docs/img.
+# ---------------------------------------------------------------------------
+# Practica 03 - archivos que NO se versionan
+# ---------------------------------------------------------------------------
 
-# Respaldos (los del profe pesan 5-14 MB cada uno)
+# Respaldos crudos y temporales
 backups/
 *.sql.bak
 respaldo_*.sql
@@ -9,12 +10,24 @@ respaldo*.sql
 resoaldo*.sql
 db_*.sql
 *_backup.sql
+*.bak
+*.tmp
+*.log
 
-# EER / Archify del profesor (html + json + py + png de validacion)
+# Basura de herramientas / sistema
+.DS_Store
+Thumbs.db
+
+# Credenciales y conexiones: nunca al repositorio
+conexion.cnf
+*.cnf
+credenciales*.txt
+.env
+!docker/.env.example
+
+# EER / Archify intermedios (los archivos finales se habilitan abajo)
 EER_*/
 EER*.*html
-archify_*.*
-*archify*.*
 explorador.html
 prueba_interacciones.html
 *-check.json
@@ -24,24 +37,17 @@ reporte_analisis.md
 estadisticas_tablas.json
 validacion_interacciones.json
 
-# Temporales de MySQL / Workbench / sistema
-*.bak
-*.tmp
-*.log
-.DS_Store
-Thumbs.db
-
-# Pero SI permitir las imagenes finales de evidencia:
+# ---------------------------------------------------------------------------
+# Excepciones: documentacion y evidencia final SI se versionan
+# ---------------------------------------------------------------------------
+!docs/DICCIONARIO_DATOS.md
+!docs/archify/
+!docs/archify/README.md
+!docs/archify/*.json
+!docs/archify/*.html
+!docs/evidencias/
+!docs/evidencias/*.txt
+!docs/respaldos/
+!docs/respaldos/*.zip
 !docs/img/*.png
 !docs/img/*.jpg
-
-# Credenciales y conexiones: NUNCA al repositorio (es publico)
-conexion.cnf
-*.cnf
-credenciales*.txt
-.env
-!docker/.env.example
-
-# El visor del diccionario SI se versiona
-!docs/diccionario/*.html
-!docs/diccionario/*.json

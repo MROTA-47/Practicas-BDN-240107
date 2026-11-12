@@ -1,0 +1,66 @@
++-------------------+--------------------+--------------+
+| usuario_conexion  | cuenta_autenticada | rol_activo   |
++-------------------+--------------------+--------------+
+| seller1@localhost | seller1@%          | `seller`@`%` |
++-------------------+--------------------+--------------+
++-------------------------------------------------------------------------------------------+
+| Grants for seller1@%                                                                      |
++-------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `seller1`@`%`                                                       |
+| GRANT SELECT ON `db_test`.`tb_carriers` TO `seller1`@`%`                                  |
+| GRANT SELECT ON `db_test`.`tb_countries` TO `seller1`@`%`                                 |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tb_inventory` TO `seller1`@`%`                 |
+| GRANT SELECT ON `db_test`.`tb_orders` TO `seller1`@`%`                                    |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tb_products` TO `seller1`@`%`                  |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tb_reviews` TO `seller1`@`%`                   |
+| GRANT SELECT ON `db_test`.`tb_suppliers` TO `seller1`@`%`                                 |
+| GRANT SELECT (`ID`, `email`, `nick`, `status`) ON `db_test`.`tb_users` TO `seller1`@`%`   |
+| GRANT SELECT ON `db_test`.`tb_warehouses` TO `seller1`@`%`                                |
+| GRANT SELECT ON `db_test`.`tbc_categories` TO `seller1`@`%`                               |
+| GRANT SELECT ON `db_test`.`tbd_orders_products` TO `seller1`@`%`                          |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tbd_products_categories` TO `seller1`@`%`      |
+| GRANT SELECT, INSERT, UPDATE ON `db_test`.`tbd_products_users_providers` TO `seller1`@`%` |
+| GRANT SELECT ON `db_test`.`vw_productos_por_categoria` TO `seller1`@`%`                   |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_addresses` TO `seller1`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_carriers` TO `seller1`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_carts` TO `seller1`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_countries` TO `seller1`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_coupons` TO `seller1`@`%`                   |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_inventory` TO `seller1`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_orders` TO `seller1`@`%`                    |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_payments` TO `seller1`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_people` TO `seller1`@`%`                    |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_products` TO `seller1`@`%`                  |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_reviews` TO `seller1`@`%`                   |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_roles` TO `seller1`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_shipments` TO `seller1`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_suppliers` TO `seller1`@`%`                 |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_transactions` TO `seller1`@`%`              |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_users` TO `seller1`@`%`                     |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tb_warehouses` TO `seller1`@`%`                |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbc_categories` TO `seller1`@`%`               |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_carts_products` TO `seller1`@`%`           |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_orders_products` TO `seller1`@`%`          |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_products_categories` TO `seller1`@`%`      |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_products_users_providers` TO `seller1`@`%` |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_users_roles` TO `seller1`@`%`              |
+| GRANT SELECT ON `db_test`.`vw_trazabilidad_tbd_users_wishlist_products` TO `seller1`@`%`  |
+| GRANT EXECUTE ON PROCEDURE `db_test`.`sp_actualizar_stock` TO `seller1`@`%`               |
+| GRANT EXECUTE ON PROCEDURE `db_test`.`sp_generar_productos` TO `seller1`@`%`              |
+| GRANT EXECUTE ON PROCEDURE `db_test`.`sp_insert_product` TO `seller1`@`%`                 |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_categoria_total` TO `seller1`@`%`                 |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_promedio_rating` TO `seller1`@`%`                 |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_sku` TO `seller1`@`%`                             |
+| GRANT EXECUTE ON FUNCTION `db_test`.`fn_valor_inventario` TO `seller1`@`%`                |
+| GRANT `seller`@`%` TO `seller1`@`%`                                                       |
++-------------------------------------------------------------------------------------------+
++-------------------+
+| productos_propios |
++-------------------+
+|              5000 |
++-------------------+
++----+----------------+----------------+----------+--------+
+| ID | sku            | name           | price    | status |
++----+----------------+----------------+----------+--------+
+|  1 | S1-2026-000001 | Ropa Plus 0001 | 19927.16 |      1 |
++----+----------------+----------------+----------+--------+
