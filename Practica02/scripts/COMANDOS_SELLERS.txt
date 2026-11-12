@@ -1,4 +1,4 @@
-=====================================================================
+﻿=====================================================================
   CARGA MASIVA DE 5000 PRODUCTOS - PRACTICA 02, PASO 3.4
   Servidor: 10.10.154.221 | Puerto: 40107 | Base: db_test
   Vendedores: oliver.sanchez (240615) y diego.ex (240709)
@@ -24,9 +24,9 @@
 
   Conectarse:
 
-      mysql -u oliver.sanchez -p240615 -h 10.10.154.221 -P 40107 --local-infile=1 db_test
+      mysql -u oliver.sanchez -p -h 10.10.154.221 -P 40107 --local-infile=1 db_test
 
-  (escribe 240615 cuando pida la contrasena)
+  (el cliente pedira la contrasena)
 
   Ya dentro de MySQL, pegar:
 
@@ -58,7 +58,7 @@
       Host:             10.10.154.221
       Port:             40107
       Username:         oliver.sanchez
-      Password:         240615
+      Password:         ********
       Schema:           db_test
 
       Click en "+" (New Connection) -> Test Connection -> Connect
@@ -69,7 +69,7 @@
       Pega el bloque LOAD DATA de la Opcion A y dale al rayito.
 
   NOTA IMPORTANTE: el CSV de oliver trae la categoria dentro del campo
-  description (asi lo genero el compañero), por eso el SET usa
+  description (asi lo genero el compaÃ±ero), por eso el SET usa
   SUBSTRING_INDEX sobre 'description' para sacarla. Si el CSV de diego ya
   venia con prefijo de 3 letras en el SKU, por eso ahi se uso LEFT(sku,3).
 
@@ -83,7 +83,7 @@
 
   ARCHIVO: 5000_productos.csv  (el del profesor)
 
-      mysql -u diego.ex -p240709 -h 10.10.154.221 -P 40107 --local-infile=1 db_test
+      mysql -u diego.ex -p -h 10.10.154.221 -P 40107 --local-infile=1 db_test
 
   Bloque LOAD DATA (el mismo que uso, pero con LEFT(sku,3) para la
   categoria, porque ese CSV trae prefijo de 3 letras en el SKU):

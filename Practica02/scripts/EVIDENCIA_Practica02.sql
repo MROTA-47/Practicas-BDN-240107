@@ -3,7 +3,7 @@
    Alumno: Rene David Cabrera | Matricula: 240107
    Base: db_test | Puerto: 40107
    Como abrirla: MySQL Workbench > conexion "db_test 240107 (local)"
-   Usuario: rene.cabrera | Contrasena: 240107
+   Usuario: rene.cabrera | Contrasena: <CAMBIAR>
    OJO: conectate como rene.cabrera, NO como root, para que los triggers
         registren bien el usuario en la bitacora.
    ================================================================== */

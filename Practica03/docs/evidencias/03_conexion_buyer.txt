@@ -1,0 +1,44 @@
+=== 3.1 IDENTIDAD Y ROL ACTIVO ===
++------------------------+--------------------+-------------+
+| usuario_conexion       | cuenta_autenticada | rol_activo  |
++------------------------+--------------------+-------------+
+| karina.lopez@localhost | karina.lopez@%     | `buyer`@`%` |
++------------------------+--------------------+-------------+
+=== 3.2 CONSULTA PERMITIDA SOBRE EL CATALOGO ===
++--------------------+
+| productos_visibles |
++--------------------+
+|               7000 |
++--------------------+
++-------------+
+| mis_ordenes |
++-------------+
+|         400 |
++-------------+
+=== 3.3 OPERACION DENEGADA: INSERT EN tb_suppliers ===
+mysql.exe : ERROR 1142 (42000) at line 1: INSERT command denied to user 'karina.lopez'@'localhost' for table 
+'tb_suppliers'
+En línea: 1 Carácter: 968
++ ... ppend $out; & $mysql -h 127.0.0.1 -P 40107 -u karina.lopez --default- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1142 (420... 'tb_suppliers':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== 3.4 OPERACION DENEGADA: DELETE EN tb_products ===
+mysql.exe : ERROR 1142 (42000) at line 1: DELETE command denied to user 'karina.lopez'@'localhost' for table 
+'tb_products'
+En línea: 1 Carácter: 1343
++ ... ppend $out; & $mysql -h 127.0.0.1 -P 40107 -u karina.lopez --default- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1142 (420...e 'tb_products':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== 3.5 OPERACION DENEGADA: CREAR USUARIO MYSQL ===
+mysql.exe : ERROR 1227 (42000) at line 1: Access denied; you need (at least one of) the CREATE USER privilege(s) for 
+this operation
+En línea: 1 Carácter: 1615
++ ... ppend $out; & $mysql -h 127.0.0.1 -P 40107 -u karina.lopez --default- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1227 (420... this operation:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

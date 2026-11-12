@@ -2,7 +2,7 @@
    PRACTICA 02 Ã¢â‚¬â€ SCRIPT DE VERIFICACION (adaptado a db_test)
    Alumno: Rene David Cabrera | Matricula: 240107
    Base:   db_test | Puerto: 40107
-   Conectate como: rene.cabrera / 240107
+   Conectate como: rene.cabrera / <CAMBIAR>
    ============================================================ */
 
 USE db_test;

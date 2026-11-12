@@ -11,7 +11,7 @@
 --   si se corre como root, el trigger guarda USER()=root
 --   y la vista vw_trazabilidad_productos mostrara 'Sin rol'.
 --
---   mysql -u samuel -p240043 -h 127.0.0.1 -P 40107 --local-infile=1 db_test
+--   mysql -u samuel -p -h 127.0.0.1 -P 40107 --local-infile=1 db_test
 --
 -- El CSV del profesor (5000_productos.csv) tiene 9 columnas:
 --   id,sku,name,description,current_price,current_stock,status,creation_date,last_update

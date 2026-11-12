@@ -1,0 +1,33 @@
+=== 5.1 IDENTIDAD Y ROL ACTIVO ===
++--------------------+--------------------+---------------------------+
+| usuario_conexion   | cuenta_autenticada | rol_activo                |
++--------------------+--------------------+---------------------------+
+| invitado@localhost | invitado@%         | `user_not_registered`@`%` |
++--------------------+--------------------+---------------------------+
+=== 5.2 CONSULTA PUBLICA PERMITIDA ===
++--------------------+
+| productos_publicos |
++--------------------+
+|               7000 |
++--------------------+
++---------------------+
+| categorias_publicas |
++---------------------+
+|                 100 |
++---------------------+
+=== 5.3 OPERACION DENEGADA: INSERTAR RESENA ===
+mysql.exe : ERROR 1142 (42000) at line 1: INSERT command denied to user 'invitado'@'localhost' for table 'tb_reviews'
+En línea: 1 Carácter: 959
++ ... ppend $out; & $mysql -h 127.0.0.1 -P 40107 -u invitado --default-char ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1142 (420...le 'tb_reviews':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+=== 5.4 OPERACION DENEGADA: LEER TABLA BASE tb_users ===
+mysql.exe : ERROR 1142 (42000) at line 1: SELECT command denied to user 'invitado'@'localhost' for table 'tb_users'
+En línea: 1 Carácter: 1305
++ ... ppend $out; & $mysql -h 127.0.0.1 -P 40107 -u invitado --default-char ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR 1142 (420...able 'tb_users':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -16,7 +16,7 @@ CREATE DATABASE IF NOT EXISTS db_bdn_240107;
 -- El dump de db_test.sql tiene triggers con DEFINER=root@'%',
 -- así que este usuario debe existir para que no falle la importación
 -- ============================================================
-CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY 'AQUI_TU_PASSWORD';
+CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY '<CAMBIAR>';
 GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
 
 FLUSH PRIVILEGES;

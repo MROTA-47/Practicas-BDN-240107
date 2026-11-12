@@ -1,17 +1,17 @@
 # Seeds — Práctica 03 (240107)
 
-No se duplican CSV grandes en esta carpeta (para no generar basura).
+Esta carpeta solo documenta el origen de los catálogos. Los archivos grandes **no** se
+duplican en el repositorio.
 
-- Reutiliza los seeds que ya existen en el repo:
-  - `seeds/tb_categories_100.csv`
-  - `seeds/Marquitos_Productos_5000.csv`
-- Referencia del profesor (no se copian, solo se documentan):
-  - `categorias_ecommerce_100.csv`
-  - `categorizacion_productos.csv`
-  - `tb_products_10000_nuevos.csv`
-  - `tbd_products_categories_10000_por_sku.csv`
-  - URL: `https://github.com/MTI-MarcoRH/Praticas_BDN_MATRICULA/tree/Practica03` (carpeta `Practica03/seeds`)
+| Origen | Uso |
+|---|---|
+| `categorias_ecommerce_100.csv` (repositorio del profesor) | 100 categorías y subcategorías importadas a `tbc_categories`; la jerarquía se resuelve con `sup_id_category`. |
+| Catálogos generados por `scripts/07_datos_base.sql` | 30 países, 20 proveedores, 5 almacenes, 5 paqueterías y 8 cupones. |
+| Datos sintéticos de `scripts/09_*.sql`, `10_*.sql`, `11_*.sql` y `12_*.sql` | 7,500 usuarios, 7,000 productos, direcciones y 400 operaciones comerciales. |
 
-La carga N:M de esta práctica se genera sola con
-`scripts/01_tbd_products_categories.sql` (reparto round-robin),
-así no se necesita importar el CSV de 10 000 filas para aprobar.
+La relación N:M producto–categoría no requiere un CSV: `sp_generar_productos` asigna cada
+producto a una categoría/subcategoría existente y garantiza al menos cinco productos por
+categoría. El reparto final se comprueba con `vw_productos_por_categoria`.
+
+Referencia del profesor:
+<https://github.com/MTI-MarcoRH/Praticas_BDN_MATRICULA/tree/Practica03>

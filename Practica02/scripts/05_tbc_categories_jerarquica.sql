@@ -2,7 +2,7 @@
 -- PRACTICA 02 - TABLA DE CATEGORIAS JERARQUICAS (tbc_categories)
 -- Alumno: Rene David Cabrera | Matricula: 240107
 -- Base: db_test | Puerto: 40107
--- Conectar como: rene.cabrera / 240107
+-- Conectar como: rene.cabrera / <CAMBIAR>
 -- ============================================================
 -- ESTRUCTURA BASADA EN LA REFERENCIA DEL PROFESOR:
 --

@@ -1,7 +1,7 @@
 -- ============================================================
 -- PRACTICA COMPLETA - BDN 240107 - SCRIPT SQL UNICO
 -- Puerto: 40107 | Host: 127.0.0.1 (o 10.10.60.40 remoto)
--- Ejecutar con:  mysql -u root -p240107 -P 40107 < practica_completa.sql
+-- Ejecutar con:  mysql -u root -p -P 40107 < practica_completa.sql
 -- o en MySQL Workbench (conexion puerto 40107)
 -- ============================================================
 
@@ -12,7 +12,7 @@ CREATE DATABASE IF NOT EXISTS db_bdn_240107;
 -- ============================================================
 -- NOTA: las tablas tb_users, tb_logs y los 3 triggers
 -- se cargan desde Backups/db_test.sql (IMPORTAR CON):
---   mysql -u root -p240107 -P 40107 -D db_test < Backups\db_test.sql
+--   mysql -u root -p -P 40107 -D db_test < Backups\db_test.sql
 -- (abajo va el resumen de lo que contiene)
 -- ============================================================
 
@@ -43,12 +43,12 @@ DROP ROLE IF EXISTS 'common';
 DROP ROLE IF EXISTS 'user_not_registered';
 
 -- ---------- 4. CREAR USUARIOS ----------
-CREATE USER 'rene.cabrera'@'%' IDENTIFIED BY '240107';
-CREATE USER 'johnatan'@'%' IDENTIFIED BY '240080';
-CREATE USER 'samuel'@'%' IDENTIFIED BY '240043';
-CREATE USER 'aaron'@'%' IDENTIFIED BY '240045';
-CREATE USER 'mario'@'%' IDENTIFIED BY '23409';
-CREATE USER 'alfonso'@'%' IDENTIFIED BY '240904';
+CREATE USER 'rene.cabrera'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER 'johnatan'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER 'samuel'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER 'aaron'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER 'mario'@'%' IDENTIFIED BY '<CAMBIAR>';
+CREATE USER 'alfonso'@'%' IDENTIFIED BY '<CAMBIAR>';
 
 -- ---------- 5. CREAR ROLES ----------
 CREATE ROLE 'superadmin';

@@ -2,7 +2,7 @@
 -- PRACTICA 02 - TRAZABILIDADES OPTIMIZADAS
 -- Alumno: Rene David Cabrera | Matricula: 240107
 -- Base: db_test | Puerto: 40107
--- Conectarse como: rene.cabrera / 240107
+-- Conectarse como: rene.cabrera / <CAMBIAR>
 -- ============================================================
 -- CORRECCION PRINCIPAL
 -- La consulta original del profesor usaba:

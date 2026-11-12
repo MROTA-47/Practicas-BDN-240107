@@ -12,7 +12,7 @@ actividad del profesor tiene su prueba en uno de los dos.
 
 **En Workbench** (para el SQL):
 1. Abre la conexión `db_test 240107 (local)` — usuario `rene.cabrera`
-2. Contraseña: `240107`
+2. Contraseña: `<CAMBIAR>`
 3. `File → Open` → `EVIDENCIA_Practica02.sql`
 4. Dale al rayito ⚡ (Execute) y toma captura de los resultados
 
