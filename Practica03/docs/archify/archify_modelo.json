@@ -6,7 +6,7 @@
     "locale": "es",
     "output": "archify_nativo.html",
     "quality_profile": "extended",
-    "database": "db_test",
+    "database": "db_test_doc",
     "restored_as": "db_test_doc",
     "student": "Rene David Cabrera Gonzalez",
     "student_id": "240107",

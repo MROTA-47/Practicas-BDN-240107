@@ -963,6 +963,7 @@ def write_outputs(data, model, database):
 
     payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     html_text = (template
+                 .replace("@@DB@@", data["meta"]["database"])
                  .replace("/*__CSS__*/", css)
                  .replace("/*__JS__*/", js)
                  .replace("/*__DATA__*/", payload))

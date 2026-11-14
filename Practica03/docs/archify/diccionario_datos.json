@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Diccionario de Datos Extendido e Interactivo",
-    "subtitle": "Base de datos db_test · Modelo Entidad-Relacion Extendido",
-    "database": "db_test",
+    "subtitle": "Base de datos db_test_doc · Modelo Entidad-Relacion Extendido",
+    "database": "db_test_doc",
     "restored_as": "db_test_doc",
     "engine": "MySQL",
     "server_version": "8.0.46",

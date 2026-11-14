@@ -162,6 +162,7 @@
 
   /* --------------------------------------------------------------- resumen */
   function renderMeta() {
+    document.title = "Diccionario de Datos · " + META.database;
     setText("#brandSub", META.database + " · " + META.engine + " " + META.server_version);
     setText("#sidebarSource", "Origen: " + META.source);
     setText("#sidebarDate", "Generado: " + META.generated_at.replace("T", " "));
@@ -311,8 +312,12 @@
     var items = [
       ["Motor", META.engine + " " + META.server_version],
       ["Instancia", META.instance],
-      ["Base de datos", META.database],
-      ["Restaurada como", META.restored_as || META.database],
+      ["Base de datos", META.database]
+    ];
+    if (META.restored_as && META.restored_as !== META.database) {
+      items.push(["Restaurada como", META.restored_as]);
+    }
+    items = items.concat([
       ["Juego de caracteres", META.charset],
       ["Cotejamiento", META.collation],
       ["Generado el", META.generated_at.replace("T", " ")],
@@ -326,7 +331,7 @@
       ["Eventos", fmt(STATS.events)],
       ["Registros", fmt(STATS.records)],
       ["Relaciones", fmt(STATS.relationships)]
-    ];
+    ]);
     $("#dbSummary").innerHTML = '<div class="grid grid-4">' + items.map(function (i) {
       return '<div class="detail-block"><h5>' + esc(i[0]) + "</h5><p>" + esc(i[1]) + "</p></div>";
     }).join("") + "</div>" +
