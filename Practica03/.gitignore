@@ -17,6 +17,8 @@ db_*.sql
 # Basura de herramientas / sistema
 .DS_Store
 Thumbs.db
+__pycache__/
+*.py[cod]
 
 # Credenciales y conexiones: nunca al repositorio
 conexion.cnf

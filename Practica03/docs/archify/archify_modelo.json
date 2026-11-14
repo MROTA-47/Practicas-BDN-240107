@@ -2,278 +2,288 @@
   "schema_version": 1,
   "diagram_type": "erd",
   "meta": {
-    "title": "db_test — Modelo Entidad-Relación Extendido",
+    "title": "db_test_doc - Modelo Entidad-Relacion Extendido",
     "locale": "es",
     "output": "archify_nativo.html",
-    "quality_profile": "standard",
+    "quality_profile": "extended",
+    "database": "db_test",
+    "restored_as": "db_test_doc",
     "student": "Rene David Cabrera Gonzalez",
     "student_id": "240107",
-    "engine": "MySQL 8.0.36",
-    "generated_at": "2026-11-12T12:36:39"
+    "engine": "MySQL 8.0.46",
+    "generated_at": "2026-11-14T11:45:40",
+    "source": "docs/respaldos/db_test_20261112_06_final_completo.zip"
   },
   "layout": {
-    "mode": "grid",
+    "mode": "lanes",
     "gapX": 132,
     "gapY": 38,
     "entityW": 340,
-    "rowH": 22
+    "rowH": 22,
+    "canvas": {
+      "width": 2348,
+      "height": 2002,
+      "header": 52,
+      "row": 22
+    },
+    "positions": {
+      "tb_users": {
+        "x": 60,
+        "y": 130,
+        "w": 340,
+        "h": 242,
+        "lane": "Identidad y acceso",
+        "color": "#58a6ff"
+      },
+      "tb_people": {
+        "x": 60,
+        "y": 410,
+        "w": 340,
+        "h": 308,
+        "lane": "Identidad y acceso",
+        "color": "#58a6ff"
+      },
+      "tb_roles": {
+        "x": 60,
+        "y": 756,
+        "w": 340,
+        "h": 176,
+        "lane": "Identidad y acceso",
+        "color": "#58a6ff"
+      },
+      "tbd_users_roles": {
+        "x": 60,
+        "y": 970,
+        "w": 340,
+        "h": 176,
+        "lane": "Identidad y acceso",
+        "color": "#58a6ff"
+      },
+      "tb_countries": {
+        "x": 60,
+        "y": 1184,
+        "w": 340,
+        "h": 198,
+        "lane": "Identidad y acceso",
+        "color": "#58a6ff"
+      },
+      "tb_addresses": {
+        "x": 60,
+        "y": 1420,
+        "w": 340,
+        "h": 330,
+        "lane": "Identidad y acceso",
+        "color": "#58a6ff"
+      },
+      "tbc_categories": {
+        "x": 532,
+        "y": 130,
+        "w": 340,
+        "h": 220,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tb_products": {
+        "x": 532,
+        "y": 388,
+        "w": 340,
+        "h": 286,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tbd_products_categories": {
+        "x": 532,
+        "y": 712,
+        "w": 340,
+        "h": 154,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tb_suppliers": {
+        "x": 532,
+        "y": 904,
+        "w": 340,
+        "h": 242,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tbd_products_users_providers": {
+        "x": 532,
+        "y": 1184,
+        "w": 340,
+        "h": 220,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tb_inventory": {
+        "x": 532,
+        "y": 1442,
+        "w": 340,
+        "h": 220,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tb_warehouses": {
+        "x": 532,
+        "y": 1700,
+        "w": 340,
+        "h": 198,
+        "lane": "Catálogo y productos",
+        "color": "#3fb950"
+      },
+      "tb_carts": {
+        "x": 1004,
+        "y": 130,
+        "w": 340,
+        "h": 176,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tbd_carts_products": {
+        "x": 1004,
+        "y": 344,
+        "w": 340,
+        "h": 198,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tb_orders": {
+        "x": 1004,
+        "y": 580,
+        "w": 340,
+        "h": 330,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tbd_orders_products": {
+        "x": 1004,
+        "y": 948,
+        "w": 340,
+        "h": 198,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tb_coupons": {
+        "x": 1004,
+        "y": 1184,
+        "w": 340,
+        "h": 308,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tb_reviews": {
+        "x": 1004,
+        "y": 1530,
+        "w": 340,
+        "h": 220,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tbd_users_wishlist_products": {
+        "x": 1004,
+        "y": 1788,
+        "w": 340,
+        "h": 176,
+        "lane": "Comercio y clientes",
+        "color": "#d29922"
+      },
+      "tb_payments": {
+        "x": 1476,
+        "y": 130,
+        "w": 340,
+        "h": 242,
+        "lane": "Pagos y logística",
+        "color": "#bc8cff"
+      },
+      "tb_transactions": {
+        "x": 1476,
+        "y": 410,
+        "w": 340,
+        "h": 242,
+        "lane": "Pagos y logística",
+        "color": "#bc8cff"
+      },
+      "tb_shipments": {
+        "x": 1476,
+        "y": 690,
+        "w": 340,
+        "h": 264,
+        "lane": "Pagos y logística",
+        "color": "#bc8cff"
+      },
+      "tb_carriers": {
+        "x": 1476,
+        "y": 992,
+        "w": 340,
+        "h": 198,
+        "lane": "Pagos y logística",
+        "color": "#bc8cff"
+      },
+      "tb_logs": {
+        "x": 1948,
+        "y": 130,
+        "w": 340,
+        "h": 242,
+        "lane": "Auditoría",
+        "color": "#f85149"
+      }
+    }
+  },
+  "stats": {
+    "tables": 25,
+    "records": 101718,
+    "columns": 187,
+    "relationships": 32,
+    "primary_keys": 25,
+    "primary_key_columns": 31,
+    "foreign_keys": 32,
+    "unique_keys": 22,
+    "required_columns": 165,
+    "optional_columns": 22,
+    "tables_with_relations": 24,
+    "tables_without_relations": 1,
+    "views": 25,
+    "triggers": 72,
+    "procedures": 7,
+    "functions": 18,
+    "events": 2,
+    "type_counts": {
+      "text": 51,
+      "number": 11,
+      "currency": 12,
+      "date": 41,
+      "bool": 20,
+      "id": 52,
+      "other": 0
+    },
+    "one_to_one": 4,
+    "many_to_one": 27,
+    "self_references": 1,
+    "junction_tables": 6,
+    "total_indexes": 74,
+    "largest_table": "tb_logs",
+    "largest_rows": 51107
   },
   "entities": [
-    {
-      "id": "tb_users",
-      "label": "tb_users",
-      "sublabel": "7,508 registros · 8 columnas",
-      "tag": "Identidad y acceso",
-      "row": 0,
-      "col": 0,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "email",
-          "type": "varchar(120)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "nick",
-          "type": "varchar(50)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "password",
-          "type": "varchar(255)"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        },
-        {
-          "name": "last_login",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_people",
-      "label": "tb_people",
-      "sublabel": "7,508 registros · 11 columnas",
-      "tag": "Identidad y acceso",
-      "row": 1,
-      "col": 0,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "uk",
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "first_name",
-          "type": "varchar(60)"
-        },
-        {
-          "name": "last_name",
-          "type": "varchar(60)"
-        },
-        {
-          "name": "birth_date",
-          "type": "date"
-        },
-        {
-          "name": "gender",
-          "type": "enum('M','F','Otro')"
-        },
-        {
-          "name": "country_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_countries.ID"
-        },
-        {
-          "name": "phone",
-          "type": "varchar(25)"
-        },
-        {
-          "name": "document_number",
-          "type": "varchar(30)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_roles",
-      "label": "tb_roles",
-      "sublabel": "7 registros · 5 columnas",
-      "tag": "Identidad y acceso",
-      "row": 2,
-      "col": 0,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "tinyint",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "name",
-          "type": "varchar(30)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "description",
-          "type": "varchar(180)"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbd_users_roles",
-      "label": "tbd_users_roles",
-      "sublabel": "8 registros · 5 columnas",
-      "tag": "Identidad y acceso",
-      "row": 3,
-      "col": 0,
-      "attributes": [
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "role_ID",
-          "type": "tinyint",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_roles.ID"
-        },
-        {
-          "name": "is_default",
-          "type": "bit(1)"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "assigned_at",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_countries",
-      "label": "tb_countries",
-      "sublabel": "30 registros · 6 columnas",
-      "tag": "Identidad y acceso",
-      "row": 4,
-      "col": 0,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "iso_code",
-          "type": "char(3)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "name",
-          "type": "varchar(80)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "region",
-          "type": "varchar(50)"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
     {
       "id": "tb_addresses",
       "label": "tb_addresses",
       "sublabel": "1,875 registros · 12 columnas",
       "tag": "Identidad y acceso",
-      "row": 5,
-      "col": 0,
+      "description": "Direcciones de envío y facturación registradas por los usuarios.",
       "attributes": [
         {
           "name": "ID",
           "type": "int",
-          "key": [
+          "keys": [
             "pk"
-          ]
+          ],
+          "references": null
         },
         {
           "name": "user_ID",
           "type": "int",
-          "key": [
+          "keys": [
             "fk"
           ],
           "references": "tb_users.ID"
@@ -281,903 +291,64 @@
         {
           "name": "country_ID",
           "type": "int",
-          "key": [
+          "keys": [
             "fk"
           ],
           "references": "tb_countries.ID"
         },
         {
           "name": "address_type",
-          "type": "enum('Envio','Facturacion')"
+          "type": "enum('Envio','Facturacion')",
+          "keys": [],
+          "references": null
         },
         {
           "name": "street",
-          "type": "varchar(150)"
+          "type": "varchar(150)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "city",
-          "type": "varchar(80)"
+          "type": "varchar(80)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "state",
-          "type": "varchar(80)"
+          "type": "varchar(80)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "postal_code",
-          "type": "varchar(15)"
+          "type": "varchar(15)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "is_default",
-          "type": "bit(1)"
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "status",
-          "type": "bit(1)"
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "creation_date",
-          "type": "datetime"
+          "type": "datetime",
+          "keys": [],
+          "references": null
         },
         {
           "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbc_categories",
-      "label": "tbc_categories",
-      "sublabel": "100 registros · 7 columnas",
-      "tag": "Catálogo y productos",
-      "row": 0,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int unsigned",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "name",
-          "type": "varchar(120)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "description",
-          "type": "text"
-        },
-        {
-          "name": "sup_id_category",
-          "type": "int unsigned",
-          "key": [
-            "fk"
-          ],
-          "references": "tbc_categories.ID"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_products",
-      "label": "tb_products",
-      "sublabel": "7,000 registros · 10 columnas",
-      "tag": "Catálogo y productos",
-      "row": 1,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "sku",
-          "type": "varchar(30)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "name",
-          "type": "varchar(150)"
-        },
-        {
-          "name": "description",
-          "type": "varchar(255)"
-        },
-        {
-          "name": "price",
-          "type": "decimal(10,2)"
-        },
-        {
-          "name": "stock",
-          "type": "int"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "supplier_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_suppliers.ID"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbd_products_categories",
-      "label": "tbd_products_categories",
-      "sublabel": "9,240 registros · 4 columnas",
-      "tag": "Catálogo y productos",
-      "row": 2,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "category_ID",
-          "type": "int unsigned",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tbc_categories.ID"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "assigned_at",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_suppliers",
-      "label": "tb_suppliers",
-      "sublabel": "20 registros · 8 columnas",
-      "tag": "Catálogo y productos",
-      "row": 3,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "name",
-          "type": "varchar(120)"
-        },
-        {
-          "name": "tax_id",
-          "type": "varchar(20)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "email",
-          "type": "varchar(120)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "phone",
-          "type": "varchar(25)"
-        },
-        {
-          "name": "country_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_countries.ID"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbd_products_users_providers",
-      "label": "tbd_products_users_providers",
-      "sublabel": "7,000 registros · 7 columnas",
-      "tag": "Catálogo y productos",
-      "row": 4,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "type_ownership",
-          "type": "enum('Owner','Reseller','Distributor')"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "avalaible_date",
-          "type": "datetime"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_inventory",
-      "label": "tb_inventory",
-      "sublabel": "7,000 registros · 7 columnas",
-      "tag": "Catálogo y productos",
-      "row": 5,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "warehouse_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_warehouses.ID"
-        },
-        {
-          "name": "stock",
-          "type": "int"
-        },
-        {
-          "name": "reserved_stock",
-          "type": "int"
-        },
-        {
-          "name": "reorder_level",
-          "type": "int"
-        },
-        {
-          "name": "last_restock",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_warehouses",
-      "label": "tb_warehouses",
-      "sublabel": "5 registros · 6 columnas",
-      "tag": "Catálogo y productos",
-      "row": 6,
-      "col": 1,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "name",
-          "type": "varchar(80)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "location",
-          "type": "varchar(150)"
-        },
-        {
-          "name": "capacity",
-          "type": "int"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_carts",
-      "label": "tb_carts",
-      "sublabel": "400 registros · 5 columnas",
-      "tag": "Comercio y clientes",
-      "row": 0,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "uk",
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbd_carts_products",
-      "label": "tbd_carts_products",
-      "sublabel": "799 registros · 6 columnas",
-      "tag": "Comercio y clientes",
-      "row": 1,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "cart_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_carts.ID"
-        },
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "quantity",
-          "type": "int"
-        },
-        {
-          "name": "unit_price",
-          "type": "decimal(10,2)"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "added_at",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_orders",
-      "label": "tb_orders",
-      "sublabel": "400 registros · 12 columnas",
-      "tag": "Comercio y clientes",
-      "row": 2,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "order_number",
-          "type": "varchar(25)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "shipping_address_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_addresses.ID"
-        },
-        {
-          "name": "coupon_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_coupons.ID"
-        },
-        {
-          "name": "status",
-          "type": "enum('Pendiente','Pagada','Enviada','Entregada','Cancelada')"
-        },
-        {
-          "name": "subtotal",
-          "type": "decimal(12,2)"
-        },
-        {
-          "name": "tax",
-          "type": "decimal(12,2)"
-        },
-        {
-          "name": "shipping_cost",
-          "type": "decimal(10,2)"
-        },
-        {
-          "name": "total",
-          "type": "decimal(12,2)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbd_orders_products",
-      "label": "tbd_orders_products",
-      "sublabel": "799 registros · 6 columnas",
-      "tag": "Comercio y clientes",
-      "row": 3,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "order_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_orders.ID"
-        },
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "quantity",
-          "type": "int"
-        },
-        {
-          "name": "unit_price",
-          "type": "decimal(10,2)"
-        },
-        {
-          "name": "discount",
-          "type": "decimal(10,2)"
-        },
-        {
-          "name": "subtotal",
-          "type": "decimal(12,2)"
-        }
-      ]
-    },
-    {
-      "id": "tb_coupons",
-      "label": "tb_coupons",
-      "sublabel": "8 registros · 11 columnas",
-      "tag": "Comercio y clientes",
-      "row": 4,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "code",
-          "type": "varchar(25)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "description",
-          "type": "varchar(150)"
-        },
-        {
-          "name": "discount_type",
-          "type": "enum('Porcentaje','Monto')"
-        },
-        {
-          "name": "discount_value",
-          "type": "decimal(10,2)"
-        },
-        {
-          "name": "valid_from",
-          "type": "date"
-        },
-        {
-          "name": "valid_to",
-          "type": "date"
-        },
-        {
-          "name": "usage_limit",
-          "type": "int"
-        },
-        {
-          "name": "used_count",
-          "type": "int"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_reviews",
-      "label": "tb_reviews",
-      "sublabel": "134 registros · 7 columnas",
-      "tag": "Comercio y clientes",
-      "row": 5,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "rating",
-          "type": "tinyint"
-        },
-        {
-          "name": "comment",
-          "type": "varchar(500)"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tbd_users_wishlist_products",
-      "label": "tbd_users_wishlist_products",
-      "sublabel": "134 registros · 5 columnas",
-      "tag": "Comercio y clientes",
-      "row": 6,
-      "col": 2,
-      "attributes": [
-        {
-          "name": "user_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_users.ID"
-        },
-        {
-          "name": "product_ID",
-          "type": "int",
-          "key": [
-            "pk",
-            "fk"
-          ],
-          "references": "tb_products.ID"
-        },
-        {
-          "name": "status",
-          "type": "bit(1)"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        },
-        {
-          "name": "last_update",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_payments",
-      "label": "tb_payments",
-      "sublabel": "240 registros · 8 columnas",
-      "tag": "Pagos y logística",
-      "row": 0,
-      "col": 3,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "order_ID",
-          "type": "int",
-          "key": [
-            "uk",
-            "fk"
-          ],
-          "references": "tb_orders.ID"
-        },
-        {
-          "name": "method",
-          "type": "enum('Tarjeta','PayPal','Transferencia','Efectivo')"
-        },
-        {
-          "name": "amount",
-          "type": "decimal(12,2)"
-        },
-        {
-          "name": "status",
-          "type": "enum('Pendiente','Aprobado','Rechazado','Reembolsado')"
-        },
-        {
-          "name": "reference",
-          "type": "varchar(50)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "paid_at",
-          "type": "datetime"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_transactions",
-      "label": "tb_transactions",
-      "sublabel": "240 registros · 8 columnas",
-      "tag": "Pagos y logística",
-      "row": 1,
-      "col": 3,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "payment_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_payments.ID"
-        },
-        {
-          "name": "transaction_code",
-          "type": "varchar(50)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "gateway",
-          "type": "varchar(40)"
-        },
-        {
-          "name": "amount",
-          "type": "decimal(12,2)"
-        },
-        {
-          "name": "status",
-          "type": "enum('Aprobada','Rechazada','Pendiente')"
-        },
-        {
-          "name": "response_code",
-          "type": "varchar(10)"
-        },
-        {
-          "name": "created_at",
-          "type": "datetime"
-        }
-      ]
-    },
-    {
-      "id": "tb_shipments",
-      "label": "tb_shipments",
-      "sublabel": "151 registros · 9 columnas",
-      "tag": "Pagos y logística",
-      "row": 2,
-      "col": 3,
-      "attributes": [
-        {
-          "name": "ID",
-          "type": "int",
-          "key": [
-            "pk"
-          ]
-        },
-        {
-          "name": "order_ID",
-          "type": "int",
-          "key": [
-            "uk",
-            "fk"
-          ],
-          "references": "tb_orders.ID"
-        },
-        {
-          "name": "carrier_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_carriers.ID"
-        },
-        {
-          "name": "tracking_number",
-          "type": "varchar(50)",
-          "key": [
-            "uk"
-          ]
-        },
-        {
-          "name": "status",
-          "type": "enum('Preparando','EnTransito','Entregado','Devuelto')"
-        },
-        {
-          "name": "shipped_at",
-          "type": "datetime"
-        },
-        {
-          "name": "delivered_at",
-          "type": "datetime"
-        },
-        {
-          "name": "address_ID",
-          "type": "int",
-          "key": [
-            "fk"
-          ],
-          "references": "tb_addresses.ID"
-        },
-        {
-          "name": "creation_date",
-          "type": "datetime"
+          "type": "datetime",
+          "keys": [],
+          "references": null
         }
       ]
     },
@@ -1186,38 +357,278 @@
       "label": "tb_carriers",
       "sublabel": "5 registros · 6 columnas",
       "tag": "Pagos y logística",
-      "row": 3,
-      "col": 3,
+      "description": "Paqueterías que trasladan los envíos a domicilio.",
       "attributes": [
         {
           "name": "ID",
           "type": "int",
-          "key": [
+          "keys": [
             "pk"
-          ]
+          ],
+          "references": null
         },
         {
           "name": "name",
           "type": "varchar(80)",
-          "key": [
+          "keys": [
             "uk"
-          ]
+          ],
+          "references": null
         },
         {
           "name": "tracking_url",
-          "type": "varchar(150)"
+          "type": "varchar(150)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "phone",
-          "type": "varchar(25)"
+          "type": "varchar(25)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "status",
-          "type": "bit(1)"
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "creation_date",
-          "type": "datetime"
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_carts",
+      "label": "tb_carts",
+      "sublabel": "400 registros · 5 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Carritos de compra; cada usuario posee como máximo uno activo.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_countries",
+      "label": "tb_countries",
+      "sublabel": "30 registros · 6 columnas",
+      "tag": "Identidad y acceso",
+      "description": "Catálogo de países con su región geográfica.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "iso_code",
+          "type": "char(3)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(80)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "region",
+          "type": "varchar(50)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_coupons",
+      "label": "tb_coupons",
+      "sublabel": "8 registros · 11 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Cupones de descuento aplicables al total de una orden.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "code",
+          "type": "varchar(25)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "description",
+          "type": "varchar(150)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "discount_type",
+          "type": "enum('Porcentaje','Monto')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "discount_value",
+          "type": "decimal(10,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "valid_from",
+          "type": "date",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "valid_to",
+          "type": "date",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "usage_limit",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "used_count",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_inventory",
+      "label": "tb_inventory",
+      "sublabel": "7,000 registros · 7 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Existencias de cada producto por almacén, con stock reservado y punto de reorden.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "warehouse_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_warehouses.ID"
+        },
+        {
+          "name": "stock",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "reserved_stock",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "reorder_level",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_restock",
+          "type": "datetime",
+          "keys": [],
+          "references": null
         }
       ]
     },
@@ -1226,357 +637,1826 @@
       "label": "tb_logs",
       "sublabel": "51,107 registros · 8 columnas",
       "tag": "Auditoría",
-      "row": 0,
-      "col": 4,
+      "description": "Bitácora central de auditoría. Almacena las operaciones realizadas por los 72 triggers.",
       "attributes": [
         {
           "name": "ID",
           "type": "int",
-          "key": [
+          "keys": [
             "pk"
-          ]
+          ],
+          "references": null
         },
         {
           "name": "table_name",
-          "type": "varchar(50)"
+          "type": "varchar(50)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "table_operation",
-          "type": "varchar(20)"
+          "type": "varchar(20)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "db_user",
-          "type": "varchar(100)"
+          "type": "varchar(100)",
+          "keys": [],
+          "references": null
         },
         {
           "name": "entity_id",
-          "type": "int"
+          "type": "int",
+          "keys": [],
+          "references": null
         },
         {
           "name": "operation_description",
-          "type": "text"
+          "type": "text",
+          "keys": [],
+          "references": null
         },
         {
           "name": "operation_date",
-          "type": "datetime"
+          "type": "datetime",
+          "keys": [],
+          "references": null
         },
         {
           "name": "operation_status",
-          "type": "bit(1)"
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_orders",
+      "label": "tb_orders",
+      "sublabel": "400 registros · 12 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Órdenes de compra generadas por los usuarios.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "order_number",
+          "type": "varchar(25)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "shipping_address_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_addresses.ID"
+        },
+        {
+          "name": "coupon_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_coupons.ID"
+        },
+        {
+          "name": "status",
+          "type": "enum('Pendiente','Pagada','Enviada','Entregada','Cancelada')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "tax",
+          "type": "decimal(12,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "shipping_cost",
+          "type": "decimal(10,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "total",
+          "type": "decimal(12,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_payments",
+      "label": "tb_payments",
+      "sublabel": "240 registros · 8 columnas",
+      "tag": "Pagos y logística",
+      "description": "Pago asociado a cada orden (relación 1:1).",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "order_ID",
+          "type": "int",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_orders.ID"
+        },
+        {
+          "name": "method",
+          "type": "enum('Tarjeta','PayPal','Transferencia','Efectivo')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "enum('Pendiente','Aprobado','Rechazado','Reembolsado')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "reference",
+          "type": "varchar(50)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "paid_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_people",
+      "label": "tb_people",
+      "sublabel": "7,508 registros · 11 columnas",
+      "tag": "Identidad y acceso",
+      "description": "Datos personales del usuario (relación 1:1 con tb_users).",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "first_name",
+          "type": "varchar(60)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_name",
+          "type": "varchar(60)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "birth_date",
+          "type": "date",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "gender",
+          "type": "enum('M','F','Otro')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "country_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_countries.ID"
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "document_number",
+          "type": "varchar(30)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_products",
+      "label": "tb_products",
+      "sublabel": "7,000 registros · 10 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Catálogo de productos publicados por los vendedores remotos.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "sku",
+          "type": "varchar(30)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(150)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "description",
+          "type": "varchar(255)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "price",
+          "type": "decimal(10,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "stock",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "supplier_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_suppliers.ID"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_reviews",
+      "label": "tb_reviews",
+      "sublabel": "134 registros · 7 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Reseñas y calificaciones de productos escritas por los usuarios.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "rating",
+          "type": "tinyint",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "comment",
+          "type": "varchar(500)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_roles",
+      "label": "tb_roles",
+      "sublabel": "7 registros · 5 columnas",
+      "tag": "Identidad y acceso",
+      "description": "Catálogo de los siete roles del sistema.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "tinyint",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(30)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "description",
+          "type": "varchar(180)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_shipments",
+      "label": "tb_shipments",
+      "sublabel": "151 registros · 9 columnas",
+      "tag": "Pagos y logística",
+      "description": "Envíos y guías de rastreo asociados a las órdenes pagadas.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "order_ID",
+          "type": "int",
+          "keys": [
+            "uk",
+            "fk"
+          ],
+          "references": "tb_orders.ID"
+        },
+        {
+          "name": "carrier_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_carriers.ID"
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(50)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "enum('Preparando','EnTransito','Entregado','Devuelto')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "shipped_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "delivered_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "address_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_addresses.ID"
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_suppliers",
+      "label": "tb_suppliers",
+      "sublabel": "20 registros · 8 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Proveedores que abastecen el catálogo de productos.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "tax_id",
+          "type": "varchar(20)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "email",
+          "type": "varchar(120)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "phone",
+          "type": "varchar(25)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "country_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_countries.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_transactions",
+      "label": "tb_transactions",
+      "sublabel": "240 registros · 8 columnas",
+      "tag": "Pagos y logística",
+      "description": "Transacciones procesadas por la pasarela de pagos.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "payment_ID",
+          "type": "int",
+          "keys": [
+            "fk"
+          ],
+          "references": "tb_payments.ID"
+        },
+        {
+          "name": "transaction_code",
+          "type": "varchar(50)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "gateway",
+          "type": "varchar(40)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "enum('Aprobada','Rechazada','Pendiente')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "response_code",
+          "type": "varchar(10)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "created_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_users",
+      "label": "tb_users",
+      "sublabel": "7,508 registros · 8 columnas",
+      "tag": "Identidad y acceso",
+      "description": "Cuentas de acceso al sistema (credenciales y estado).",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "email",
+          "type": "varchar(120)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "nick",
+          "type": "varchar(50)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "password",
+          "type": "varchar(255)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_login",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tb_warehouses",
+      "label": "tb_warehouses",
+      "sublabel": "5 registros · 6 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Almacenes físicos donde se resguarda el inventario.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(80)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "location",
+          "type": "varchar(150)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "capacity",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbc_categories",
+      "label": "tbc_categories",
+      "sublabel": "100 registros · 7 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Categorías y subcategorías del catálogo; jerarquía por autorreferencia.",
+      "attributes": [
+        {
+          "name": "ID",
+          "type": "int unsigned",
+          "keys": [
+            "pk"
+          ],
+          "references": null
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "keys": [
+            "uk"
+          ],
+          "references": null
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "sup_id_category",
+          "type": "int unsigned",
+          "keys": [
+            "fk"
+          ],
+          "references": "tbc_categories.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbd_carts_products",
+      "label": "tbd_carts_products",
+      "sublabel": "799 registros · 6 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Detalle N:M de productos agregados a cada carrito.",
+      "attributes": [
+        {
+          "name": "cart_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_carts.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(10,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "added_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbd_orders_products",
+      "label": "tbd_orders_products",
+      "sublabel": "799 registros · 6 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Detalle N:M de productos incluidos en cada orden.",
+      "attributes": [
+        {
+          "name": "order_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_orders.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(10,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "discount",
+          "type": "decimal(10,2)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "subtotal",
+          "type": "decimal(12,2)",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbd_products_categories",
+      "label": "tbd_products_categories",
+      "sublabel": "9,240 registros · 4 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Relación N:M entre productos y categorías/subcategorías.",
+      "attributes": [
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "category_ID",
+          "type": "int unsigned",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tbc_categories.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "assigned_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbd_products_users_providers",
+      "label": "tbd_products_users_providers",
+      "sublabel": "7,000 registros · 7 columnas",
+      "tag": "Catálogo y productos",
+      "description": "Relación N:M producto–vendedor con el tipo de propiedad.",
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "type_ownership",
+          "type": "enum('Owner','Reseller','Distributor')",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "avalaible_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbd_users_roles",
+      "label": "tbd_users_roles",
+      "sublabel": "8 registros · 5 columnas",
+      "tag": "Identidad y acceso",
+      "description": "Asignación N:M de roles a usuarios e indicador de rol predeterminado.",
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "role_ID",
+          "type": "tinyint",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_roles.ID"
+        },
+        {
+          "name": "is_default",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "assigned_at",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        }
+      ]
+    },
+    {
+      "id": "tbd_users_wishlist_products",
+      "label": "tbd_users_wishlist_products",
+      "sublabel": "134 registros · 5 columnas",
+      "tag": "Comercio y clientes",
+      "description": "Lista de deseos N:M entre usuarios y productos.",
+      "attributes": [
+        {
+          "name": "user_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_users.ID"
+        },
+        {
+          "name": "product_ID",
+          "type": "int",
+          "keys": [
+            "pk",
+            "fk"
+          ],
+          "references": "tb_products.ID"
+        },
+        {
+          "name": "status",
+          "type": "bit(1)",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "creation_date",
+          "type": "datetime",
+          "keys": [],
+          "references": null
+        },
+        {
+          "name": "last_update",
+          "type": "datetime",
+          "keys": [],
+          "references": null
         }
       ]
     }
   ],
   "relationships": [
     {
-      "id": "rel_tb_addresses_country_ID_tb_countries",
+      "id": "rel-01",
+      "name": "fk_addresses_country",
       "from": "tb_addresses",
+      "from_label": "Direcciones",
+      "from_column": "country_ID",
       "to": "tb_countries",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Paises",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_addresses.country_ID` → `tb_countries.ID` (restriccion `fk_addresses_country`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada direccion pertenece a un pais del catalogo. El campo country_ID guarda el numero de ese pais y evita escribir nombres de paises que no existan.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_addresses_user_ID_tb_users",
+      "id": "rel-02",
+      "name": "fk_addresses_user",
       "from": "tb_addresses",
+      "from_label": "Direcciones",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_addresses.user_ID` → `tb_users.ID` (restriccion `fk_addresses_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada direccion le pertenece a un usuario. Si la cuenta se elimina, sus direcciones tambien se eliminan para no dejar datos huerfanos.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_carts_user_ID_tb_users",
+      "id": "rel-03",
+      "name": "fk_carts_user",
       "from": "tb_carts",
+      "from_label": "Carritos",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "one",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "one",
+      "to_cardinality": "one",
+      "kind": "one_to_one",
+      "kind_label": "Uno a uno (1:1)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_carts.user_ID` → `tb_users.ID` (restriccion `fk_carts_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada carrito pertenece a una sola persona. Como user_ID es unico, un usuario no puede tener dos carritos activos al mismo tiempo.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_inventory_product_ID_tb_products",
+      "id": "rel-04",
+      "name": "fk_inventory_product",
       "from": "tb_inventory",
+      "from_label": "Inventario",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_inventory.product_ID` → `tb_products.ID` (restriccion `fk_inventory_product`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada registro de inventario corresponde a un producto del catalogo. Asi se sabe cuanto hay de cada articulo en cada almacen.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_inventory_warehouse_ID_tb_warehouses",
+      "id": "rel-05",
+      "name": "fk_inventory_warehouse",
       "from": "tb_inventory",
+      "from_label": "Inventario",
+      "from_column": "warehouse_ID",
       "to": "tb_warehouses",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Almacenes",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_inventory.warehouse_ID` → `tb_warehouses.ID` (restriccion `fk_inventory_warehouse`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada existencia esta guardada en un almacen concreto. No se puede borrar un almacen que todavia tenga inventario registrado.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_orders_shipping_address_ID_tb_addresses",
+      "id": "rel-06",
+      "name": "fk_orders_address",
       "from": "tb_orders",
+      "from_label": "Ordenes",
+      "from_column": "shipping_address_ID",
       "to": "tb_addresses",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": true,
-      "toOptional": false
+      "to_label": "Direcciones",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": true,
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL",
+      "technical": "`tb_orders.shipping_address_ID` → `tb_addresses.ID` (restriccion `fk_orders_address`; ON UPDATE CASCADE, ON DELETE SET NULL)",
+      "explanation": "La orden puede apuntar a la direccion donde se enviara el pedido. Es opcional: si la direccion se elimina, la orden se conserva y el campo queda vacio.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_orders_coupon_ID_tb_coupons",
+      "id": "rel-07",
+      "name": "fk_orders_coupon",
       "from": "tb_orders",
+      "from_label": "Ordenes",
+      "from_column": "coupon_ID",
       "to": "tb_coupons",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": true,
-      "toOptional": false
+      "to_label": "Cupones",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": true,
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL",
+      "technical": "`tb_orders.coupon_ID` → `tb_coupons.ID` (restriccion `fk_orders_coupon`; ON UPDATE CASCADE, ON DELETE SET NULL)",
+      "explanation": "La orden puede usar un cupon de descuento. Es opcional: si el cupon se elimina, la orden se conserva y el campo queda vacio.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_orders_user_ID_tb_users",
+      "id": "rel-08",
+      "name": "fk_orders_user",
       "from": "tb_orders",
+      "from_label": "Ordenes",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_orders.user_ID` → `tb_users.ID` (restriccion `fk_orders_user`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada orden fue realizada por un usuario. No se puede borrar una cuenta que tenga ordenes registradas, para no perder el historial de compras.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_payments_order_ID_tb_orders",
+      "id": "rel-09",
+      "name": "fk_payments_order",
       "from": "tb_payments",
+      "from_label": "Pagos",
+      "from_column": "order_ID",
       "to": "tb_orders",
-      "fromCardinality": "one",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Ordenes",
+      "to_column": "ID",
+      "from_cardinality": "one",
+      "to_cardinality": "one",
+      "kind": "one_to_one",
+      "kind_label": "Uno a uno (1:1)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_payments.order_ID` → `tb_orders.ID` (restriccion `fk_payments_order`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada pago corresponde a una orden. Como order_ID es unico, una orden tiene como maximo un pago asociado (relacion uno a uno).",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_people_country_ID_tb_countries",
+      "id": "rel-10",
+      "name": "fk_people_country",
       "from": "tb_people",
+      "from_label": "Personas",
+      "from_column": "country_ID",
       "to": "tb_countries",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Paises",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_people.country_ID` → `tb_countries.ID` (restriccion `fk_people_country`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada persona indica su pais de origen o residencia mediante country_ID.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_people_user_ID_tb_users",
+      "id": "rel-11",
+      "name": "fk_people_user",
       "from": "tb_people",
+      "from_label": "Personas",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "one",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "one",
+      "to_cardinality": "one",
+      "kind": "one_to_one",
+      "kind_label": "Uno a uno (1:1)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_people.user_ID` → `tb_users.ID` (restriccion `fk_people_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Los datos personales pertenecen a una cuenta de usuario. La relacion es uno a uno: cada cuenta tiene una sola ficha de persona y viceversa.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_products_supplier_ID_tb_suppliers",
+      "id": "rel-12",
+      "name": "fk_products_supplier",
       "from": "tb_products",
+      "from_label": "Productos",
+      "from_column": "supplier_ID",
       "to": "tb_suppliers",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Proveedores",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_products.supplier_ID` → `tb_suppliers.ID` (restriccion `fk_products_supplier`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada producto tiene un proveedor que lo abastece. No se puede borrar un proveedor que todavia tenga productos asociados.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_reviews_product_ID_tb_products",
+      "id": "rel-13",
+      "name": "fk_reviews_product",
       "from": "tb_reviews",
+      "from_label": "Resenas",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_reviews.product_ID` → `tb_products.ID` (restriccion `fk_reviews_product`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada resena califica a un producto. Si el producto se elimina, sus resenas tambien se eliminan.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_reviews_user_ID_tb_users",
+      "id": "rel-14",
+      "name": "fk_reviews_user",
       "from": "tb_reviews",
+      "from_label": "Resenas",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_reviews.user_ID` → `tb_users.ID` (restriccion `fk_reviews_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada resena fue escrita por un usuario. Si la cuenta se elimina, sus resenas tambien se eliminan.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_shipments_address_ID_tb_addresses",
+      "id": "rel-15",
+      "name": "fk_shipments_address",
       "from": "tb_shipments",
+      "from_label": "Envios",
+      "from_column": "address_ID",
       "to": "tb_addresses",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": true,
-      "toOptional": false
+      "to_label": "Direcciones",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": true,
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL",
+      "technical": "`tb_shipments.address_ID` → `tb_addresses.ID` (restriccion `fk_shipments_address`; ON UPDATE CASCADE, ON DELETE SET NULL)",
+      "explanation": "El envio puede registrar la direccion de entrega. Es opcional: si la direccion se elimina, el envio se conserva y el campo queda vacio.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_shipments_carrier_ID_tb_carriers",
+      "id": "rel-16",
+      "name": "fk_shipments_carrier",
       "from": "tb_shipments",
+      "from_label": "Envios",
+      "from_column": "carrier_ID",
       "to": "tb_carriers",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Paqueterias",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_shipments.carrier_ID` → `tb_carriers.ID` (restriccion `fk_shipments_carrier`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada envio lo transporta una paqueteria. No se puede borrar una paqueteria que tenga envios registrados.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_shipments_order_ID_tb_orders",
+      "id": "rel-17",
+      "name": "fk_shipments_order",
       "from": "tb_shipments",
+      "from_label": "Envios",
+      "from_column": "order_ID",
       "to": "tb_orders",
-      "fromCardinality": "one",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Ordenes",
+      "to_column": "ID",
+      "from_cardinality": "one",
+      "to_cardinality": "one",
+      "kind": "one_to_one",
+      "kind_label": "Uno a uno (1:1)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_shipments.order_ID` → `tb_orders.ID` (restriccion `fk_shipments_order`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada envio corresponde a una orden. Como order_ID es unico, una orden tiene como maximo un envio asociado (relacion uno a uno).",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_suppliers_country_ID_tb_countries",
+      "id": "rel-18",
+      "name": "fk_suppliers_country",
       "from": "tb_suppliers",
+      "from_label": "Proveedores",
+      "from_column": "country_ID",
       "to": "tb_countries",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Paises",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tb_suppliers.country_ID` → `tb_countries.ID` (restriccion `fk_suppliers_country`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada proveedor esta ubicado en un pais del catalogo.",
+      "source": "structure"
     },
     {
-      "id": "rel_tb_transactions_payment_ID_tb_payments",
+      "id": "rel-19",
+      "name": "fk_transactions_payment",
       "from": "tb_transactions",
+      "from_label": "Transacciones",
+      "from_column": "payment_ID",
       "to": "tb_payments",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Pagos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tb_transactions.payment_ID` → `tb_payments.ID` (restriccion `fk_transactions_payment`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada transaccion es la respuesta de la pasarela para un pago. Si el pago se elimina, sus transacciones tambien se eliminan.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbc_categories_sup_id_category_tbc_categories",
+      "id": "rel-20",
+      "name": "fk_categories_parent",
       "from": "tbc_categories",
+      "from_label": "Categorias",
+      "from_column": "sup_id_category",
       "to": "tbc_categories",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": true,
-      "toOptional": false
+      "to_label": "Categorias",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "self",
+      "kind_label": "Jerarquia autorreferente (1:N)",
+      "optional": true,
+      "on_update": "CASCADE",
+      "on_delete": "SET NULL",
+      "technical": "`tbc_categories.sup_id_category` → `tbc_categories.ID` (restriccion `fk_categories_parent`; ON UPDATE CASCADE, ON DELETE SET NULL)",
+      "explanation": "Una categoria puede depender de otra categoria padre. Es una relacion consigo misma: las categorias principales tienen el campo vacio y las subcategorias apuntan a su padre.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_carts_products_cart_ID_tb_carts",
+      "id": "rel-21",
+      "name": "fk_cart_items_cart",
       "from": "tbd_carts_products",
+      "from_label": "Productos del carrito",
+      "from_column": "cart_ID",
       "to": "tb_carts",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Carritos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_carts_products.cart_ID` → `tb_carts.ID` (restriccion `fk_cart_items_cart`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada linea de producto pertenece a un carrito. Si el carrito se elimina, sus lineas tambien se eliminan.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_carts_products_product_ID_tb_products",
+      "id": "rel-22",
+      "name": "fk_cart_items_product",
       "from": "tbd_carts_products",
+      "from_label": "Productos del carrito",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_carts_products.product_ID` → `tb_products.ID` (restriccion `fk_cart_items_product`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada linea del carrito apunta a un producto del catalogo. Si el producto se elimina, la linea tambien desaparece.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_orders_products_order_ID_tb_orders",
+      "id": "rel-23",
+      "name": "fk_order_items_order",
       "from": "tbd_orders_products",
+      "from_label": "Detalle de ordenes",
+      "from_column": "order_ID",
       "to": "tb_orders",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Ordenes",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_orders_products.order_ID` → `tb_orders.ID` (restriccion `fk_order_items_order`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada linea del detalle pertenece a una orden. Si la orden se elimina, su detalle tambien se elimina.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_orders_products_product_ID_tb_products",
+      "id": "rel-24",
+      "name": "fk_order_items_product",
       "from": "tbd_orders_products",
+      "from_label": "Detalle de ordenes",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tbd_orders_products.product_ID` → `tb_products.ID` (restriccion `fk_order_items_product`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada linea del detalle indica que producto se vendio. No se puede borrar un producto que aparezca en ordenes registradas.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_products_categories_category_ID_tbc_categories",
+      "id": "rel-25",
+      "name": "fk_prod_cat_category",
       "from": "tbd_products_categories",
+      "from_label": "Producto - Categoria",
+      "from_column": "category_ID",
       "to": "tbc_categories",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Categorias",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_products_categories.category_ID` → `tbc_categories.ID` (restriccion `fk_prod_cat_category`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada asignacion conecta un producto con una categoria. Si la categoria se elimina, la asignacion tambien se elimina.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_products_categories_product_ID_tb_products",
+      "id": "rel-26",
+      "name": "fk_prod_cat_product",
       "from": "tbd_products_categories",
+      "from_label": "Producto - Categoria",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_products_categories.product_ID` → `tb_products.ID` (restriccion `fk_prod_cat_product`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada asignacion conecta un producto con una categoria. Si el producto se elimina, la asignacion tambien se elimina.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_products_users_providers_product_ID_tb_products",
+      "id": "rel-27",
+      "name": "fk_pup_product",
       "from": "tbd_products_users_providers",
+      "from_label": "Producto - Vendedor",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_products_users_providers.product_ID` → `tb_products.ID` (restriccion `fk_pup_product`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada relacion indica que un producto es ofrecido por un vendedor. Si el producto se elimina, la relacion tambien se elimina.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_products_users_providers_user_ID_tb_users",
+      "id": "rel-28",
+      "name": "fk_pup_user",
       "from": "tbd_products_users_providers",
+      "from_label": "Producto - Vendedor",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_products_users_providers.user_ID` → `tb_users.ID` (restriccion `fk_pup_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada relacion identifica al usuario vendedor. Si la cuenta se elimina, la relacion producto-vendedor tambien se elimina.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_users_roles_role_ID_tb_roles",
+      "id": "rel-29",
+      "name": "fk_user_roles_role",
       "from": "tbd_users_roles",
+      "from_label": "Usuarios - Roles",
+      "from_column": "role_ID",
       "to": "tb_roles",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Roles",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "RESTRICT",
+      "technical": "`tbd_users_roles.role_ID` → `tb_roles.ID` (restriccion `fk_user_roles_role`; ON UPDATE CASCADE, ON DELETE RESTRICT)",
+      "explanation": "Cada asignacion otorga un rol a un usuario. No se puede borrar un rol que este asignado a alguna cuenta.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_users_roles_user_ID_tb_users",
+      "id": "rel-30",
+      "name": "fk_user_roles_user",
       "from": "tbd_users_roles",
+      "from_label": "Usuarios - Roles",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_users_roles.user_ID` → `tb_users.ID` (restriccion `fk_user_roles_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada asignacion de rol pertenece a un usuario. Si la cuenta se elimina, sus roles asignados tambien se eliminan.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_users_wishlist_products_product_ID_tb_products",
+      "id": "rel-31",
+      "name": "fk_wishlist_product",
       "from": "tbd_users_wishlist_products",
+      "from_label": "Lista de deseos",
+      "from_column": "product_ID",
       "to": "tb_products",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Productos",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_users_wishlist_products.product_ID` → `tb_products.ID` (restriccion `fk_wishlist_product`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada producto guardado en la lista de deseos debe existir en el catalogo. Si el producto se elimina, desaparece de las listas.",
+      "source": "structure"
     },
     {
-      "id": "rel_tbd_users_wishlist_products_user_ID_tb_users",
+      "id": "rel-32",
+      "name": "fk_wishlist_user",
       "from": "tbd_users_wishlist_products",
+      "from_label": "Lista de deseos",
+      "from_column": "user_ID",
       "to": "tb_users",
-      "fromCardinality": "many",
-      "toCardinality": "one",
-      "fromOptional": false,
-      "toOptional": false
+      "to_label": "Usuarios",
+      "to_column": "ID",
+      "from_cardinality": "many",
+      "to_cardinality": "one",
+      "kind": "many_to_one",
+      "kind_label": "Uno a muchos (1:N)",
+      "optional": false,
+      "on_update": "CASCADE",
+      "on_delete": "CASCADE",
+      "technical": "`tbd_users_wishlist_products.user_ID` → `tb_users.ID` (restriccion `fk_wishlist_user`; ON UPDATE CASCADE, ON DELETE CASCADE)",
+      "explanation": "Cada producto favorito le pertenece a un usuario. Si la cuenta se elimina, su lista de deseos tambien se elimina.",
+      "source": "structure"
     }
   ],
   "cards": [
     {
-      "dot": "cyan",
-      "title": "Autorreferencia declarada",
-      "items": [
-        "tbc_categories.sup_id_category -> tbc_categories.ID (fk_superior_category). Categorías padre opcionales con 0..N subcategorías."
+      "icon": "📝",
+      "color": "red",
+      "title": "Auditoria centralizada",
+      "text": "72 triggers AFTER INSERT/UPDATE/DELETE escriben en tb_logs (51,107 registros). La propia tabla tb_logs no se audita a si misma.",
+      "tables": [
+        "tb_logs"
       ]
     },
     {
-      "dot": "gold",
-      "title": "Auditoría centralizada",
-      "items": [
-        "72 triggers AFTER INSERT/UPDATE/DELETE escriben en tb_logs (51,107 registros). tb_logs no se audita a sí misma."
+      "icon": "🔗",
+      "color": "blue",
+      "title": "Relaciones uno a uno",
+      "text": "Cuatro llaves foraneas son unicas y convierten la relacion en 1:1: tb_people.user_ID, tb_carts.user_ID, tb_payments.order_ID y tb_shipments.order_ID.",
+      "tables": [
+        "tb_people",
+        "tb_carts",
+        "tb_payments",
+        "tb_shipments"
       ]
     },
     {
-      "dot": "green",
-      "title": "Cobertura documentada",
-      "items": [
-        "25 tablas, 32 llaves foráneas, 25 vistas y 72 triggers verificados contra MySQL."
+      "icon": "🌳",
+      "color": "green",
+      "title": "Jerarquia de categorias",
+      "text": "tbc_categories.sup_id_category apunta a tbc_categories.ID. Permite arboles de categorias y subcategorias; el campo es opcional y usa ON DELETE SET NULL.",
+      "tables": [
+        "tbc_categories"
+      ]
+    },
+    {
+      "icon": "🧩",
+      "color": "gold",
+      "title": "Tablas puente N:M",
+      "text": "6 tablas resuelven relaciones muchos a muchos: tbd_carts_products, tbd_orders_products, tbd_products_categories, tbd_products_users_providers, tbd_users_roles, tbd_users_wishlist_products.",
+      "tables": [
+        "tbd_carts_products",
+        "tbd_orders_products",
+        "tbd_products_categories",
+        "tbd_products_users_providers",
+        "tbd_users_roles",
+        "tbd_users_wishlist_products"
+      ]
+    },
+    {
+      "icon": "📊",
+      "color": "purple",
+      "title": "Volumen del respaldo",
+      "text": "101,718 registros en total. La tabla mas grande es tb_logs con 51,107 filas.",
+      "tables": [
+        "tb_logs"
       ]
     }
   ]

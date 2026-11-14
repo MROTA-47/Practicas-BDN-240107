@@ -1,7 +1,7 @@
 # Práctica 03 — Manipulación de Datos, Relaciones, Procedimientos, Funciones y Eventos en Conexiones Remotas
 
 **Alumno:** Rene David Cabrera Gonzalez · **Matrícula:** 240107
-**Rama:** `Practica03` · **Base:** `db_test` · **Motor:** MySQL 8.0.36 · **Instancia local:** `127.0.0.1:40107`
+**Rama:** `Practica03` · **Base:** `db_test` · **Motor:** MySQL 8.0.46 · **Instancia local:** `127.0.0.1:40107`
 
 Base de datos de E-Commerce con **25 tablas**, **72 triggers**, **25 vistas**, **7 procedimientos**,
 **18 funciones**, **2 eventos**, **7 roles**, **7,508 usuarios**, **7,000 productos** y
@@ -48,7 +48,7 @@ Las 25 tablas se agrupan en cinco dominios:
 - `tb_logs` centraliza la auditoría y **no** se audita a sí misma.
 - Relaciones 1:1 reales (`tb_people`, `tb_carts`, `tb_payments`, `tb_shipments`) protegidas con índice único.
 
-Diagrama completo: `docs/archify/archify_nativo.html` · Exportación: `docs/img/mere_archify_dark.png`.
+Diagrama y diccionario interactivo: `docs/archify/archify_nativo.html`.
 
 ---
 
@@ -72,7 +72,9 @@ Practica03/
 ├── queries/
 │   └── consultas_verificacion.sql            # 9 bloques de validación
 ├── tools/
-│   ├── generar_documentacion.py              # MERE + diccionario desde information_schema
+│   ├── generar_documentacion.py              # diccionario base desde information_schema
+│   ├── generar_diccionario_interactivo.py    # diccionario extendido + MERE interactivo
+│   ├── diccionario/                          # plantilla HTML, CSS y JavaScript del visor
 │   ├── generar_respaldos.ps1                 # 6 respaldos progresivos en .zip
 │   └── verificar_respaldos.ps1               # restaura y compara SHA-256
 ├── docs/
@@ -224,19 +226,30 @@ powershell -File tools/verificar_respaldos.ps1
 ## 9. Documentación técnica
 
 ```powershell
-python tools/generar_documentacion.py
-python tools/verificar_documentacion.py
+# Diccionario base en Markdown
+python tools\generar_documentacion.py
+
+# Diccionario extendido, modelo Archify y aplicacion interactiva
+$env:MYSQL_PWD = "********"
+python tools\generar_diccionario_interactivo.py --database db_test
+
+# Si se trabaja sobre la copia restaurada del respaldo
+python tools\generar_diccionario_interactivo.py --database db_test_doc
+
+python tools\verificar_documentacion.py
 ```
 
 Genera, desde `information_schema` y `COUNT(*)` reales:
 
 - `docs/DICCIONARIO_DATOS.md` — diccionario legible por tabla.
-- `docs/archify/diccionario_datos.json` — diccionario en formato máquina.
+- `docs/archify/diccionario_datos.json` — diccionario en formato máquina, con muestras y metadatos.
 - `docs/archify/archify_modelo.json` — MERE en esquema Archify v1 (25 entidades, 32 relaciones).
-- `docs/archify/archify_nativo.html` — visor autocontenido con buscador, zoom y diccionario.
+- `docs/archify/archify_nativo.html` — aplicación autocontenida con resumen, tablas, fichas
+  por columna, relaciones, diagrama E-R interactivo, buscador global y glosario.
 
-Abre `docs/archify/archify_nativo.html` con doble clic (no requiere internet).
-El modo `?present=1` oculta la interfaz y deja solo el diagrama.
+Abre `docs/archify/archify_nativo.html` con doble clic (no requiere internet). La interfaz
+incluye tema claro/oscuro, filtros por tipo de dato, búsqueda con `Ctrl + K`, impresión a PDF
+y distinción visual entre estructura verificada e interpretación de negocio.
 
 ---
 

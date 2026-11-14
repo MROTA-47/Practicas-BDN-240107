@@ -1,7 +1,7 @@
 # Entrega — Práctica 03
 
 **Alumno:** Rene David Cabrera Gonzalez · **Matrícula:** 240107
-**Rama:** `Practica03` → fusionada a `main` · **Base:** `db_test` · **MySQL:** 8.0.36 · **Puerto:** 40107
+**Rama:** `Practica03` → fusionada a `main` · **Base:** `db_test` · **MySQL:** 8.0.46 · **Puerto:** 40107
 
 ---
 

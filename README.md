@@ -41,7 +41,8 @@ Base de datos de E-Commerce en MySQL 8.0.36 (`db_test`) con:
   con cuentas remotas, privilegios y rol predeterminado.
 - Documentación técnica generada desde `information_schema`:
   [`Practica03/docs/DICCIONARIO_DATOS.md`](Practica03/docs/DICCIONARIO_DATOS.md) y
-  [`Practica03/docs/archify/archify_nativo.html`](Practica03/docs/archify/archify_nativo.html).
+  [`Practica03/docs/archify/archify_nativo.html`](Practica03/docs/archify/archify_nativo.html)
+  (diccionario interactivo con buscador, filtros y diagrama E-R).
 
 **Guía completa:** [`Practica03/README.md`](Practica03/README.md)
 **Checklist de entrega:** [`Practica03/ENTREGA.md`](Practica03/ENTREGA.md)

@@ -6,7 +6,7 @@
 |---|---|
 | Alumno | Rene David Cabrera Gonzalez |
 | Matrícula | 240107 |
-| Motor | MySQL 8.0.36 |
+| Motor | MySQL 8.0.46 |
 | Instancia | `127.0.0.1:40107` |
 | Base de datos | `db_test` |
 | Generado | 12/11/2026 12:36 |

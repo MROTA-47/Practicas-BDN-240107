@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="Diccionario de Datos Extendido e Interactivo y Modelo Entidad-Relacion de la base de datos db_test. Documentacion generada desde la estructura real del respaldo.">
+<title>Diccionario de Datos · db_test</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="Navegacion principal">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+      </div>
+      <div class="brand-copy">
+        <p class="brand-title">Diccionario de Datos</p>
+        <p class="brand-sub" id="brandSub">db_test · MySQL</p>
+      </div>
+    </div>
+
+    <div>
+      <p class="nav-label">Explorar</p>
+      <nav class="nav" aria-label="Vistas del diccionario">
+        <button class="nav-btn active" data-view="overview" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <span>Resumen general</span>
+        </button>
+        <button class="nav-btn" data-view="tables" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg>
+          <span>Tablas y columnas</span>
+          <span class="nav-count" id="navTables">0</span>
+        </button>
+        <button class="nav-btn" data-view="relations" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7M15 6h4a1 1 0 0 1 1 1v4M9 18H5a1 1 0 0 1-1-1v-4"/></svg>
+          <span>Relaciones</span>
+          <span class="nav-count" id="navRelations">0</span>
+        </button>
+        <button class="nav-btn" data-view="diagram" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="8" height="6" rx="1.5"/><rect x="14" y="15" width="8" height="6" rx="1.5"/><rect x="14" y="3" width="8" height="6" rx="1.5"/><path d="M10 6h4M18 9v6M6 9v5a1 1 0 0 0 1 1h7"/></svg>
+          <span>Diagrama E-R</span>
+        </button>
+        <button class="nav-btn" data-view="glossary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 6h8M8 10h6"/></svg>
+          <span>Glosario</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-card">
+      <b><span class="dot-live"></span>Datos verificados</b>
+      <span id="sidebarSource">Estructura leida del respaldo real.</span>
+      <span id="sidebarDate" style="display:block;margin-top:5px"></span>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <button class="search-trigger" id="searchTrigger" type="button" aria-label="Buscar en todo el diccionario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Buscar tablas, columnas, tipos o relaciones…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <div class="topbar-actions">
+        <span class="topbar-badge" id="topbarBadge"><span class="dot-live" style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block"></span> <span id="topbarBadgeText">25 tablas</span></span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Cambiar tema" title="Cambiar tema claro/oscuro">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+        </button>
+        <button class="icon-btn" id="printBtn" type="button" aria-label="Imprimir o guardar como PDF" title="Imprimir / PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="content" tabindex="-1">
+
+      <!-- ============================================================ RESUMEN -->
+      <section class="view active" id="view-overview" data-view="overview" aria-labelledby="overviewTitle">
+        <div class="hero">
+          <span class="hero-kicker"><span class="pulse"></span>Documentacion viva de la base de datos</span>
+          <h1 id="overviewTitle">Diccionario de Datos<br><span class="grad">Extendido e Interactivo</span></h1>
+          <p id="heroLead">Explora la estructura de <b>db_test</b> en lenguaje claro. Conserva los nombres tecnicos originales y agrega explicaciones para personas sin conocimientos de SQL.</p>
+          <div class="hero-meta" id="heroMeta"></div>
+        </div>
+
+        <div class="kpi-grid" id="overviewKpis" aria-label="Indicadores de la base de datos"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>Como leer este diccionario</h2>
+            <p>Toda la informacion tecnica se conserva. Las explicaciones se agregan para facilitar la lectura.</p>
+          </div>
+        </div>
+        <div class="grid grid-4" id="legendCards"></div>
+
+        <div class="section-head">
+          <div>
+            <h2>Dominios de informacion</h2>
+            <p>Las tablas se agrupan por area de negocio para que sea facil ubicarlas.</p>
+          </div>
+          <div class="head-actions"><button class="filter-chip" id="domainsToTables" type="button">Ver todas las tablas</button></div>
+        </div>
+        <div class="domain-grid" id="domainGrid"></div>
+
+        <div class="grid grid-2 mt-20">
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Tablas con mas registros</h3><p>Volumen real contado con COUNT(*) en el respaldo restaurado.</p></div>
+              <button class="panel-link" data-open-view="tables" type="button">Ver tablas</button>
+            </div>
+            <div class="panel-body"><div class="bar-list" id="topTables"></div></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div><h3>Tipos de dato presentes</h3><p>Distribucion de las columnas segun el tipo de informacion que guardan.</p></div>
+            </div>
+            <div class="panel-body">
+              <div class="donut-wrap">
+                <div class="donut" id="typeDonut" role="img" aria-label="Distribucion de tipos de dato"></div>
+                <div class="donut-legend" id="typeLegend"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>Hallazgos de la estructura</h2>
+            <p>Observaciones deducidas de las llaves, restricciones, triggers y conteos reales.</p>
+          </div>
+        </div>
+        <div class="grid grid-2" id="observations"></div>
+
+        <div class="panel mt-20">
+          <div class="panel-head">
+            <div><h3>Ficha tecnica de la base de datos</h3><p>Datos de origen y alcance de la documentacion.</p></div>
+          </div>
+          <div class="panel-body" id="dbSummary"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================= TABLAS -->
+      <section class="view" id="view-tables" data-view="tables" aria-labelledby="tablesTitle">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2 id="tablesTitle">Tablas y columnas</h2>
+            <p>Cada tabla conserva su nombre tecnico y muestra su descripcion, registros, llaves y relaciones.</p>
+          </div>
+          <div class="head-actions">
+            <button class="filter-chip" id="clearTableFilters" type="button">Limpiar filtros</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-field" for="tableSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="tableSearch" type="search" placeholder="Buscar tabla, columna o descripcion…" autocomplete="off">
+            <button class="search-clear hidden" id="tableSearchClear" type="button" aria-label="Borrar busqueda">×</button>
+          </label>
+          <div class="filter-group" id="tableFilters" aria-label="Filtros de tablas">
+            <span class="flabel">Tablas</span>
+            <button class="filter-chip active" data-tfilter="all" type="button">Todas <span class="n" id="nAll"></span></button>
+            <button class="filter-chip" data-tfilter="with-rel" type="button">Con relaciones <span class="n" id="nWithRel"></span></button>
+            <button class="filter-chip" data-tfilter="without-rel" type="button">Sin relaciones <span class="n" id="nWithoutRel"></span></button>
+            <button class="filter-chip" data-tfilter="with-pk" type="button">Con PK</button>
+            <button class="filter-chip" data-tfilter="with-fk" type="button">Con FK</button>
+          </div>
+          <div class="filter-group">
+            <span class="flabel">Campos</span>
+            <button class="filter-chip" data-tfilter="has-required" type="button">Obligatorios</button>
+            <button class="filter-chip" data-tfilter="has-optional" type="button">Opcionales</button>
+          </div>
+          <label class="flex center gap-6" style="font-size:10.5px;color:var(--faint)">
+            Tipo
+            <select class="select" id="typeFilter" aria-label="Filtrar tablas por tipo de dato">
+              <option value="all">Cualquier tipo</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="result-line"><span id="tableResultLine"></span><span class="faint" id="tableResultHint">Haz clic en una tarjeta para abrir su diccionario completo.</span></p>
+        <div class="table-grid" id="tableGrid"></div>
+        <div class="empty hidden" id="tableEmpty"><span class="big">🔎</span><b>No hay tablas que coincidan</b><br>Prueba con otra palabra o quita algunos filtros.</div>
+      </section>
+
+      <!-- ========================================================= RELACIONES -->
+      <section class="view" id="view-relations" data-view="relations" aria-labelledby="relationsTitle">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2 id="relationsTitle">Relaciones entre tablas</h2>
+            <p>Se detectaron automaticamente desde las llaves foraneas. Cada tarjeta explica la conexion en lenguaje sencillo.</p>
+          </div>
+          <div class="head-actions">
+            <button class="filter-chip" id="relationsToDiagram" type="button">Abrir diagrama</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-field" for="relSearch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="relSearch" type="search" placeholder="Buscar tabla, columna o explicacion…" autocomplete="off">
+            <button class="search-clear hidden" id="relSearchClear" type="button" aria-label="Borrar busqueda">×</button>
+          </label>
+          <label class="flex center gap-6" style="font-size:10.5px;color:var(--faint)">
+            Tabla
+            <select class="select" id="relTableFilter" aria-label="Filtrar relaciones por tabla"><option value="all">Todas</option></select>
+          </label>
+          <div class="filter-group" id="relKindFilters">
+            <span class="flabel">Tipo</span>
+            <button class="filter-chip active" data-rfilter="all" type="button">Todas</button>
+            <button class="filter-chip" data-rfilter="one_to_one" type="button">1:1</button>
+            <button class="filter-chip" data-rfilter="many_to_one" type="button">1:N</button>
+            <button class="filter-chip" data-rfilter="self" type="button">Jerarquia</button>
+          </div>
+        </div>
+
+        <p class="result-line"><span id="relResultLine"></span><span class="faint">Cada relacion muestra la tabla que guarda la FK y la tabla a la que apunta.</span></p>
+        <div class="rel-grid" id="relationGrid"></div>
+        <div class="empty hidden" id="relationEmpty"><span class="big">🔗</span><b>No hay relaciones que coincidan</b><br>Prueba con otra tabla o cambia el filtro.</div>
+      </section>
+
+      <!-- ========================================================== DIAGRAMA -->
+      <section class="view" id="view-diagram" data-view="diagram" aria-labelledby="diagramTitle">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2 id="diagramTitle">Diagrama Entidad-Relacion interactivo</h2>
+            <p>Arrastra las tablas, usa la rueda para acercar y haz clic en una relacion para leer que significa.</p>
+          </div>
+          <div class="head-actions">
+            <button class="filter-chip" id="diagramToTables" type="button">Volver a tarjetas</button>
+          </div>
+        </div>
+        <div class="diagram-shell" id="diagramShell">
+          <div class="diagram-toolbar">
+            <label class="search-field dt-search" for="diagramSearch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="diagramSearch" type="search" placeholder="Resaltar tabla…" autocomplete="off">
+            </label>
+            <div class="zoom-group" role="group" aria-label="Controles de zoom">
+              <button class="icon-btn" id="zoomIn" type="button" aria-label="Acercar" title="Acercar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="icon-btn" id="zoomOut" type="button" aria-label="Alejar" title="Alejar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+              </button>
+              <button class="icon-btn" id="zoomFit" type="button" aria-label="Ajustar a la pantalla" title="Ajustar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+              </button>
+              <button class="icon-btn" id="zoomReset" type="button" aria-label="Restablecer posiciones" title="Restablecer posiciones">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+              </button>
+            </div>
+            <span class="diagram-hint">Arrastra el fondo para mover · Rueda para zoom · Esc para cerrar</span>
+          </div>
+          <svg id="erd" class="diagram-svg" role="img" aria-label="Diagrama entidad-relacion de db_test"></svg>
+          <div class="diagram-legend" id="diagramLegend"></div>
+          <div class="diagram-side" id="diagramSide" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ========================================================== GLOSARIO -->
+      <section class="view" id="view-glossary" data-view="glossary" aria-labelledby="glossaryTitle">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2 id="glossaryTitle">Glosario para personas no tecnicas</h2>
+            <p>Los terminos que aparecen en el diccionario, explicados sin necesidad de saber SQL.</p>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="panel panel-pad">
+            <h3 class="mt-0">Como se genero esta documentacion</h3>
+            <p class="small muted" id="methodNote"></p>
+            <div class="drawer-note" style="margin:14px 0 0">
+              <span class="ic">🔎</span>
+              <div><b>Informacion verificada:</b> nombres, tipos, longitudes, nulabilidad, valores por omision, llaves, indices, reglas <code>ON UPDATE</code>/<code>ON DELETE</code>, triggers, vistas y conteos. <br><b>Interpretacion:</b> las descripciones de negocio se deducen de esos datos y se marcan con una etiqueta cuando no provienen de un comentario explicito de la base.</div>
+            </div>
+          </div>
+          <div class="panel panel-pad">
+            <h3 class="mt-0">Objetos encontrados en la base</h3>
+            <div id="objectsPanel"></div>
+          </div>
+        </div>
+        <div class="section-head"><div><h2>Terminos y conceptos</h2><p>Haz clic en cualquier concepto para copiar su nombre tecnico.</p></div></div>
+        <div class="glossary-grid" id="glossaryGrid"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ============================================================== DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="tableDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-top">
+    <div class="drawer-top-row">
+      <div class="drawer-title">
+        <div class="dt-kicker" id="drawerKicker"></div>
+        <h2 id="drawerTitle">tabla</h2>
+        <p id="drawerSub"></p>
+      </div>
+      <button class="icon-btn drawer-close" id="drawerClose" type="button" aria-label="Cerrar ficha">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-stats" id="drawerStats"></div>
+    <div class="tabs" role="tablist" aria-label="Secciones de la tabla">
+      <button class="tab active" data-dtab="columns" role="tab" aria-selected="true" type="button">Columnas <span class="n" id="tabColCount"></span></button>
+      <button class="tab" data-dtab="relations" role="tab" aria-selected="false" type="button">Relaciones <span class="n" id="tabRelCount"></span></button>
+      <button class="tab" data-dtab="technical" role="tab" aria-selected="false" type="button">Detalles tecnicos</button>
+    </div>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-pane active" id="pane-columns" role="tabpanel">
+      <div class="drawer-note"><span class="ic">💡</span><div><b>Como leer las columnas:</b> el nombre y el tipo son los originales de la base. La descripcion es una explicacion de negocio. Haz clic en una fila para ver restricciones, valores por omision, valores de ejemplo y llaves.</div></div>
+      <div class="col-toolbar">
+        <label class="search-field" for="columnSearch" style="max-width:360px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="columnSearch" type="search" placeholder="Filtrar columnas…" autocomplete="off">
+        </label>
+        <div class="filter-group">
+          <button class="filter-chip active" data-cfilter="all" type="button">Todas</button>
+          <button class="filter-chip" data-cfilter="pk" type="button">PK</button>
+          <button class="filter-chip" data-cfilter="fk" type="button">FK</button>
+          <button class="filter-chip" data-cfilter="uk" type="button">Unicas</button>
+          <button class="filter-chip" data-cfilter="optional" type="button">Opcionales</button>
+        </div>
+      </div>
+      <div class="col-list" id="columnList"></div>
+      <div class="empty hidden" id="columnEmpty"><span class="big">🔎</span><b>Sin columnas coincidentes</b></div>
+    </div>
+    <div class="drawer-pane" id="pane-relations" role="tabpanel">
+      <div id="drawerRelations"></div>
+    </div>
+    <div class="drawer-pane" id="pane-technical" role="tabpanel">
+      <div id="drawerTechnical"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ============================================================= PALETTE -->
+<div class="palette-backdrop" id="paletteBackdrop">
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Busqueda global">
+    <div class="palette-input-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="paletteInput" type="search" placeholder="Buscar tablas, columnas, relaciones, tipos…" autocomplete="off" aria-label="Busqueda global">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-results" id="paletteResults"></div>
+    <div class="palette-foot"><span><b>↑↓</b> navegar</span><span><b>Enter</b> abrir</span><span><b>Esc</b> cerrar</span><span style="margin-left:auto" id="paletteCount"></span></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="dd-data" type="application/json">/*__DATA__*/</script>
+<script>/*__JS__*/</script>
+</body>
+</html>
