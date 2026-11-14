@@ -3,6 +3,9 @@
 **Alumno:** Rene David Cabrera Gonzalez · **Matrícula:** 240107
 **Rama:** `Practica03` · **Base:** `db_test` · **Motor:** MySQL 8.0.46 · **Instancia local:** `127.0.0.1:40107`
 
+> **Diccionario de Datos y MERE renderizados:**  
+> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/0a2378bfd66095a730b67f9624a01151/raw/index.html)
+
 Base de datos de E-Commerce con **25 tablas**, **72 triggers**, **25 vistas**, **7 procedimientos**,
 **18 funciones**, **2 eventos**, **7 roles**, **7,508 usuarios**, **7,000 productos** y
 **51,107 registros de auditoría**. Todo el contenido de `docs/` se genera desde la base real.
@@ -48,7 +51,7 @@ Las 25 tablas se agrupan en cinco dominios:
 - `tb_logs` centraliza la auditoría y **no** se audita a sí misma.
 - Relaciones 1:1 reales (`tb_people`, `tb_carts`, `tb_payments`, `tb_shipments`) protegidas con índice único.
 
-Diagrama y diccionario interactivo: `docs/archify/archify_nativo.html`.
+Diagrama y diccionario interactivo: [`docs/archify/archify_nativo.html`](docs/archify/archify_nativo.html) · [ver versión renderizada en línea](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/0a2378bfd66095a730b67f9624a01151/raw/index.html).
 
 ---
 
