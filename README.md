@@ -16,7 +16,7 @@
 
 ## Práctica 03 — resumen
 
-Base de datos de E-Commerce en MySQL 8.0.36 (`db_test`) con:
+Base de datos de E-Commerce en MySQL 8.0.46 (`db_test`) con:
 
 | Objeto | Cantidad |
 |---|---:|
@@ -79,7 +79,7 @@ Practicas-BDN-240107/
 | Servidor | `127.0.0.1` |
 | Puerto | `40107` |
 | Base | `db_test` |
-| Motor | MySQL 8.0.36 |
+| Motor | MySQL 8.0.46 |
 | Planificador de eventos | Activado |
 
 ```powershell

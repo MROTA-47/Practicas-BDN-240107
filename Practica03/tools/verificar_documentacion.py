@@ -4,25 +4,51 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
 
 import pymysql
 
-HOST, PORT, USER, PASSWORD, DATABASE = "127.0.0.1", 40107, "root", "1234", "db_test"
+HOST = os.environ.get("MYSQL_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MYSQL_PORT", "40107"))
+USER = os.environ.get("MYSQL_USER", "root")
+PASSWORD = os.environ.get("MYSQL_PWD", "")
+DATABASE = os.environ.get("MYSQL_DATABASE", "db_test")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIFY = os.path.join(ROOT, "docs", "archify")
 
 checks = []
+lines = []
 
 
 def check(name, ok, detail=""):
+    line = f"[{'PASS' if ok else 'FAIL'}] {name}{(' -> ' + detail) if detail else ''}"
     checks.append((name, bool(ok), detail))
-    print(f"[{'PASS' if ok else 'FAIL'}] {name}{(' -> ' + detail) if detail else ''}")
+    lines.append(line)
+    print(line)
 
 
 def main():
+    global HOST, PORT, USER, PASSWORD, DATABASE
+    parser = argparse.ArgumentParser(
+        description="Verifica que el MERE y el diccionario correspondan con la base MySQL real.")
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--user", default=USER)
+    parser.add_argument("--password", default=PASSWORD)
+    parser.add_argument("--database", default=DATABASE)
+    parser.add_argument("--output", default="",
+                        help="Archivo de evidencia en UTF-8 (opcional).")
+    args = parser.parse_args()
+    HOST, PORT, USER, PASSWORD, DATABASE = (
+        args.host, args.port, args.user, args.password, args.database)
+
+    header = f"Verificacion MERE/diccionario contra {DATABASE} en {HOST}:{PORT}"
+    lines.append(header)
+    print(header + "\n")
+
     with open(os.path.join(ARCHIFY, "archify_modelo.json"), encoding="utf-8") as fh:
         model = json.load(fh)
     with open(os.path.join(ARCHIFY, "diccionario_datos.json"), encoding="utf-8") as fh:
@@ -96,8 +122,17 @@ def main():
     conn.close()
 
     failed = [c for c in checks if not c[1]]
+    summary = f"RESULTADO: {len(checks) - len(failed)}/{len(checks)} verificaciones correctas"
     print()
-    print(f"RESULTADO: {len(checks) - len(failed)}/{len(checks)} verificaciones correctas")
+    print(summary)
+    lines.append("")
+    lines.append(summary)
+    if args.output:
+        out_dir = os.path.dirname(os.path.abspath(args.output))
+        os.makedirs(out_dir, exist_ok=True)
+        with open(args.output, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(lines) + "\n")
+        print(f"Evidencia: {args.output}")
     if failed:
         sys.exit(1)
 

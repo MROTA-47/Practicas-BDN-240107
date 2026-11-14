@@ -89,8 +89,8 @@ docs/evidencias/
 
 Capturas del MERE:
 
-- `docs/img/mere_archify_dark.png` (2360 × 2094)
-- `docs/img/mere_archify_panel.png` (1600 × 1000)
+- `docs/img/mere_archify_dark.png` (1126 × 918)
+- `docs/img/mere_archify_panel.png` (1140 × 918)
 
 ---
 
@@ -116,7 +116,9 @@ mysql -h 127.0.0.1 -P 40107 -u root db_test -e "source queries/consultas_verific
   Out-File docs/evidencias/01_consultas_verificacion.txt
 
 # 4) Documentación y respaldos
-python tools/generar_documentacion.py
+python tools/generar_documentacion.py --database db_test_doc --display-name db_test
+python tools/generar_diccionario_interactivo.py --database db_test_doc
+python tools/verificar_documentacion.py --database db_test_doc --output docs/evidencias/08_verificacion_documentacion.txt
 powershell -File tools/generar_respaldos.ps1
 powershell -File tools/verificar_respaldos.ps1
 ```
@@ -142,8 +144,8 @@ powershell -File tools/verificar_respaldos.ps1
 
 | Archivo | Descripción |
 |---|---|
-| `docs/archify/archify_modelo.json` | MERE en esquema Archify v1: 25 entidades, 32 relaciones, 3 fichas |
-| `docs/archify/archify_nativo.html` | Visor autocontenido + diccionario, con búsqueda y zoom |
+| `docs/archify/archify_modelo.json` | MERE en esquema Archify v1: 25 entidades, 32 relaciones, 5 fichas |
+| `docs/archify/archify_nativo.html` | Diccionario interactivo autocontenido: resumen, buscador, filtros, fichas por columna, relaciones, diagrama E-R y glosario |
 | `docs/archify/diccionario_datos.json` | Diccionario completo en formato máquina |
 | `docs/DICCIONARIO_DATOS.md` | Diccionario legible por tabla |
 | `docs/archify/README.md` | Instrucciones de uso y regeneración |
@@ -160,6 +162,7 @@ python -c "import json; m=json.load(open('docs/archify/archify_modelo.json',enco
 ## 9. Estado de Git
 
 La rama `Practica03` contiene la práctica completa y se fusiona a `main` sin conflictos.
+Estado actual: `main` y `Practica03` apuntan al mismo commit y el árbol de trabajo está limpio.
 El repositorio conserva scripts, consultas, respaldos progresivos, evidencias y documentación;
 el `.gitignore` bloquea únicamente archivos temporales y credenciales.
 

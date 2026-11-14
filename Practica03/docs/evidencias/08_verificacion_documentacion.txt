@@ -1,16 +1,17 @@
+Verificacion MERE/diccionario contra db_test_doc en 127.0.0.1:40107
 [PASS] 25 tablas en MySQL -> 25
 [PASS] 25 entidades en el MERE -> 25
 [PASS] 25 tablas en el diccionario -> 25
 [PASS] MERE y MySQL coinciden -> 0 diferencias
 [PASS] Diccionario y MySQL coinciden -> 0 diferencias
 [PASS] 32 relaciones en el MERE -> 32
-[PASS] 32 llaves forßneas en MySQL -> 32
+[PASS] 32 llaves foráneas en MySQL -> 32
 [PASS] Columnas y tipos coinciden en las 25 tablas -> 25/25
 [PASS] Conteos de registros actualizados -> 25/25
-[PASS] Archivo archify_nativo.html -> 151,102 bytes
-[PASS] Archivo archify_modelo.json -> 34,704 bytes
-[PASS] Archivo diccionario_datos.json -> 93,133 bytes
-[PASS] Archivo README.md -> 2,984 bytes
+[PASS] Archivo archify_nativo.html -> 368,495 bytes
+[PASS] Archivo archify_modelo.json -> 69,698 bytes
+[PASS] Archivo diccionario_datos.json -> 361,633 bytes
+[PASS] Archivo README.md -> 5,649 bytes
 [PASS] Diccionario Markdown -> 46,713 bytes
 
 RESULTADO: 14/14 verificaciones correctas

@@ -10,12 +10,20 @@ Genera la documentacion tecnica de la Practica 03 a partir de la base real:
 
 Uso:
   python tools/generar_documentacion.py
+  python tools/generar_documentacion.py --database db_test_doc
+  python tools/generar_documentacion.py --archify-base   # tambien sobrescribe Archify
 
-Requiere PyMySQL y la instancia MySQL en 127.0.0.1:40107 (db_test).
+Por omision solo escribe docs/DICCIONARIO_DATOS.md. Los archivos Archify
+(diccionario_datos.json, archify_modelo.json y archify_nativo.html) los genera
+tools/generar_diccionario_interactivo.py; usa --archify-base solo si necesitas
+la version base de respaldo.
+
+Requiere PyMySQL y una instancia MySQL (por omision 127.0.0.1:40107 / db_test).
 """
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import os
@@ -25,11 +33,13 @@ from decimal import Decimal
 
 import pymysql
 
-HOST = "127.0.0.1"
-PORT = 40107
-USER = "root"
-PASSWORD = "1234"
-DATABASE = "db_test"
+HOST = os.environ.get("MYSQL_HOST", "127.0.0.1")
+PORT = int(os.environ.get("MYSQL_PORT", "40107"))
+USER = os.environ.get("MYSQL_USER", "root")
+PASSWORD = os.environ.get("MYSQL_PWD", "")
+DATABASE = os.environ.get("MYSQL_DATABASE", "db_test")
+DISPLAY_NAME = DATABASE
+SERVER_VERSION = ""
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -449,13 +459,13 @@ def build_model(schema, stats):
         "schema_version": 1,
         "diagram_type": "erd",
         "meta": {
-            "title": "db_test \u2014 Modelo Entidad-Relaci\u00f3n Extendido",
+            "title": DISPLAY_NAME + " \u2014 Modelo Entidad-Relaci\u00f3n Extendido",
             "locale": "es",
             "output": "archify_nativo.html",
             "quality_profile": "standard",
             "student": "Rene David Cabrera Gonzalez",
             "student_id": "240107",
-            "engine": "MySQL 8.0.36",
+            "engine": "MySQL " + SERVER_VERSION,
             "generated_at": datetime.now().isoformat(timespec="seconds"),
         },
         "layout": {
@@ -512,7 +522,7 @@ def render_markdown(schema, routines, events, roles, stats):
     out = []
     add = out.append
 
-    add("# Diccionario de Datos — `db_test`")
+    add(f"# Diccionario de Datos — `{DISPLAY_NAME}`")
     add("")
     add("**Práctica 03 · Manipulación de Datos, Relaciones, Procedimientos, Funciones y Eventos en Conexiones Remotas**")
     add("")
@@ -520,9 +530,9 @@ def render_markdown(schema, routines, events, roles, stats):
     add("|---|---|")
     add("| Alumno | Rene David Cabrera Gonzalez |")
     add("| Matrícula | 240107 |")
-    add("| Motor | MySQL 8.0.36 |")
-    add("| Instancia | `127.0.0.1:40107` |")
-    add("| Base de datos | `db_test` |")
+    add(f"| Motor | MySQL {SERVER_VERSION} |")
+    add(f"| Instancia | `{HOST}:{PORT}` |")
+    add(f"| Base de datos | `{DISPLAY_NAME}` |")
     add("| Generado | " + now + " |")
     add("")
     add("Documento generado automáticamente desde `information_schema` con "
@@ -659,7 +669,7 @@ def render_markdown(schema, routines, events, roles, stats):
     add("")
     add("---")
     add("")
-    add(f"Generado el {now} desde `db_test` · MySQL 8.0.36 · "
+    add(f"Generado el {now} desde `{DISPLAY_NAME}` · MySQL {SERVER_VERSION} · "
         "`tools/generar_documentacion.py`.")
     add("")
     return "\n".join(out)
@@ -1051,9 +1061,9 @@ def render_html(schema, model, stats, roles):
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="generator" content="archify 3.1.0 · db_test">
+<meta name="generator" content="archify 3.1.0 · {DISPLAY_NAME}">
 <meta name="archify-reader-contract" content="declared-wide-v1">
-<title>db_test — Modelo Entidad-Relación Extendido · Archify</title>
+<title>{DISPLAY_NAME} — Modelo Entidad-Relación Extendido · Archify</title>
 <script>
 try{{
   if(new URLSearchParams(location.search).get('present')==='1'){{
@@ -1068,7 +1078,7 @@ try{{
   <div class="brand">
     <div class="logo">A</div>
     <div>
-      <h1>db_test — Modelo Entidad-Relación Extendido</h1>
+      <h1>{DISPLAY_NAME} — Modelo Entidad-Relación Extendido</h1>
       <p>Archify · Práctica 03 · Rene David Cabrera Gonzalez · 240107</p>
     </div>
   </div>
@@ -1091,7 +1101,7 @@ try{{
 <div class="workspace">
   <svg id="erd" data-w="{width}" data-h="{height}" viewBox="0 0 {width} {height}"
        xmlns="http://www.w3.org/2000/svg" role="img"
-       aria-label="Modelo entidad-relación de db_test">
+       aria-label="Modelo entidad-relación de {DISPLAY_NAME}">
     <defs>
       <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
         <circle cx="1" cy="1" r="1" fill="#1b2639"></circle>
@@ -1112,7 +1122,7 @@ try{{
 
 <div class="dictionary">
   <h2>Resumen de objetos</h2>
-  <p class="lead">Base <code>db_test</code> en MySQL 8.0.36, instancia <code>127.0.0.1:40107</code>.
+  <p class="lead">Base <code>{DISPLAY_NAME}</code> en MySQL {SERVER_VERSION}, instancia <code>{HOST}:{PORT}</code>.
   {stats['tables']} tablas, {stats['triggers']} triggers, {stats['views']} vistas,
   {stats['procedures']} procedimientos, {stats['functions']} funciones y {stats['events']} eventos.
   Roles del sistema: {', '.join(f'<code>{esc(r)}</code>' for r in roles)}.</p>
@@ -1121,7 +1131,7 @@ try{{
 {''.join(dict_parts)}
 
 <footer>Generado el {generated} desde <code>information_schema</code> · esquema Archify v1 ·
-archify_modelo.json · db_test · 240107</footer>
+archify_modelo.json · {DISPLAY_NAME} · 240107</footer>
 <script>{JS}</script>
 </body>
 </html>
@@ -1133,6 +1143,23 @@ archify_modelo.json · db_test · 240107</footer>
 # ---------------------------------------------------------------------------
 
 def main():
+    global HOST, PORT, USER, PASSWORD, DATABASE, DISPLAY_NAME, SERVER_VERSION
+    parser = argparse.ArgumentParser(description="Genera el diccionario Markdown de la Practica 03.")
+    parser.add_argument("--host", default=HOST)
+    parser.add_argument("--port", type=int, default=PORT)
+    parser.add_argument("--user", default=USER)
+    parser.add_argument("--password", default=PASSWORD)
+    parser.add_argument("--database", default=DATABASE)
+    parser.add_argument("--display-name", default=None,
+                        help="Nombre visible de la base (por omision, el mismo --database).")
+    parser.add_argument("--archify-base", action="store_true",
+                        help="Tambien escribe los archivos Archify base "
+                             "(puede sobrescribir el visor interactivo).")
+    args = parser.parse_args()
+    HOST, PORT, USER, PASSWORD, DATABASE = (
+        args.host, args.port, args.user, args.password, args.database)
+    DISPLAY_NAME = args.display_name or DATABASE
+
     os.makedirs(ARCHIFY, exist_ok=True)
 
     conn = pymysql.connect(
@@ -1140,6 +1167,9 @@ def main():
         database=DATABASE, charset="utf8mb4", cursorclass=pymysql.cursors.Cursor,
     )
     try:
+        cur = conn.cursor()
+        cur.execute("SELECT VERSION()")
+        SERVER_VERSION = cur.fetchone()[0]
         schema, routines, events, roles, stats = load_schema(conn)
     finally:
         conn.close()
@@ -1148,7 +1178,7 @@ def main():
 
     dictionary = {
         "base": DATABASE,
-        "engine": "MySQL 8.0.36",
+        "engine": "MySQL " + SERVER_VERSION,
         "instance": f"{HOST}:{PORT}",
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "student": {"name": "Rene David Cabrera Gonzalez", "id": "240107"},
@@ -1208,44 +1238,49 @@ def main():
             })
 
     markdown = render_markdown(schema, routines, events, roles, stats)
-    page = render_html(schema, model, stats, roles)
 
-    paths = {
-        "markdown": os.path.join(DOCS, "DICCIONARIO_DATOS.md"),
-        "dictionary": os.path.join(ARCHIFY, "diccionario_datos.json"),
-        "model": os.path.join(ARCHIFY, "archify_modelo.json"),
-        "html": os.path.join(ARCHIFY, "archify_nativo.html"),
-    }
+    paths = {"markdown": os.path.join(DOCS, "DICCIONARIO_DATOS.md")}
     with open(paths["markdown"], "w", encoding="utf-8", newline="\n") as fh:
         fh.write(markdown)
-    with open(paths["dictionary"], "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(dictionary, fh, ensure_ascii=False, indent=2)
-        fh.write("\n")
-    with open(paths["model"], "w", encoding="utf-8", newline="\n") as fh:
-        export_model = {
-            "schema_version": model["schema_version"],
-            "diagram_type": model["diagram_type"],
-            "meta": model["meta"],
-            "layout": model["layout"],
-            "entities": model["entities"],
-            "relationships": [
-                {
-                    "id": rel["id"],
-                    "from": rel["from"],
-                    "to": rel["to"],
-                    "fromCardinality": rel["fromCardinality"],
-                    "toCardinality": rel["toCardinality"],
-                    "fromOptional": rel["fromOptional"],
-                    "toOptional": rel["toOptional"],
-                }
-                for rel in model["relationships"]
-            ],
-            "cards": model["cards"],
-        }
-        json.dump(export_model, fh, ensure_ascii=False, indent=2)
-        fh.write("\n")
-    with open(paths["html"], "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(page)
+
+    if args.archify_base:
+        page = render_html(schema, model, stats, roles)
+        paths.update({
+            "dictionary": os.path.join(ARCHIFY, "diccionario_datos.json"),
+            "model": os.path.join(ARCHIFY, "archify_modelo.json"),
+            "html": os.path.join(ARCHIFY, "archify_nativo.html"),
+        })
+        with open(paths["dictionary"], "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(dictionary, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        with open(paths["model"], "w", encoding="utf-8", newline="\n") as fh:
+            export_model = {
+                "schema_version": model["schema_version"],
+                "diagram_type": model["diagram_type"],
+                "meta": model["meta"],
+                "layout": model["layout"],
+                "entities": model["entities"],
+                "relationships": [
+                    {
+                        "id": rel["id"],
+                        "from": rel["from"],
+                        "to": rel["to"],
+                        "fromCardinality": rel["fromCardinality"],
+                        "toCardinality": rel["toCardinality"],
+                        "fromOptional": rel["fromOptional"],
+                        "toOptional": rel["toOptional"],
+                    }
+                    for rel in model["relationships"]
+                ],
+                "cards": model["cards"],
+            }
+            json.dump(export_model, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
+        with open(paths["html"], "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(page)
+    else:
+        print("Archify base omitido para no sobrescribir el visor interactivo.")
+        print("Usa --archify-base solo si necesitas la version base de respaldo.")
 
     print("Documentacion generada:")
     for label, path in paths.items():

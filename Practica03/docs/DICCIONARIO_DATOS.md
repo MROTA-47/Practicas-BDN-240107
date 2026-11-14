@@ -9,7 +9,7 @@
 | Motor | MySQL 8.0.46 |
 | Instancia | `127.0.0.1:40107` |
 | Base de datos | `db_test` |
-| Generado | 12/11/2026 12:36 |
+| Generado | 14/11/2026 11:52 |
 
 Documento generado automáticamente desde `information_schema` con `tools/generar_documentacion.py`. Refleja la estructura **real** de la base implementada.
 
@@ -966,4 +966,4 @@ Documento generado automáticamente desde `information_schema` con `tools/genera
 
 ---
 
-Generado el 12/11/2026 12:36 desde `db_test` · MySQL 8.0.36 · `tools/generar_documentacion.py`.
+Generado el 14/11/2026 11:52 desde `db_test` · MySQL 8.0.46 · `tools/generar_documentacion.py`.

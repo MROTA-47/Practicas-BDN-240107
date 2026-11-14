@@ -226,8 +226,8 @@ powershell -File tools/verificar_respaldos.ps1
 ## 9. Documentación técnica
 
 ```powershell
-# Diccionario base en Markdown
-python tools\generar_documentacion.py
+# Diccionario base en Markdown (solo escribe el .md)
+python tools\generar_documentacion.py --database db_test_doc --display-name db_test
 
 # Diccionario extendido, modelo Archify y aplicacion interactiva
 $env:MYSQL_PWD = "********"
@@ -236,7 +236,8 @@ python tools\generar_diccionario_interactivo.py --database db_test
 # Si se trabaja sobre la copia restaurada del respaldo
 python tools\generar_diccionario_interactivo.py --database db_test_doc
 
-python tools\verificar_documentacion.py
+# Verifica MERE/diccionario contra la misma base y actualiza la evidencia
+python tools\verificar_documentacion.py --database db_test_doc --output docs\evidencias\08_verificacion_documentacion.txt
 ```
 
 Genera, desde `information_schema` y `COUNT(*)` reales:
