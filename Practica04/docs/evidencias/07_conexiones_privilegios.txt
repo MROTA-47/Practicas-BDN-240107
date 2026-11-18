@@ -1,0 +1,109 @@
++-----------------------+
+| seccion               |
++-----------------------+
+| CUENTAS DE APLICACION |
++-----------------------+
++-----------+------+-----------------------+
+| user      | host | plugin                |
++-----------+------+-----------------------+
+| AppMobile | %    | caching_sha2_password |
+| AppWeb    | %    | caching_sha2_password |
++-----------+------+-----------------------+
++-----------------------+
+| seccion               |
++-----------------------+
+| PRIVILEGIOS DE AppWeb |
++-----------------------+
++-------------------------------------------+
+| Grants for AppWeb@%                       |
++-------------------------------------------+
+| GRANT USAGE ON *.* TO `AppWeb`@`%`        |
+| GRANT `app_ecommerce`@`%` TO `AppWeb`@`%` |
++-------------------------------------------+
++--------------------------+
+| seccion                  |
++--------------------------+
+| PRIVILEGIOS DE AppMobile |
++--------------------------+
++----------------------------------------------+
+| Grants for AppMobile@%                       |
++----------------------------------------------+
+| GRANT USAGE ON *.* TO `AppMobile`@`%`        |
+| GRANT `app_ecommerce`@`%` TO `AppMobile`@`%` |
++----------------------------------------------+
++-----------------------------------+
+| seccion                           |
++-----------------------------------+
+| PRIVILEGIOS DEL ROL app_ecommerce |
++-----------------------------------+
++------------------------------------------------------------------------------------------------+
+| Grants for app_ecommerce@%                                                                     |
++------------------------------------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `app_ecommerce`@`%`                                                      |
+| GRANT SELECT, EXECUTE ON `db_test_p04`.* TO `app_ecommerce`@`%`                                |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_addresses` TO `app_ecommerce`@`%`            |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_carts` TO `app_ecommerce`@`%`                |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_claim_items` TO `app_ecommerce`@`%`          |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_claims` TO `app_ecommerce`@`%`               |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_coupon_redemptions` TO `app_ecommerce`@`%`   |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_coupons` TO `app_ecommerce`@`%`              |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_inventory` TO `app_ecommerce`@`%`            |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_order_adjustments` TO `app_ecommerce`@`%`    |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_orders` TO `app_ecommerce`@`%`               |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_p04_runs` TO `app_ecommerce`@`%`             |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_payment_installments` TO `app_ecommerce`@`%` |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_payment_methods` TO `app_ecommerce`@`%`      |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_payments` TO `app_ecommerce`@`%`             |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_people` TO `app_ecommerce`@`%`               |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_products` TO `app_ecommerce`@`%`             |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_refunds` TO `app_ecommerce`@`%`              |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_reshipments` TO `app_ecommerce`@`%`          |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_shipment_events` TO `app_ecommerce`@`%`      |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_shipments` TO `app_ecommerce`@`%`            |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_transactions` TO `app_ecommerce`@`%`         |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tb_users` TO `app_ecommerce`@`%`                |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tbd_carts_products` TO `app_ecommerce`@`%`      |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tbd_orders_products` TO `app_ecommerce`@`%`     |
+| GRANT INSERT, UPDATE, DELETE ON `db_test_p04`.`tbd_users_roles` TO `app_ecommerce`@`%`         |
++------------------------------------------------------------------------------------------------+
++-----------------------------+
+| seccion                     |
++-----------------------------+
+| ROLES TECNICOS Y DE NEGOCIO |
++-----------------------------+
++----+---------------------+---------------------------------------------------------------------+
+| ID | name                | description                                                         |
++----+---------------------+---------------------------------------------------------------------+
+|  1 | superadmin          | Control total del sistema, usuarios, privilegios y respaldos.       |
+|  2 | admin               | Administracion general de la base y de los catalogos.               |
+|  3 | support             | Atencion a clientes, consulta de ordenes y actualizacion de envios. |
+|  4 | seller              | Alta y mantenimiento de productos, inventario y categorias.         |
+|  5 | buyer               | Compra de productos, carrito, ordenes, pagos y resenas.             |
+|  6 | common_user         | Usuario registrado con carrito y lista de deseos.                   |
+|  7 | user_not_registered | Visitante sin cuenta: solo consulta el catalogo publico.            |
++----+---------------------+---------------------------------------------------------------------+
++-----------------------------------+
+| seccion                           |
++-----------------------------------+
+| CORRIDAS P04 Y CONEXION UTILIZADA |
++-----------------------------------+
++-------------+---------------------------+---------------------+------------+---------------------+---------------------+
+| case_number | run_code                  | db_user             | status     | started_at          | finished_at         |
++-------------+---------------------------+---------------------+------------+---------------------+---------------------+
+|           1 | P04-C1-202611181448584ac4 | AppWeb@localhost    | Completado | 2026-11-18 14:48:58 | 2026-11-18 14:48:59 |
+|           2 | P04-C2-202611181448594ac4 | AppMobile@localhost | Completado | 2026-11-18 14:48:59 | 2026-11-18 14:48:59 |
+|           3 | P04-C3-202611181448594ac4 | AppWeb@localhost    | Completado | 2026-11-18 14:48:59 | 2026-11-18 14:48:59 |
+|           4 | P04-C4-202611181448594ac4 | AppMobile@localhost | Completado | 2026-11-18 14:48:59 | 2026-11-18 14:48:59 |
+|           5 | P04-C5-202611181448594ac4 | AppWeb@localhost    | Completado | 2026-11-18 14:48:59 | 2026-11-18 14:49:00 |
++-------------+---------------------------+---------------------+------------+---------------------+---------------------+
++-----------------------------------+
+| seccion                           |
++-----------------------------------+
+| AUDITORIA POR USUARIO DE CONEXION |
++-----------------------------------+
++---------------------+-----------+---------------------+---------------------+
+| db_user             | registros | primer_registro     | ultimo_registro     |
++---------------------+-----------+---------------------+---------------------+
+| AppMobile@localhost |        91 | 2026-11-18 14:48:59 | 2026-11-18 14:48:59 |
+| AppWeb@localhost    |        79 | 2026-11-18 14:48:58 | 2026-11-18 14:49:00 |
++---------------------+-----------+---------------------+---------------------+

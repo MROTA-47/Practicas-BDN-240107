@@ -11,6 +11,37 @@
 |---:|---|---|:---:|
 | 02 | Conexiones Remotas para Bases de Datos SQL | ✅ Concluida | `Practica02/` |
 | 03 | Manipulación de Datos, Relaciones, Procedimientos, Funciones y Eventos en Conexiones Remotas | ✅ Concluida | `Practica03/` |
+| 04 | Simulación de Procesos de Compra en la Base de E-Commerce | ✅ Concluida | `Practica04/` |
+
+---
+
+## Práctica 04 — resumen
+
+Cinco casos completos de compra sobre una copia aislada de la base de P03 (`db_test_p04`),
+con conexiones `AppWeb` y `AppMobile`, pago real simulado, inventario, envíos, reclamos y
+reembolsos:
+
+| Objeto / resultado | Valor |
+|---|---:|
+| Casos ejecutados | 5 / 5 |
+| Pruebas de aceptación | 17 / 17 PASS |
+| Tablas base | 35 (25 de P03 + 10 de apoyo P04) |
+| Vistas | 26 |
+| Llaves foráneas | 54 |
+| Usuarios | 7,509 |
+| Productos | 7,000 |
+| Órdenes | 405 |
+| Registros de auditoría | 51,289 |
+
+- **Caso 1:** compra exitosa con débito, `buyer` activado y entrega.
+- **Caso 2:** crédito a 6 MSI, 5 cuotas aprobadas, la sexta rechazada por límite, reclamo y reenvío.
+- **Caso 3:** tres productos, cancelación parcial y reembolso.
+- **Caso 4:** tres productos del mismo proveedor, pago SPEI y recolección en punto.
+- **Caso 5:** falta de inventario, orden cancelada y cupón reasignado.
+
+La extensión P04 es aditiva y no altera el diccionario publicado de P03. El detalle está en
+[`Practica04/README.md`](Practica04/README.md), [`Practica04/ENTREGA.md`](Practica04/ENTREGA.md)
+y [`Practica04/docs/MODELO_P04.md`](Practica04/docs/MODELO_P04.md).
 
 ---
 
@@ -67,6 +98,13 @@ Practicas-BDN-240107/
 │   ├── docker/                  # despliegue opcional con MySQL 8.0
 │   ├── README.md
 │   └── ENTREGA.md
+├── Practica04/
+│   ├── scripts/                 # extensión, usuarios, procedimientos y 5 casos
+│   ├── queries/                 # consultas de negocio y trazabilidad
+│   ├── tools/                   # preparación y ejecución de evidencias
+│   ├── docs/                    # modelo P04 y evidencias 00–08
+│   ├── README.md
+│   └── ENTREGA.md
 └── README.md
 ```
 
@@ -92,6 +130,15 @@ Cuentas de laboratorio (roles): `rene.cabrera` (superadmin), `marco.ramirez` (ad
 
 > Las contraseñas son de práctica y deben rotarse antes de exponer la instancia.
 > No se versionan archivos `.env` ni credenciales de infraestructura.
+
+### Práctica 04
+
+| Dato | Valor |
+|---|---|
+| Base | `db_test_p04` (copia aislada de `db_test_doc`) |
+| Cuentas de aplicación | `AppWeb`, `AppMobile` (rol técnico `app_ecommerce`) |
+| Rol de negocio | `buyer` se activa solo con pago autorizado |
+| Evidencias | `Practica04/docs/evidencias/00`–`08` |
 
 ---
 
@@ -132,6 +179,9 @@ ORDER BY productos DESC;
 - [`06_auditoria_crud.txt`](Practica03/docs/evidencias/06_auditoria_crud.txt) — Create/Update/Delete auditados.
 - [`07_verificacion_respaldos.txt`](Practica03/docs/evidencias/07_verificacion_respaldos.txt) — restauración y SHA-256.
 - [`mere_archify_dark.png`](Practica03/docs/img/mere_archify_dark.png) — MERE final.
+- [`06_verificacion_general.txt`](Practica04/docs/evidencias/06_verificacion_general.txt) — 17/17 PASS de los cinco casos P04.
+- [`07_conexiones_privilegios.txt`](Practica04/docs/evidencias/07_conexiones_privilegios.txt) — `AppWeb`, `AppMobile` y privilegios.
+- [`08_consultas_negocio.txt`](Practica04/docs/evidencias/08_consultas_negocio.txt) — trazabilidad de los casos P04.
 
 ---
 

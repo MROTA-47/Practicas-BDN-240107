@@ -1,0 +1,42 @@
+﻿[1/6] Respaldando db_test_doc...
+[2/6] Recreando db_test_p04...
+[3/6] Restaurando datos...
+[4/6] Aplicando extension P04...
+resultado
+EXTENSION_P04_OK
+tablas_nuevas
+10
+[5/6] Creando procedimientos P04...
+resultado
+PROCEDIMIENTOS_P04_OK
+[6/6] Creando usuarios de conexion y privilegios...
+resultado
+USUARIOS_APP_P04_OK
+Grants for AppWeb@%
+GRANT USAGE ON *.* TO `AppWeb`@`%`
+GRANT `app_ecommerce`@`%` TO `AppWeb`@`%`
+Grants for AppMobile@%
+GRANT USAGE ON *.* TO `AppMobile`@`%`
+GRANT `app_ecommerce`@`%` TO `AppMobile`@`%`
+
+Base preparada correctamente.
++-------------+--------+
+| base        | tablas |
++-------------+--------+
+| db_test_p04 |     35 |
++-------------+--------+
++----------+
+| usuarios |
++----------+
+|     7508 |
++----------+
++-----------+
+| productos |
++-----------+
+|      7000 |
++-----------+
++---------+
+| ordenes |
++---------+
+|     400 |
++---------+
