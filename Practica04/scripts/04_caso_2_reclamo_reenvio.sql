@@ -201,7 +201,7 @@ VALUES
 
 UPDATE tb_p04_runs
 SET status = 'Completado', finished_at = NOW(),
-    notes = CONCAT('Orden ', @run, ': 5 MSI aprobados, 6o rechazado, reenvio entregado')
+    notes = CONCAT('Orden ', @run, ': 5 MSI aprobados, 6o rechazado por limite excedido de credito, reenvio entregado')
 WHERE run_code = @run;
 
 COMMIT;
@@ -224,7 +224,10 @@ FROM tb_payment_installments
 WHERE payment_ID = @payment_id
 ORDER BY installment_no;
 
-SELECT t.transaction_code, t.amount, t.status, t.response_code
+SELECT t.transaction_code, t.amount, t.status, t.response_code,
+       CASE WHEN t.response_code = 'LIMITE'
+            THEN 'Limite excedido de credito'
+            ELSE 'Autorizado' END AS motivo
 FROM tb_transactions t
 WHERE t.payment_ID = @payment_id
 ORDER BY t.ID;

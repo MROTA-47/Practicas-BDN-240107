@@ -65,7 +65,7 @@ SELECT 'Caso 2: 6 mensualidades, 5 aprobadas y 1 rechazada por limite' AS prueba
               JOIN tb_orders o ON o.ID = p.order_ID JOIN vw_p04_ultimas_corridas l ON l.run_code = o.order_number
               WHERE l.case_number = 2 AND t.status = 'Rechazada' AND t.response_code = 'LIMITE') = 1,
          'PASS', 'FAIL') AS resultado,
-       '5 cuotas aprobadas y la sexta rechazada con codigo LIMITE' AS detalle;
+       '5 cuotas aprobadas; la sexta rechazada por limite excedido de credito (LIMITE)' AS detalle;
 
 SELECT 'Caso 2: suma de cuotas igual al total del pago' AS prueba,
        IF(ABS(

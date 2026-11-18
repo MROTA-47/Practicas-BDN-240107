@@ -35,11 +35,11 @@
 
 | Caso | `run_code` | Conexión | Orden | Pago | Total | Estado final |
 |---:|---|---|---:|---:|---:|---|
-| 1 | `P04-C1-202611181448584ac4` | `AppWeb@localhost` | 401 | 241 | $177,631.07 | Entregada |
-| 2 | `P04-C2-202611181448594ac4` | `AppMobile@localhost` | 402 | 242 | $427,083.08 | Entregada |
-| 3 | `P04-C3-202611181448594ac4` | `AppWeb@localhost` | 403 | 243 | $223,085.80 | Entregada |
-| 4 | `P04-C4-202611181448594ac4` | `AppMobile@localhost` | 404 | 244 | $56,943.00 | Entregada |
-| 5 | `P04-C5-202611181448594ac4` | `AppWeb@localhost` | 405 | 245 | $0.00 | Cancelada |
+| 1 | `P04-C1-202611181454174ac4` | `AppWeb@localhost` | 401 | 241 | $177,631.07 | Entregada |
+| 2 | `P04-C2-202611181454174ac4` | `AppMobile@localhost` | 402 | 242 | $427,083.08 | Entregada |
+| 3 | `P04-C3-202611181454174ac4` | `AppWeb@localhost` | 403 | 243 | $223,085.80 | Entregada |
+| 4 | `P04-C4-202611181454174ac4` | `AppMobile@localhost` | 404 | 244 | $56,943.00 | Entregada |
+| 5 | `P04-C5-202611181454174ac4` | `AppWeb@localhost` | 405 | 245 | $0.00 | Cancelada |
 
 Detalle por caso:
 

@@ -60,7 +60,7 @@ Checklist detallado: [`ENTREGA.md`](ENTREGA.md). Modelo P04: [`docs/MODELO_P04.m
 - Resultado: orden `401`, total **$177,631.07**, pago `241`, envío entregado.
 
 Evidencia: [`docs/evidencias/01_caso_1_compra_exitosa.txt`](docs/evidencias/01_caso_1_compra_exitosa.txt)  
-Corrida documentada: `P04-C1-202611181448584ac4`.
+Corrida documentada: `P04-C1-202611181454174ac4`.
 
 ### Caso 2 — Crédito a 6 MSI, reclamo y reenvío
 
@@ -74,7 +74,7 @@ Corrida documentada: `P04-C1-202611181448584ac4`.
 - Resultado: orden `402`, total **$427,083.08**, pago `242`, reclamo y reenvío `1`.
 
 Evidencia: [`docs/evidencias/02_caso_2_reclamo_reenvio.txt`](docs/evidencias/02_caso_2_reclamo_reenvio.txt)  
-Corrida documentada: `P04-C2-202611181448594ac4`.
+Corrida documentada: `P04-C2-202611181454174ac4`.
 
 ### Caso 3 — Cancelación parcial y reembolso
 
@@ -88,7 +88,7 @@ Corrida documentada: `P04-C2-202611181448594ac4`.
   reembolso **$23,115.51**; pago `243`.
 
 Evidencia: [`docs/evidencias/03_caso_3_cancelacion_parcial.txt`](docs/evidencias/03_caso_3_cancelacion_parcial.txt)  
-Corrida documentada: `P04-C3-202611181448594ac4`.
+Corrida documentada: `P04-C3-202611181454174ac4`.
 
 ### Caso 4 — Pago SPEI y recolección en punto
 
@@ -101,7 +101,7 @@ Corrida documentada: `P04-C3-202611181448594ac4`.
 - Resultado: orden `404`, total **$56,943.00**, pago `244`, envío entregado.
 
 Evidencia: [`docs/evidencias/04_caso_4_punto_recoleccion.txt`](docs/evidencias/04_caso_4_punto_recoleccion.txt)  
-Corrida documentada: `P04-C4-202611181448594ac4`.
+Corrida documentada: `P04-C4-202611181454174ac4`.
 
 ### Caso 5 — Orden no atendida por falta de inventario
 
@@ -114,7 +114,7 @@ Corrida documentada: `P04-C4-202611181448594ac4`.
 - Resultado: orden `405`, total **$0.00**, pago `245` rechazado, sin envío y sin rol `buyer`.
 
 Evidencia: [`docs/evidencias/05_caso_5_sin_inventario.txt`](docs/evidencias/05_caso_5_sin_inventario.txt)  
-Corrida documentada: `P04-C5-202611181448594ac4`.
+Corrida documentada: `P04-C5-202611181454174ac4`.
 
 ---
 
