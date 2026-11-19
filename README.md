@@ -41,7 +41,8 @@ reembolsos:
 - **Vista consolidada:** `db_test_doc.vw_casos` muestra en una sola consulta toda la información
   de los cinco casos (orden, pago, productos, cuotas, reclamo, reenvío, reembolso, cupón y envío).
 
-La extensión P04 es aditiva y no altera el diccionario publicado de P03. El detalle está en
+La extensión P04 es aditiva: no modifica las tablas ni los datos de P03, y el diccionario
+publicado ahora incluye la vista de solo lectura `vw_casos`. El detalle está en
 [`Practica04/README.md`](Practica04/README.md), [`Practica04/ENTREGA.md`](Practica04/ENTREGA.md)
 y [`Practica04/docs/MODELO_P04.md`](Practica04/docs/MODELO_P04.md).
 

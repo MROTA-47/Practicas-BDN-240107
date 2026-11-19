@@ -9,9 +9,9 @@
 
 La Práctica 04 **no reemplaza** el modelo de la Práctica 03. Conserva las 25 tablas y 32 llaves
 foráneas originales y agrega una extensión aditiva de 10 tablas, 22 llaves foráneas, dos vistas
-y tres cambios de columnas/ENUM. Todo vive en `db_test_p04`; el snapshot publicado de P03 sigue
-intacto. La vista de consulta `db_test_doc.vw_casos` se publica en la base principal y lee los
-cinco casos desde `db_test_p04`.
+y tres cambios de columnas/ENUM. Todo vive en `db_test_p04`; las tablas y los datos publicados
+de P03 siguen intactos. La vista de consulta `db_test_doc.vw_casos` se publica en la base
+principal y lee los cinco casos desde `db_test_p04`.
 
 ---
 
@@ -227,9 +227,12 @@ La evidencia `06_verificacion_general.txt` comprueba, entre otras reglas:
 
 ## 6. Conservación del modelo publicado
 
-- El diccionario y el MERE publicados corresponden a `db_test_doc` (Práctica 03) y conservan
-  sus **101,718 registros** verificados.
-- La extensión P04 no se publicó en ese gist; se mantiene en la copia `db_test_p04` y en los
-  scripts de esta práctica.
+- El diccionario y el MERE publicados conservan las 25 tablas de `db_test_doc` (Práctica 03)
+  y su snapshot verificado de **101,718 registros**. El HTML regenerado para documentar
+  `vw_casos` muestra 101,730 registros y 51,119 auditorías porque el `event_scheduler` agregó
+  12 registros después de ese snapshot; las tablas y los datos de P03 no se modificaron.
+- La vista `db_test_doc.vw_casos` es de solo lectura y sí se publica en el diccionario. Las
+  tablas de apoyo de P04 no se publican en ese gist; se mantienen en la copia `db_test_p04`
+  y en los scripts de esta práctica.
 - Las 25 tablas base no se renombraron ni se eliminaron. Los cambios son aditivos y están
   documentados en `scripts/00_extension_p04.sql`.

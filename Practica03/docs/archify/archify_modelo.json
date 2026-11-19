@@ -11,8 +11,8 @@
     "student": "Rene David Cabrera Gonzalez",
     "student_id": "240107",
     "engine": "MySQL 8.0.46",
-    "generated_at": "2026-11-14T11:45:40",
-    "source": "docs/respaldos/db_test_20261112_06_final_completo.zip"
+    "generated_at": "2026-11-19T11:01:09",
+    "source": "db_test_doc (MySQL local) + vista P04 vw_casos"
   },
   "layout": {
     "mode": "lanes",
@@ -231,7 +231,7 @@
   },
   "stats": {
     "tables": 25,
-    "records": 101718,
+    "records": 101730,
     "columns": 187,
     "relationships": 32,
     "primary_keys": 25,
@@ -242,7 +242,9 @@
     "optional_columns": 22,
     "tables_with_relations": 24,
     "tables_without_relations": 1,
-    "views": 25,
+    "views": 26,
+    "view_columns": 393,
+    "view_records": 51224,
     "triggers": 72,
     "procedures": 7,
     "functions": 18,
@@ -262,7 +264,7 @@
     "junction_tables": 6,
     "total_indexes": 74,
     "largest_table": "tb_logs",
-    "largest_rows": 51107
+    "largest_rows": 51119
   },
   "entities": [
     {
@@ -635,7 +637,7 @@
     {
       "id": "tb_logs",
       "label": "tb_logs",
-      "sublabel": "51,107 registros · 8 columnas",
+      "sublabel": "51,119 registros · 8 columnas",
       "tag": "Auditoría",
       "description": "Bitácora central de auditoría. Almacena las operaciones realizadas por los 72 triggers.",
       "attributes": [
@@ -2407,10 +2409,18 @@
   ],
   "cards": [
     {
+      "icon": "👁️",
+      "color": "gold",
+      "title": "Vista consolidada de los cinco casos",
+      "text": "db_test_doc.vw_casos reune en una sola consulta la corrida, el usuario, la orden, el pago, los productos, las cuotas, el reclamo, el reenvio, el reembolso, el cupon y el envio de los cinco casos de la Practica 04.",
+      "tables": [],
+      "view": "vw_casos"
+    },
+    {
       "icon": "📝",
       "color": "red",
       "title": "Auditoria centralizada",
-      "text": "72 triggers AFTER INSERT/UPDATE/DELETE escriben en tb_logs (51,107 registros). La propia tabla tb_logs no se audita a si misma.",
+      "text": "72 triggers AFTER INSERT/UPDATE/DELETE escriben en tb_logs (51,119 registros). La propia tabla tb_logs no se audita a si misma.",
       "tables": [
         "tb_logs"
       ]
@@ -2454,10 +2464,326 @@
       "icon": "📊",
       "color": "purple",
       "title": "Volumen del respaldo",
-      "text": "101,718 registros en total. La tabla mas grande es tb_logs con 51,107 filas.",
+      "text": "101,730 registros en total. La tabla mas grande es tb_logs con 51,119 filas.",
       "tables": [
         "tb_logs"
       ]
+    }
+  ],
+  "views": [
+    {
+      "name": "vw_casos",
+      "friendly": "Casos P04 consolidados",
+      "description": "Vista de consulta publicada en db_test_doc. Reune en una sola fila cada uno de los cinco casos de la Practica 04: corrida, usuario y roles, orden, direccion, pago, metodo, productos, cuotas, transacciones, reclamo, reenvio, reembolso, ajustes, cupon, envio, eventos e inventario. Se apoya en db_test_p04, donde viven los datos.",
+      "row_count": 5,
+      "columns": 87,
+      "base_tables": [
+        "db_test_p04.vw_casos"
+      ],
+      "definition": "select `db_test_p04`.`vw_casos`.`caso_numero` AS `caso_numero`,`db_test_p04`.`vw_casos`.`caso` AS `caso`,`db_test_p04`.`vw_casos`.`run_code` AS `run_code`,`db_test_p04`.`vw_casos`.`conexion` AS `conexion`,`db_test_p04`.`vw_casos`.`corrida_estado` AS `corrida_estado`,`db_test_p04`.`vw_casos`.`corrida_inicio` AS `corrida_inicio`,`db_test_p04`.`vw_casos`.`corrida_fin` AS `corrida_fin`,`db_test_p04`.`vw_casos`.`corrida_notas` AS `corrida_notas`,`db_test_p04`.`vw_casos`.`orden_ID` AS `orden_ID`,`db_test_p04`.`vw_casos`.`orden_numero` AS `orden_numero`,`db_test_p04`.`vw_casos`.`orden_estado` AS `orden_estado`,`db_test_p04`.`vw_casos`.`orden_fecha` AS `orden_fecha`,`db_test_p04`.`vw_casos`.`orden_subtotal` AS `orden_subtotal`,`db_test_p04`.`vw_casos`.`orden_impuesto` AS `orden_impuesto`,`db_test_p04`.`vw_casos`.`orden_envio_costo` AS `orden_envio_costo`,`db_test_p04`.`vw_casos`.`orden_total` AS `orden_total`,`db_test_p04`.`vw_casos`.`usuario_ID` AS `usuario_ID`,`db_test_p04`.`vw_casos`.`usuario` AS `usuario`,`db_test_p04`.`vw_casos`.`usuario_correo` AS `usuario_correo`,`db_test_p04`.`vw_casos`.`usuario_activo` AS `usuario_activo`,`db_test_p04`.`vw_casos`.`usuario_roles` AS `usuario_roles`,`db_test_p04`.`vw_casos`.`direccion_ID` AS `direccion_ID`,`db_test_p04`.`vw_casos`.`direccion_etiqueta` AS `direccion_etiqueta`,`db_test_p04`.`vw_casos`.`direccion_tipo` AS `direccion_tipo`,`db_test_p04`.`vw_casos`.`direccion_calle` AS `direccion_calle`,`db_test_p04`.`vw_casos`.`direccion_ciudad` AS `direccion_ciudad`,`db_test_p04`.`vw_casos`.`direccion_estado` AS `direccion_estado`,`db_test_p04`.`vw_casos`.`direccion_cp` AS `direccion_cp`,`db_test_p04`.`vw_casos`.`pago_ID` AS `pago_ID`,`db_test_p04`.`vw_casos`.`pago_metodo` AS `pago_metodo`,`db_test_p04`.`vw_casos`.`pago_estado` AS `pago_estado`,`db_test_p04`.`vw_casos`.`pago_monto` AS `pago_monto`,`db_test_p04`.`vw_casos`.`pago_referencia` AS `pago_referencia`,`db_test_p04`.`vw_casos`.`pago_fecha` AS `pago_fecha`,`db_test_p04`.`vw_casos`.`metodo_tipo` AS `metodo_tipo`,`db_test_p04`.`vw_casos`.`metodo_alias` AS `metodo_alias`,`db_test_p04`.`vw_casos`.`cuenta_simulada` AS `cuenta_simulada`,`db_test_p04`.`vw_casos`.`banco` AS `banco`,`db_test_p04`.`vw_casos`.`productos_lineas` AS `productos_lineas`,`db_test_p04`.`vw_casos`.`productos_piezas` AS `productos_piezas`,`db_test_p04`.`vw_casos`.`productos_proveedores` AS `productos_proveedores`,`db_test_p04`.`vw_casos`.`productos_subtotal` AS `productos_subtotal`,`db_test_p04`.`vw_casos`.`productos_detalle` AS `productos_detalle`,`db_test_p04`.`vw_casos`.`cuotas_total` AS `cuotas_total`,`db_test_p04`.`vw_casos`.`cuotas_aprobadas` AS `cuotas_aprobadas`,`db_test_p04`.`vw_casos`.`cuotas_rechazadas` AS `cuotas_rechazadas`,`db_test_p04`.`vw_casos`.`cuotas_pendientes` AS `cuotas_pendientes`,`db_test_p04`.`vw_casos`.`cuotas_detalle` AS `cuotas_detalle`,`db_test_p04`.`vw_casos`.`transacciones_detalle` AS `transacciones_detalle`,`db_test_p04`.`vw_casos`.`reclamo_numero` AS `reclamo_numero`,`db_test_p04`.`vw_casos`.`reclamo_tipo` AS `reclamo_tipo`,`db_test_p04`.`vw_casos`.`reclamo_estado` AS `reclamo_estado`,`db_test_p04`.`vw_casos`.`reclamo_descripcion` AS `reclamo_descripcion`,`db_test_p04`.`vw_casos`.`reclamo_resolucion` AS `reclamo_resolucion`,`db_test_p04`.`vw_casos`.`reclamo_fecha_resolucion` AS `reclamo_fecha_resolucion`,`db_test_p04`.`vw_casos`.`reclamo_productos` AS `reclamo_productos`,`db_test_p04`.`vw_casos`.`reenvio_guia` AS `reenvio_guia`,`db_test_p04`.`vw_casos`.`reenvio_estado` AS `reenvio_estado`,`db_test_p04`.`vw_casos`.`reenvio_fecha_envio` AS `reenvio_fecha_envio`,`db_test_p04`.`vw_casos`.`reenvio_fecha_entrega` AS `reenvio_fecha_entrega`,`db_test_p04`.`vw_casos`.`reenvio_transportista` AS `reenvio_transportista`,`db_test_p04`.`vw_casos`.`reembolso_numero` AS `reembolso_numero`,`db_test_p04`.`vw_casos`.`reembolso_monto` AS `reembolso_monto`,`db_test_p04`.`vw_casos`.`reembolso_estado` AS `reembolso_estado`,`db_test_p04`.`vw_casos`.`reembolso_motivo` AS `reembolso_motivo`,`db_test_p04`.`vw_casos`.`reembolso_fecha` AS `reembolso_fecha`,`db_test_p04`.`vw_casos`.`ajustes_total` AS `ajustes_total`,`db_test_p04`.`vw_casos`.`ajustes_monto` AS `ajustes_monto`,`db_test_p04`.`vw_casos`.`ajustes_detalle` AS `ajustes_detalle`,`db_test_p04`.`vw_casos`.`cupon_codigo` AS `cupon_codigo`,`db_test_p04`.`vw_casos`.`cupon_tipo` AS `cupon_tipo`,`db_test_p04`.`vw_casos`.`cupon_valor` AS `cupon_valor`,`db_test_p04`.`vw_casos`.`cupon_usos` AS `cupon_usos`,`db_test_p04`.`vw_casos`.`cupon_activo` AS `cupon_activo`,`db_test_p04`.`vw_casos`.`cupon_canje_estado` AS `cupon_canje_estado`,`db_test_p04`.`vw_casos`.`cupon_canje_fecha` AS `cupon_canje_fecha`,`db_test_p04`.`vw_casos`.`cupon_reversion_fecha` AS `cupon_reversion_fecha`,`db_test_p04`.`vw_casos`.`envio_guia` AS `envio_guia`,`db_test_p04`.`vw_casos`.`envio_estado` AS `envio_estado`,`db_test_p04`.`vw_casos`.`envio_fecha_envio` AS `envio_fecha_envio`,`db_test_p04`.`vw_casos`.`envio_fecha_entrega` AS `envio_fecha_entrega`,`db_test_p04`.`vw_casos`.`envio_transportista` AS `envio_transportista`,`db_test_p04`.`vw_casos`.`envio_eventos` AS `envio_eventos`,`db_test_p04`.`vw_casos`.`reenvio_eventos` AS `reenvio_eventos`,`db_test_p04`.`vw_casos`.`inventario_productos` AS `inventario_productos`,`db_test_p04`.`vw_casos`.`resultado_operativo` AS `resultado_operativo`,`db_test_p04`.`vw_casos`.`resumen_caso` AS `resumen_caso` from `db_test_p04`.`vw_casos`"
+    },
+    {
+      "name": "vw_productos_por_categoria",
+      "friendly": "Productos Por Categoria",
+      "description": "Vista de consulta vw_productos_por_categoria; no almacena datos propios.",
+      "row_count": 100,
+      "columns": 10,
+      "base_tables": [
+        "db_test_doc.tb_inventory",
+        "db_test_doc.tb_products",
+        "db_test_doc.tbc_categories",
+        "db_test_doc.tbd_products_categories"
+      ],
+      "definition": "select `c`.`ID` AS `category_id`,`c`.`name` AS `categoria`,ifnull(`parent`.`name`,'(sin categoria padre)') AS `categoria_padre`,if((`c`.`sup_id_category` is null),'Categoria','Subcategoria') AS `tipo`,count(distinct `pc`.`product_ID`) AS `total_productos`,count(distinct (case when (`p`.`status` = 0x01) then `p`.`ID` end)) AS `productos_disponibles`,count(distinct (case when (`p`.`status` = 0x00) then `p`.`ID` end)) AS `productos_descontinuados`,ifnull(sum(`i`.`stock`),0) AS `stock_total`,round(ifnull(avg(`p`.`price`),0),2) AS `precio_promedio`,(case when (count(distinct `pc`.`product_ID`) >= 5) then 'CUMPLE' else 'REVISAR' end) AS `minimo_cinco` from ((((`db_test_doc`.`tbc_categories` `c` left join `db_test_doc`.`tbc_categories` `parent` on((`parent`.`ID` = `c`.`sup_id_category`))) left join `db_test_doc`.`tbd_products_categories` `pc` on(((`pc`.`category_ID` = `c`.`ID`) and (`pc`.`status` = 0x01)))) left join `db_test_doc`.`tb_products` `p` on((`p`.`ID` = `pc`.`product_ID`))) left join `db_test_doc`.`tb_inventory` `i` on((`i`.`product_ID` = `p`.`ID`))) group by `c`.`ID`,`c`.`name`,`c`.`sup_id_category`,`parent`.`name` order by `c`.`ID`"
+    },
+    {
+      "name": "vw_trazabilidad_tb_addresses",
+      "friendly": "Trazabilidad de tb_addresses",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_addresses.",
+      "row_count": 1875,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_addresses",
+        "db_test_doc.tb_logs"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`user_ID` AS `registro_usuario`,`t`.`address_type` AS `registro_tipo`,`t`.`city` AS `registro_ciudad`,`t`.`state` AS `registro_estado_geo`,`t`.`country_ID` AS `registro_pais` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_addresses` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_addresses')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_carriers",
+      "friendly": "Trazabilidad de tb_carriers",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_carriers.",
+      "row_count": 5,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_carriers",
+        "db_test_doc.tb_logs"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`name` AS `registro_nombre`,`t`.`tracking_url` AS `registro_url_rastreo`,`t`.`phone` AS `registro_telefono`,if((`t`.`status` = 0x01),'activa','inactiva') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_carriers` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_carriers')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_carts",
+      "friendly": "Trazabilidad de tb_carts",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_carts.",
+      "row_count": 400,
+      "columns": 11,
+      "base_tables": [
+        "db_test_doc.tb_carts",
+        "db_test_doc.tb_logs"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`user_ID` AS `registro_usuario`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado`,`t`.`creation_date` AS `registro_fecha_creacion` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_carts` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_carts')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_countries",
+      "friendly": "Trazabilidad de tb_countries",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_countries.",
+      "row_count": 30,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_countries",
+        "db_test_doc.tb_logs"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`name` AS `registro_nombre`,`t`.`iso_code` AS `registro_iso`,`t`.`region` AS `registro_region`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_countries` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_countries')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_coupons",
+      "friendly": "Trazabilidad de tb_coupons",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_coupons.",
+      "row_count": 56,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_coupons",
+        "db_test_doc.tb_logs"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`code` AS `registro_codigo`,`t`.`discount_type` AS `registro_tipo`,`t`.`discount_value` AS `registro_valor`,`t`.`used_count` AS `registro_usos`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_coupons` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_coupons')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_inventory",
+      "friendly": "Trazabilidad de tb_inventory",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_inventory.",
+      "row_count": 7001,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_inventory",
+        "db_test_doc.tb_logs"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`product_ID` AS `registro_producto`,`t`.`warehouse_ID` AS `registro_almacen`,`t`.`stock` AS `registro_stock`,`t`.`reserved_stock` AS `registro_reservado`,`t`.`reorder_level` AS `registro_punto_reorden` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_inventory` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_inventory')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_orders",
+      "friendly": "Trazabilidad de tb_orders",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_orders.",
+      "row_count": 814,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_orders"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`user_ID` AS `registro_usuario`,`t`.`order_number` AS `registro_folio`,`t`.`total` AS `registro_total`,`t`.`status` AS `registro_estado`,`t`.`coupon_ID` AS `registro_cupon` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_orders` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_orders')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_payments",
+      "friendly": "Trazabilidad de tb_payments",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_payments.",
+      "row_count": 254,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_payments"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`order_ID` AS `registro_orden`,`t`.`method` AS `registro_metodo`,`t`.`amount` AS `registro_monto`,`t`.`status` AS `registro_estado`,`t`.`reference` AS `registro_referencia` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_payments` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_payments')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_people",
+      "friendly": "Trazabilidad de tb_people",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_people.",
+      "row_count": 7508,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_people"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`user_ID` AS `registro_usuario`,concat(`t`.`first_name`,' ',`t`.`last_name`) AS `registro_nombre`,`t`.`gender` AS `registro_genero`,`t`.`birth_date` AS `registro_fecha_nacimiento`,`t`.`country_ID` AS `registro_pais` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_people` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_people')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_products",
+      "friendly": "Trazabilidad de tb_products",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_products.",
+      "row_count": 7013,
+      "columns": 14,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_products"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`sku` AS `registro_sku`,`t`.`name` AS `registro_nombre`,`t`.`price` AS `registro_precio`,`t`.`stock` AS `registro_stock`,if((`t`.`status` = 0x01),'disponible','descontinuado') AS `registro_estado`,`t`.`supplier_ID` AS `registro_proveedor` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_products` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_products')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_reviews",
+      "friendly": "Trazabilidad de tb_reviews",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_reviews.",
+      "row_count": 134,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_reviews"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`product_ID` AS `registro_producto`,`t`.`user_ID` AS `registro_usuario`,`t`.`rating` AS `registro_calificacion`,`t`.`comment` AS `registro_comentario`,if((`t`.`status` = 0x01),'visible','oculta') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_reviews` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_reviews')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_roles",
+      "friendly": "Trazabilidad de tb_roles",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_roles.",
+      "row_count": 7,
+      "columns": 11,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_roles"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`name` AS `registro_nombre`,`t`.`description` AS `registro_descripcion`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_roles` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_roles')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_shipments",
+      "friendly": "Trazabilidad de tb_shipments",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_shipments.",
+      "row_count": 169,
+      "columns": 14,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_shipments"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`order_ID` AS `registro_orden`,`t`.`carrier_ID` AS `registro_paqueteria`,`t`.`tracking_number` AS `registro_guia`,`t`.`status` AS `registro_estado`,`t`.`shipped_at` AS `registro_fecha_envio`,`t`.`delivered_at` AS `registro_fecha_entrega` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_shipments` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_shipments')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_suppliers",
+      "friendly": "Trazabilidad de tb_suppliers",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_suppliers.",
+      "row_count": 20,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_suppliers"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`name` AS `registro_nombre`,`t`.`tax_id` AS `registro_rfc`,`t`.`email` AS `registro_email`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_suppliers` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_suppliers')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_transactions",
+      "friendly": "Trazabilidad de tb_transactions",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_transactions.",
+      "row_count": 240,
+      "columns": 13,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_transactions"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`payment_ID` AS `registro_pago`,`t`.`transaction_code` AS `registro_codigo`,`t`.`gateway` AS `registro_pasarela`,`t`.`status` AS `registro_estado`,`t`.`response_code` AS `registro_codigo_respuesta` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_transactions` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_transactions')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_users",
+      "friendly": "Trazabilidad de tb_users",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_users.",
+      "row_count": 7508,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_users"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`email` AS `registro_email`,`t`.`nick` AS `registro_nick`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado`,`t`.`last_login` AS `registro_ultimo_acceso` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_users` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_users')"
+    },
+    {
+      "name": "vw_trazabilidad_tb_warehouses",
+      "friendly": "Trazabilidad de tb_warehouses",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tb_warehouses.",
+      "row_count": 5,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tb_warehouses"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`name` AS `registro_nombre`,`t`.`location` AS `registro_ubicacion`,`t`.`capacity` AS `registro_capacidad`,if((`t`.`status` = 0x01),'activo','inactivo') AS `registro_estado` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tb_warehouses` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tb_warehouses')"
+    },
+    {
+      "name": "vw_trazabilidad_tbc_categories",
+      "friendly": "Trazabilidad de tbc_categories",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbc_categories.",
+      "row_count": 100,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbc_categories",
+        "db_test_doc.tbd_products_categories"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`t`.`name` AS `registro_nombre`,`t`.`sup_id_category` AS `registro_padre`,if((`t`.`status` = 0x01),'activa','inactiva') AS `registro_estado`,`fn_categoria_total`(`t`.`ID`) AS `registro_productos` from (`db_test_doc`.`tb_logs` `l` left join `db_test_doc`.`tbc_categories` `t` on((`t`.`ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbc_categories')"
+    },
+    {
+      "name": "vw_trazabilidad_tbd_carts_products",
+      "friendly": "Trazabilidad de tbd_carts_products",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbd_carts_products.",
+      "row_count": 799,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbd_carts_products"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`d`.`cart_ID` AS `registro_carrito`,`d`.`total_lineas` AS `registro_lineas`,`d`.`articulos` AS `registro_articulos`,`d`.`importe` AS `registro_importe` from (`db_test_doc`.`tb_logs` `l` left join (select `db_test_doc`.`tbd_carts_products`.`cart_ID` AS `cart_ID`,count(0) AS `total_lineas`,sum(`db_test_doc`.`tbd_carts_products`.`quantity`) AS `articulos`,sum((`db_test_doc`.`tbd_carts_products`.`quantity` * `db_test_doc`.`tbd_carts_products`.`unit_price`)) AS `importe` from `db_test_doc`.`tbd_carts_products` group by `db_test_doc`.`tbd_carts_products`.`cart_ID`) `d` on((`d`.`cart_ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbd_carts_products')"
+    },
+    {
+      "name": "vw_trazabilidad_tbd_orders_products",
+      "friendly": "Trazabilidad de tbd_orders_products",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbd_orders_products.",
+      "row_count": 799,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbd_orders_products"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`d`.`order_ID` AS `registro_orden`,`d`.`total_lineas` AS `registro_lineas`,`d`.`articulos` AS `registro_articulos`,`d`.`importe` AS `registro_importe` from (`db_test_doc`.`tb_logs` `l` left join (select `db_test_doc`.`tbd_orders_products`.`order_ID` AS `order_ID`,count(0) AS `total_lineas`,sum(`db_test_doc`.`tbd_orders_products`.`quantity`) AS `articulos`,sum(`db_test_doc`.`tbd_orders_products`.`subtotal`) AS `importe` from `db_test_doc`.`tbd_orders_products` group by `db_test_doc`.`tbd_orders_products`.`order_ID`) `d` on((`d`.`order_ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbd_orders_products')"
+    },
+    {
+      "name": "vw_trazabilidad_tbd_products_categories",
+      "friendly": "Trazabilidad de tbd_products_categories",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbd_products_categories.",
+      "row_count": 9240,
+      "columns": 11,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbd_products_categories"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`d`.`product_ID` AS `registro_producto`,`d`.`categorias` AS `registro_categorias`,`d`.`total_categorias` AS `registro_total_categorias` from (`db_test_doc`.`tb_logs` `l` left join (select `db_test_doc`.`tbd_products_categories`.`product_ID` AS `product_ID`,count(0) AS `total_categorias`,group_concat(`db_test_doc`.`tbd_products_categories`.`category_ID` order by `db_test_doc`.`tbd_products_categories`.`category_ID` ASC separator ',') AS `categorias` from `db_test_doc`.`tbd_products_categories` group by `db_test_doc`.`tbd_products_categories`.`product_ID`) `d` on((`d`.`product_ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbd_products_categories')"
+    },
+    {
+      "name": "vw_trazabilidad_tbd_products_users_providers",
+      "friendly": "Trazabilidad de tbd_products_users_providers",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbd_products_users_providers.",
+      "row_count": 7000,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbd_products_users_providers"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`d`.`product_ID` AS `registro_producto`,`d`.`vendedores` AS `registro_vendedores`,`d`.`total_vendedores` AS `registro_total_vendedores`,`d`.`tipos` AS `registro_tipos` from (`db_test_doc`.`tb_logs` `l` left join (select `db_test_doc`.`tbd_products_users_providers`.`product_ID` AS `product_ID`,count(0) AS `total_vendedores`,group_concat(`db_test_doc`.`tbd_products_users_providers`.`user_ID` order by `db_test_doc`.`tbd_products_users_providers`.`user_ID` ASC separator ',') AS `vendedores`,group_concat(`db_test_doc`.`tbd_products_users_providers`.`type_ownership` order by `db_test_doc`.`tbd_products_users_providers`.`user_ID` ASC separator ',') AS `tipos` from `db_test_doc`.`tbd_products_users_providers` group by `db_test_doc`.`tbd_products_users_providers`.`product_ID`) `d` on((`d`.`product_ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbd_products_users_providers')"
+    },
+    {
+      "name": "vw_trazabilidad_tbd_users_roles",
+      "friendly": "Trazabilidad de tbd_users_roles",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbd_users_roles.",
+      "row_count": 8,
+      "columns": 12,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbd_users_roles"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`d`.`user_ID` AS `registro_usuario`,`d`.`roles` AS `registro_roles`,`d`.`total_roles` AS `registro_total_roles`,if((`d`.`rol_predeterminado` = 0x01),'si','no') AS `registro_rol_predeterminado` from (`db_test_doc`.`tb_logs` `l` left join (select `db_test_doc`.`tbd_users_roles`.`user_ID` AS `user_ID`,count(0) AS `total_roles`,group_concat(`db_test_doc`.`tbd_users_roles`.`role_ID` order by `db_test_doc`.`tbd_users_roles`.`role_ID` ASC separator ',') AS `roles`,max(`db_test_doc`.`tbd_users_roles`.`is_default`) AS `rol_predeterminado` from `db_test_doc`.`tbd_users_roles` group by `db_test_doc`.`tbd_users_roles`.`user_ID`) `d` on((`d`.`user_ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbd_users_roles')"
+    },
+    {
+      "name": "vw_trazabilidad_tbd_users_wishlist_products",
+      "friendly": "Trazabilidad de tbd_users_wishlist_products",
+      "description": "Vista de solo lectura que muestra el historial de auditoria de tbd_users_wishlist_products.",
+      "row_count": 134,
+      "columns": 11,
+      "base_tables": [
+        "db_test_doc.tb_logs",
+        "db_test_doc.tbd_users_wishlist_products"
+      ],
+      "definition": "select `l`.`ID` AS `log_id`,`l`.`table_name` AS `table_name`,`l`.`table_operation` AS `table_operation`,`l`.`db_user` AS `db_user`,`l`.`entity_id` AS `entity_id`,`l`.`operation_description` AS `operation_description`,`l`.`operation_date` AS `operation_date`,if((`l`.`operation_status` = 0x01),'OK','ERROR') AS `operation_status`,`d`.`product_ID` AS `registro_producto`,`d`.`usuarios` AS `registro_usuarios`,`d`.`total_usuarios` AS `registro_total_usuarios` from (`db_test_doc`.`tb_logs` `l` left join (select `db_test_doc`.`tbd_users_wishlist_products`.`product_ID` AS `product_ID`,count(0) AS `total_usuarios`,group_concat(`db_test_doc`.`tbd_users_wishlist_products`.`user_ID` order by `db_test_doc`.`tbd_users_wishlist_products`.`user_ID` ASC separator ',') AS `usuarios` from `db_test_doc`.`tbd_users_wishlist_products` group by `db_test_doc`.`tbd_users_wishlist_products`.`product_ID`) `d` on((`d`.`product_ID` = `l`.`entity_id`))) where (`l`.`table_name` = 'tbd_users_wishlist_products')"
     }
   ]
 }

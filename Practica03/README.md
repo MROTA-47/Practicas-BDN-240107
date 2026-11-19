@@ -5,6 +5,8 @@
 
 > **Diccionario de Datos y MERE renderizados:**  
 > [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/0a2378bfd66095a730b67f9624a01151/raw/index.html)
+> La página actual incluye también `db_test_doc.vw_casos`, la vista consolidada de la
+> Práctica 04. Las 25 vistas y los 25 objetos de esta práctica permanecen intactos.
 
 Base de datos de E-Commerce con **25 tablas**, **72 triggers**, **25 vistas**, **7 procedimientos**,
 **18 funciones**, **2 eventos**, **7 roles**, **7,508 usuarios**, **7,000 productos** y

@@ -86,6 +86,116 @@ EXTRA_COLUMN_DESCRIPTIONS = {
     ("tbd_users_wishlist_products", "status"): "Indica si el producto sigue guardado en la lista de deseos.",
 }
 
+# ---------------------------------------------------------------------------
+# Vistas: metadatos de negocio y columnas de la vista consolidada P04
+# ---------------------------------------------------------------------------
+
+VIEW_META = {
+    "vw_casos": {
+        "friendly": "Casos P04 consolidados",
+        "purpose": "Una fila por caso con toda la operacion de la Practica 04.",
+        "description": (
+            "Vista de consulta publicada en db_test_doc. Reune en una sola fila cada uno de los "
+            "cinco casos de la Practica 04: corrida, usuario y roles, orden, direccion, pago, "
+            "metodo, productos, cuotas, transacciones, reclamo, reenvio, reembolso, ajustes, "
+            "cupon, envio, eventos e inventario. Se apoya en db_test_p04, donde viven los datos."
+        ),
+        "domain": "Vistas de consulta",
+        "icon": "🧾",
+        "query": "SELECT * FROM db_test_doc.vw_casos ORDER BY caso_numero;",
+    },
+}
+
+VIEW_COLUMN_DESCRIPTIONS = {
+    "caso_numero": "Numero del caso P04 (1 a 5); identifica el escenario sin repetir la corrida.",
+    "caso": "Nombre legible del escenario de compra que representa la fila.",
+    "run_code": "Codigo unico de la corrida que genero el caso.",
+    "conexion": "Usuario de aplicacion que ejecuto la corrida (AppWeb o AppMobile).",
+    "corrida_estado": "Estado de la corrida: EnProceso, Completado o Fallido.",
+    "corrida_inicio": "Fecha y hora en que inicio la corrida.",
+    "corrida_fin": "Fecha y hora en que termino la corrida; puede ser NULL si sigue en proceso.",
+    "corrida_notas": "Nota tecnica o de negocio registrada al cerrar la corrida.",
+    "orden_ID": "Identificador interno de la orden creada por el caso.",
+    "orden_numero": "Folio visible de la orden.",
+    "orden_estado": "Estado de la orden: Pendiente, Pagada, Enviada, Entregada o Cancelada.",
+    "orden_fecha": "Fecha y hora de creacion de la orden.",
+    "orden_subtotal": "Suma de los productos antes de impuestos y envio.",
+    "orden_impuesto": "Impuesto calculado para la orden.",
+    "orden_envio_costo": "Costo de envio cobrado en la orden.",
+    "orden_total": "Total final de la orden (subtotal + impuesto + envio).",
+    "usuario_ID": "Identificador del usuario que realizo la compra.",
+    "usuario": "Alias o nick del usuario comprador.",
+    "usuario_correo": "Correo electronico del usuario comprador.",
+    "usuario_activo": "Indica si la cuenta del usuario esta activa (1) o inactiva (0).",
+    "usuario_roles": "Roles asignados al usuario, con marcas de activo y rol predeterminado.",
+    "direccion_ID": "Identificador de la direccion usada por la orden.",
+    "direccion_etiqueta": "Etiqueta de la direccion, por ejemplo Casa u Oficina.",
+    "direccion_tipo": "Tipo de direccion: Envio o Facturacion.",
+    "direccion_calle": "Calle y numero de la direccion.",
+    "direccion_ciudad": "Ciudad de la direccion.",
+    "direccion_estado": "Estado o provincia de la direccion.",
+    "direccion_cp": "Codigo postal de la direccion.",
+    "pago_ID": "Identificador del pago asociado a la orden.",
+    "pago_metodo": "Metodo general del pago: Tarjeta, PayPal, Transferencia, Efectivo o Cupon.",
+    "pago_estado": "Estado del pago: Pendiente, Aprobado, Rechazado o Reembolsado.",
+    "pago_monto": "Monto cobrado o intentado en el pago.",
+    "pago_referencia": "Referencia o folio devuelto por la pasarela.",
+    "pago_fecha": "Fecha y hora del pago.",
+    "metodo_tipo": "Tipo detallado del metodo: TarjetaDebito, TarjetaCredito, TarjetaDigital, SPEI o CuponRegalo.",
+    "metodo_alias": "Alias con el que el usuario identifica su metodo de pago.",
+    "cuenta_simulada": "Numero de cuenta simulado del metodo (16 digitos, sin datos reales).",
+    "banco": "Banco emisor o receptor asociado al metodo de pago.",
+    "productos_lineas": "Cantidad de lineas de producto diferentes en la orden.",
+    "productos_piezas": "Cantidad total de piezas compradas.",
+    "productos_proveedores": "Cantidad de proveedores distintos que participan en la orden.",
+    "productos_subtotal": "Suma del detalle de productos de la orden.",
+    "productos_detalle": "Lista legible de productos, cantidades, precios y proveedores.",
+    "cuotas_total": "Cantidad de mensualidades registradas para el pago.",
+    "cuotas_aprobadas": "Cantidad de mensualidades aprobadas.",
+    "cuotas_rechazadas": "Cantidad de mensualidades rechazadas.",
+    "cuotas_pendientes": "Cantidad de mensualidades pendientes.",
+    "cuotas_detalle": "Detalle de cada mensualidad con numero, monto y estado.",
+    "transacciones_detalle": "Respuestas de la pasarela asociadas al pago.",
+    "reclamo_numero": "Folio del reclamo asociado al caso, si existe.",
+    "reclamo_tipo": "Motivo del reclamo: ProductoDanado, Devolucion, Reembolso o Reenvio.",
+    "reclamo_estado": "Estado del reclamo: Abierta, EnRevision, Aprobada, Resuelta o Rechazada.",
+    "reclamo_descripcion": "Descripcion del problema reportada por el usuario.",
+    "reclamo_resolucion": "Resolucion o respuesta registrada al cerrar el reclamo.",
+    "reclamo_fecha_resolucion": "Fecha y hora en que se resolvio el reclamo.",
+    "reclamo_productos": "Productos involucrados en el reclamo.",
+    "reenvio_guia": "Numero de guia del reenvio, si el caso genera uno.",
+    "reenvio_estado": "Estado del reenvio: Preparando, EnTransito, Entregado o Devuelto.",
+    "reenvio_fecha_envio": "Fecha y hora en que salio el reenvio.",
+    "reenvio_fecha_entrega": "Fecha y hora en que se entrego el reenvio.",
+    "reenvio_transportista": "Paqueteria que traslada el reenvio.",
+    "reembolso_numero": "Folio del reembolso, si el caso lo genera.",
+    "reembolso_monto": "Monto devuelto al usuario.",
+    "reembolso_estado": "Estado del reembolso: Pendiente, Aprobado, Reembolsado o Rechazado.",
+    "reembolso_motivo": "Motivo por el que se genero el reembolso.",
+    "reembolso_fecha": "Fecha y hora del reembolso.",
+    "ajustes_total": "Cantidad de ajustes aplicados al pago o a la orden.",
+    "ajustes_monto": "Monto total ajustado.",
+    "ajustes_detalle": "Detalle de cada ajuste y su motivo.",
+    "cupon_codigo": "Codigo del cupon usado por el caso.",
+    "cupon_tipo": "Tipo de descuento del cupon: Porcentaje o Monto.",
+    "cupon_valor": "Valor del descuento del cupon.",
+    "cupon_usos": "Veces que se ha utilizado el cupon.",
+    "cupon_activo": "Indica si el cupon sigue activo (1) o inactivo (0).",
+    "cupon_canje_estado": "Estado del canje del cupon: Aplicado o Reversado.",
+    "cupon_canje_fecha": "Fecha y hora en que se aplico el cupon.",
+    "cupon_reversion_fecha": "Fecha y hora en que se reverso el cupon.",
+    "envio_guia": "Numero de guia del envio original.",
+    "envio_estado": "Estado del envio original: Preparando, EnTransito, Entregado o Devuelto.",
+    "envio_fecha_envio": "Fecha y hora en que salio el envio original.",
+    "envio_fecha_entrega": "Fecha y hora en que se entrego el envio original.",
+    "envio_transportista": "Paqueteria del envio original.",
+    "envio_eventos": "Eventos logisticos del envio original.",
+    "reenvio_eventos": "Eventos logisticos del reenvio.",
+    "inventario_productos": "Stock y reservas de los productos que participan en el caso.",
+    "resultado_operativo": "Resumen corto del resultado de orden, pago y total.",
+    "resumen_caso": "Conclusion de negocio del caso en una frase.",
+}
+
 # Explicaciones redactadas para cada llave foranea (lenguaje cotidiano).
 RELATION_TEXT = {
     ("tb_addresses", "country_ID", "tb_countries"): (
@@ -465,6 +575,187 @@ def human_relation_kind(kind):
     }.get(kind, "Relacion")
 
 
+def view_friendly_name(view):
+    meta = VIEW_META.get(view)
+    if meta:
+        return meta["friendly"], meta["purpose"], meta["description"]
+    if view.startswith("vw_trazabilidad_"):
+        table = view[len("vw_trazabilidad_"):]
+        return (
+            f"Trazabilidad de {table}",
+            f"Historial de cambios de la tabla {table}.",
+            f"Vista de solo lectura que muestra el historial de auditoria de {table}.",
+        )
+    return (
+        view[3:].replace("_", " ").strip().title() if view.startswith("vw_") else view,
+        "Vista de solo lectura de la base de datos.",
+        f"Vista de consulta {view}; no almacena datos propios.",
+    )
+
+
+def view_column_description(view, name):
+    if view == "vw_casos":
+        explicit = VIEW_COLUMN_DESCRIPTIONS.get(name)
+        if explicit:
+            return explicit, "curated"
+    explicit = EXTRA_COLUMN_DESCRIPTIONS.get((view, name))
+    if explicit:
+        return explicit, "curated"
+    inferred = base.describe_column(view, {"name": name})
+    if inferred and inferred.strip() and inferred.strip() != "Atributo del registro.":
+        return inferred, "inferred"
+    return f"Columna calculada por la vista {view}.", "inferred"
+
+
+def load_view_details(cur, database, views):
+    details = []
+    for view in sorted(views):
+        try:
+            row_count = int(one(cur, f"SELECT COUNT(*) FROM `{view}`") or 0)
+        except Exception:
+            row_count = 0
+
+        meta_row = q(cur, """
+            SELECT VIEW_DEFINITION, IS_UPDATABLE, SECURITY_TYPE, CHECK_OPTION, DEFINER
+            FROM information_schema.VIEWS
+            WHERE TABLE_SCHEMA=%s AND TABLE_NAME=%s
+        """, (database, view))
+        definition, updatable, security, check_option, definer = (
+            meta_row[0] if meta_row else (None, None, None, None, None)
+        )
+
+        base_tables = []
+        try:
+            base_tables = [
+                f"{schema}.{table}" for schema, table in q(cur, """
+                    SELECT TABLE_SCHEMA, TABLE_NAME
+                    FROM information_schema.VIEW_TABLE_USAGE
+                    WHERE VIEW_SCHEMA=%s AND VIEW_NAME=%s
+                    ORDER BY TABLE_SCHEMA, TABLE_NAME
+                """, (database, view))
+            ]
+        except Exception:
+            base_tables = []
+
+        columns = []
+        for (name, ctype, dtype, nullable, default, extra, key, comment,
+             char_len, num_prec, num_scale, dt_prec, ordinal) in q(cur, """
+            SELECT COLUMN_NAME, COLUMN_TYPE, DATA_TYPE, IS_NULLABLE, COLUMN_DEFAULT, EXTRA,
+                   COLUMN_KEY, COLUMN_COMMENT, CHARACTER_MAXIMUM_LENGTH, NUMERIC_PRECISION,
+                   NUMERIC_SCALE, DATETIME_PRECISION, ORDINAL_POSITION
+            FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA=%s AND TABLE_NAME=%s
+            ORDER BY ORDINAL_POSITION
+        """, (database, view)):
+            category = type_category(name, dtype, ctype)
+            precision, scale = numeric_size(ctype)
+            desc, desc_source = view_column_description(view, name)
+            samples = []
+            if view == "vw_casos" and row_count and name.lower() not in SENSITIVE_COLUMNS:
+                try:
+                    raw = q(cur, f"SELECT `{name}` FROM `{view}` WHERE `{name}` IS NOT NULL LIMIT 3")
+                    samples = [clean_sample(v[0]) for v in raw if v[0] is not None]
+                    seen = set()
+                    samples = [s for s in samples if not (s in seen or seen.add(s))]
+                except Exception:
+                    samples = []
+            columns.append({
+                "name": name,
+                "ordinal": int(ordinal),
+                "type": ctype,
+                "data_type": dtype,
+                "category": category,
+                "category_label": TYPE_INFO[category][1],
+                "nullable": nullable == "YES",
+                "default": json_value(default),
+                "extra": extra or "",
+                "auto_increment": False,
+                "on_update": False,
+                "comment": comment or "",
+                "length": int(char_len) if char_len is not None else None,
+                "size_label": friendly_size(ctype),
+                "precision": int(num_prec) if num_prec is not None else precision,
+                "scale": int(num_scale) if num_scale is not None else scale,
+                "datetime_precision": int(dt_prec) if dt_prec is not None else None,
+                "enum_values": parse_enum(ctype),
+                "is_pk": False,
+                "is_fk": False,
+                "is_unique": False,
+                "keys": key,
+                "description": desc,
+                "description_source": desc_source,
+                "samples": samples,
+                "reference": None,
+                "fk": None,
+            })
+
+        preview = None
+        if view == "vw_casos":
+            preview_columns = [
+                ("caso_numero", "Caso"),
+                ("caso", "Escenario"),
+                ("orden_numero", "Orden"),
+                ("usuario", "Usuario"),
+                ("orden_total", "Total"),
+                ("pago_estado", "Pago"),
+                ("reclamo_estado", "Reclamo"),
+                ("reenvio_estado", "Reenvio"),
+                ("reembolso_estado", "Reembolso"),
+                ("resultado_operativo", "Resultado"),
+            ]
+            try:
+                rows = q(
+                    cur,
+                    "SELECT " + ", ".join(f"`{name}`" for name, _ in preview_columns) +
+                    f" FROM `{view}` ORDER BY caso_numero",
+                )
+                preview = {
+                    "columns": [{"name": name, "label": label} for name, label in preview_columns],
+                    "rows": [[clean_sample(value) for value in row] for row in rows],
+                }
+            except Exception:
+                preview = None
+
+        friendly, purpose, description = view_friendly_name(view)
+        meta = VIEW_META.get(view, {})
+        details.append({
+            "name": view,
+            "friendly": friendly,
+            "purpose": purpose,
+            "description": description,
+            "description_source": "curated" if meta else "inferred",
+            "row_count": row_count,
+            "columns": columns,
+            "indexes": [],
+            "primary_key": [],
+            "foreign_keys": [],
+            "triggers": [],
+            "relationships_out": [],
+            "relationships_in": [],
+            "fk_count": 0,
+            "pk_count": 0,
+            "uk_count": 0,
+            "index_count": 0,
+            "required_count": len([c for c in columns if not c["nullable"]]),
+            "optional_count": len([c for c in columns if c["nullable"]]),
+            "domain": meta.get("domain", "Vistas de consulta"),
+            "sample_ready": any(c["samples"] for c in columns),
+            "definition": definition or "",
+            "is_updatable": updatable or "",
+            "security_type": security or "",
+            "check_option": check_option or "",
+            "definer": definer or "",
+            "base_tables": base_tables,
+            "preview": preview,
+            "query": meta.get("query", f"SELECT * FROM {database}.{view} LIMIT 100;"),
+            "icon": meta.get("icon", "👁️"),
+            "is_view": True,
+            "engine": "VIEW",
+            "collation": None,
+        })
+    return details
+
+
 # ---------------------------------------------------------------------------
 # Carga del esquema
 # ---------------------------------------------------------------------------
@@ -636,8 +927,9 @@ def load(conn, database):
             if tcomment:
                 schema[table]["comment"] = tcomment
 
+    view_details = load_view_details(cur, database, views)
     cur.close()
-    return schema, views, triggers, routines, events
+    return schema, views, view_details, triggers, routines, events
 
 
 # ---------------------------------------------------------------------------
@@ -645,7 +937,7 @@ def load(conn, database):
 # ---------------------------------------------------------------------------
 
 def build(conn, database, source_name, display_name=None):
-    schema, views, triggers, routines, events = load(conn, database)
+    schema, views, view_details, triggers, routines, events = load(conn, database)
     documented = display_name or (database[:-4] if database.endswith("_doc") else database)
 
     # Dominios segun el orden visual del MERE
@@ -743,6 +1035,8 @@ def build(conn, database, source_name, display_name=None):
         "tables_with_relations": sum(1 for t in schema.values() if t["relationships_in"] or t["relationships_out"]),
         "tables_without_relations": sum(1 for t in schema.values() if not t["relationships_in"] and not t["relationships_out"]),
         "views": len(views),
+        "view_columns": sum(len(v["columns"]) for v in view_details),
+        "view_records": sum(v["row_count"] for v in view_details),
         "triggers": sum(len(v) for v in triggers.values()),
         "procedures": sum(1 for typ, _ in routines if typ == "PROCEDURE"),
         "functions": sum(1 for typ, _ in routines if typ == "FUNCTION"),
@@ -848,12 +1142,24 @@ def build(conn, database, source_name, display_name=None):
             "tables": [stats["largest_table"]],
         },
     ]
+    if "vw_casos" in views:
+        observations.insert(0, {
+            "icon": "👁️", "color": "gold", "title": "Vista consolidada de los cinco casos",
+            "text": (
+                "db_test_doc.vw_casos reune en una sola consulta la corrida, el usuario, la orden, "
+                "el pago, los productos, las cuotas, el reclamo, el reenvio, el reembolso, el cupon "
+                "y el envio de los cinco casos de la Practica 04."
+            ),
+            "tables": [],
+            "view": "vw_casos",
+        })
 
     data = {
         "meta": meta,
         "stats": stats,
         "domains": domains,
         "tables": list(schema.values()),
+        "views": view_details,
         "relationships": relationships,
         "observations": observations,
         "types": [
@@ -927,6 +1233,18 @@ def build(conn, database, source_name, display_name=None):
         ],
         "relationships": relationships,
         "cards": observations,
+        "views": [
+            {
+                "name": v["name"],
+                "friendly": v["friendly"],
+                "description": v["description"],
+                "row_count": v["row_count"],
+                "columns": len(v["columns"]),
+                "base_tables": v["base_tables"],
+                "definition": v["definition"],
+            }
+            for v in view_details
+        ],
     }
 
     return data, model, schema

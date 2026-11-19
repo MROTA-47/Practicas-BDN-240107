@@ -9,9 +9,12 @@
   var META = DATA.meta;
   var STATS = DATA.stats;
   var TABLES = DATA.tables.slice();
+  var VIEWS = (DATA.views || []).slice();
   var RELS = DATA.relationships.slice();
   var BY_NAME = {};
+  var VIEW_BY_NAME = {};
   TABLES.forEach(function (t) { BY_NAME[t.name] = t; });
+  VIEWS.forEach(function (v) { VIEW_BY_NAME[v.name] = v; });
 
   var TYPE_COLORS = {
     text: "#5b9dff",
@@ -78,6 +81,7 @@
     return '<span class="source-tag inferred" title="Deducido de nombres, tipos, llaves y ejemplos">~ Interpretacion</span>';
   }
   function domainColor(name) {
+    if (String(name || "").indexOf("Vistas") === 0) return "#e6b450";
     var d = DATA.domains.find(function (x) { return x.name === name; });
     return d ? d.color : "#5b9dff";
   }
@@ -168,6 +172,7 @@
     setText("#sidebarDate", "Generado: " + META.generated_at.replace("T", " "));
     setText("#topbarBadgeText", STATS.tables + " tablas · " + fmt(STATS.records) + " registros");
     setText("#navTables", STATS.tables);
+    setText("#navViews", STATS.views);
     setText("#navRelations", STATS.relationships);
 
     var lead = $("#heroLead");
@@ -206,6 +211,7 @@
       ["📋", fmt(STATS.columns), "Columnas", fmt(STATS.required_columns) + " obligatorias"],
       ["🔑", fmt(STATS.primary_keys), "Llaves primarias", fmt(STATS.unique_keys) + " llaves unicas"],
       ["🆔", fmt(STATS.primary_key_columns), "Columnas PK", "Identifican cada fila"],
+      ["👁️", fmt(STATS.views), "Vistas", fmt(STATS.view_columns || 0) + " columnas calculadas"],
       ["⚡", fmt(STATS.triggers), "Triggers", fmt(STATS.views) + " vistas · " + fmt(STATS.events) + " eventos"],
       ["🧩", fmt(STATS.junction_tables), "Tablas puente", "Resuelven relaciones N:M"]
     ];
@@ -297,6 +303,9 @@
       var chips = o.tables.map(function (t) {
         return '<button class="filter-chip" type="button" data-open-table="' + esc(t) + '">' + esc(t) + "</button>";
       }).join("");
+      if (o.view) {
+        chips += '<button class="filter-chip" type="button" data-open-view-object="' + esc(o.view) + '">Abrir ' + esc(o.view) + "</button>";
+      }
       return '<div class="panel panel-pad" style="border-left:3px solid ' + color + '">' +
         '<div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:18px" aria-hidden="true">' + esc(o.icon) + "</span>" +
         '<div><h3 style="margin:0 0 5px;font-size:13.5px">' + esc(o.title) + "</h3>" +
@@ -305,6 +314,9 @@
     }).join("");
     $$("#observations [data-open-table]").forEach(function (b) {
       b.addEventListener("click", function () { openDrawer(b.dataset.openTable); });
+    });
+    $$("#observations [data-open-view-object]").forEach(function (b) {
+      b.addEventListener("click", function () { openDrawer(b.dataset.openViewObject); });
     });
   }
 
@@ -325,6 +337,7 @@
       ["Matricula", META.student_id],
       ["Tablas base", fmt(STATS.tables)],
       ["Vistas", fmt(STATS.views)],
+      ["Columnas de vistas", fmt(STATS.view_columns || 0)],
       ["Triggers", fmt(STATS.triggers)],
       ["Procedimientos", fmt(STATS.procedures)],
       ["Funciones", fmt(STATS.functions)],
@@ -344,12 +357,67 @@
   function renderOverview() {
     renderMeta();
     renderKpis();
+    renderViewSpotlight();
     renderLegend();
     renderDomains();
     renderTopTables();
     renderTypes();
     renderObservations();
     renderSummary();
+  }
+
+  /* ----------------------------------------------------------------- vistas */
+  function viewCard(v) {
+    var base = (v.base_tables || []).slice(0, 3).map(function (b) { return "<code>" + esc(b) + "</code>"; }).join(" ");
+    return '<article class="table-card view-card" role="button" tabindex="0" data-view-object="' + esc(v.name) + '" ' +
+      'style="--domain-color:' + esc(domainColor(v.domain)) + '" aria-label="Abrir vista ' + esc(v.name) + '">' +
+      '<div class="tc-top"><div style="min-width:0"><h3 class="tc-name">' + esc(v.name) + '</h3><p class="tc-friendly">' +
+      esc(v.friendly) + '</p></div><span class="badge domain" title="Tipo de objeto">Vista</span></div>' +
+      '<p class="tc-desc">' + esc(v.description || v.purpose) + "</p>" +
+      '<div class="tc-badges">' + badge(v.is_updatable === "YES" ? "Actualizable" : "Solo lectura", "", "👁️") +
+      badge(v.row_count + (v.row_count === 1 ? " fila" : " filas"), "", "📄") +
+      badge(v.columns.length + " columnas", "", "📋") + "</div>" +
+      (base ? '<p class="tiny muted" style="margin:7px 0 0">Lee de: ' + base + "</p>" : "") +
+      '<div class="tc-foot"><span class="tc-rows">' + fmt(v.row_count) + ' <span>registros</span> · ' +
+      v.columns.length + ' <span>columnas</span></span><span class="tc-open">Abrir vista →</span></div></article>';
+  }
+
+  function bindViewCards(root) {
+    $$(root + " [data-view-object]").forEach(function (card) {
+      var open = function () { openDrawer(card.dataset.viewObject); };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
+      });
+    });
+  }
+
+  function renderViews() {
+    var grid = $("#viewGrid");
+    if (!grid) return;
+    grid.innerHTML = VIEWS.map(viewCard).join("");
+    bindViewCards("#viewGrid");
+  }
+
+  function renderViewSpotlight() {
+    var host = $("#viewSpotlight");
+    if (!host) return;
+    var v = VIEW_BY_NAME["vw_casos"];
+    if (!v) { host.innerHTML = ""; return; }
+    host.innerHTML = '<div class="view-spotlight panel panel-pad">' +
+      '<div class="vs-icon" aria-hidden="true">' + esc(v.icon || "👁️") + "</div>" +
+      '<div class="vs-copy"><div class="flex wrap gap-6" style="margin-bottom:6px">' +
+      badge("Vista P04", "domain", "") + badge(v.row_count + " filas", "", "📄") +
+      badge(v.columns.length + " columnas", "", "📋") + "</div>" +
+      "<h3>" + esc(v.name) + " · " + esc(v.friendly) + "</h3>" +
+      "<p>" + esc(v.description) + "</p>" +
+      '<div class="chip-list"><code>' + esc(v.query) + "</code></div></div>" +
+      '<div class="vs-actions"><button class="filter-chip primary" type="button" data-open-view-object="' +
+      esc(v.name) + '">Abrir ficha</button>' +
+      '<button class="filter-chip" type="button" id="copyViewQuery">Copiar consulta</button></div></div>';
+    bindViewCards("#viewSpotlight");
+    var copy = $("#copyViewQuery");
+    if (copy) copy.addEventListener("click", function () { copyText(v.query); });
   }
 
   /* ---------------------------------------------------------------- tablas */
@@ -439,7 +507,7 @@
 
   /* ------------------------------------------------------------ ficha tabla */
   function openDrawer(name, focusColumn) {
-    var t = BY_NAME[name];
+    var t = BY_NAME[name] || VIEW_BY_NAME[name];
     if (!t) return;
     state.drawerTable = t;
     state.drawerColumn = focusColumn || null;
@@ -459,7 +527,16 @@
     $("#drawerKicker").innerHTML = '<span class="badge domain" style="background:' + esc(domainColor(t.domain)) +
       '22;color:' + esc(domainColor(t.domain)) + '">' + esc(t.domain) + "</span>" + sourceTag(t.description_source);
 
-    var stats = [
+    var stats = t.is_view ? [
+      ["Registros", fmt(t.row_count)],
+      ["Columnas", t.columns.length],
+      ["Tipo", "Vista"],
+      ["Actualizable", t.is_updatable === "YES" ? "Si" : "No"],
+      ["Tablas base", (t.base_tables || []).length],
+      ["Seguridad", t.security_type || "?"],
+      ["Obligatorias", t.required_count],
+      ["Opcionales", t.optional_count]
+    ] : [
       ["Registros", fmt(t.row_count)],
       ["Columnas", t.columns.length],
       ["Obligatorias", t.required_count],
@@ -475,6 +552,7 @@
 
     $("#drawerRelations").innerHTML = renderDrawerRelations(t);
     $("#drawerTechnical").innerHTML = renderTechnical(t);
+    $("#drawerPreview").innerHTML = renderViewPreview(t);
     bindDrawerRelations();
 
     selectDrawerTab("columns");
@@ -622,6 +700,13 @@
   }
 
   function renderDrawerRelations(t) {
+    if (t.is_view) {
+      var bases = (t.base_tables || []).map(function (b) { return "<code>" + esc(b) + "</code>"; }).join("") ||
+        '<span class="small muted">La definicion no expone tablas base en Information Schema.</span>';
+      return '<div class="view-note"><span class="big">👁️</span><div><b>Una vista no guarda filas ni llaves propias.</b>' +
+        "<p>Su contenido se calcula al consultarla. Estas son las tablas o vistas que alimentan su definicion:</p>" +
+        '<div class="chip-list">' + bases + "</div></div></div>";
+    }
     var out = t.relationships_out.map(function (r) { return relationCard(r, false); }).join("");
     var inn = t.relationships_in.map(function (r) { return relationCard(r, false); }).join("");
     if (!out && !inn) return '<div class="empty"><span class="big">🔗</span><b>Esta tabla no tiene relaciones</b><br>No se encontraron llaves foraneas de entrada ni de salida.</div>';
@@ -629,6 +714,22 @@
       '<p class="small muted" style="margin:3px 0 10px">La tabla guarda la llave foranea y apunta a otra tabla.</p>' + out : "") +
       (inn ? '<h3 class="' + (out ? "mt-20" : "mt-0") + '" style="font-size:13px">Relaciones que llegan a ' + esc(t.name) + " (" + t.relationships_in.length + ")</h3>" +
         '<p class="small muted" style="margin:3px 0 10px">Otras tablas guardan el identificador de esta tabla.</p>' + inn : "");
+  }
+
+  function renderViewPreview(t) {
+    if (!t.is_view || !t.preview || !t.preview.rows || !t.preview.rows.length) return "";
+    var cols = t.preview.columns;
+    return '<div class="view-preview-block"><div class="section-head" style="margin:0 0 10px"><div>' +
+      '<h3 style="margin:0;font-size:13px">Vista previa real · ' + t.preview.rows.length + ' filas</h3>' +
+      '<p class="small muted" style="margin:2px 0 0">Datos devueltos por <code>' + esc(t.name) +
+      "</code> al generar este diccionario. La tabla completa tiene " + t.columns.length + " columnas.</p></div></div>" +
+      '<div class="view-preview-wrap"><table class="view-preview"><thead><tr>' +
+      cols.map(function (c) { return "<th>" + esc(c.label) + '<small>' + esc(c.name) + "</small></th>"; }).join("") +
+      "</tr></thead><tbody>" + t.preview.rows.map(function (row) {
+        return "<tr>" + row.map(function (value) {
+          return "<td>" + (value === null || value === undefined ? '<span class="faint">—</span>' : esc(value)) + "</td>";
+        }).join("") + "</tr>";
+      }).join("") + "</tbody></table></div></div>";
   }
 
   function bindDrawerRelations() {
@@ -645,6 +746,26 @@
   }
 
   function renderTechnical(t) {
+    if (t.is_view) {
+      var bases = (t.base_tables || []).map(function (b) { return "<code>" + esc(b) + "</code>"; }).join("") ||
+        '<span class="small muted">No disponible.</span>';
+      var check = t.check_option && t.check_option !== "NONE"
+        ? '<div class="detail-block"><h5>Check option</h5><p>' + esc(t.check_option) + "</p></div>" : "";
+      return '<div class="grid grid-2">' +
+        '<div class="detail-block"><h5>Tipo de objeto</h5><p>Vista de consulta · solo lectura</p></div>' +
+        '<div class="detail-block"><h5>Actualizable</h5><p>' + esc(t.is_updatable === "YES" ? "Si" : "No") + "</p></div>" +
+        '<div class="detail-block"><h5>Seguridad</h5><p>' + esc(t.security_type || "?") + "</p></div>" +
+        '<div class="detail-block"><h5>Definer</h5><p><code>' + esc(t.definer || "?") + "</code></p></div>" +
+        '<div class="detail-block"><h5>Tablas o vistas base</h5><div class="chip-list">' + bases + "</div></div>" +
+        '<div class="detail-block"><h5>Conteo real</h5><p>' + fmt(t.row_count) +
+        " registros leidos con COUNT(*) al generar este diccionario.</p></div>" + check + "</div>" +
+        '<div class="section-head" style="margin:22px 0 10px"><div><h3 style="margin:0;font-size:13px">Definicion SQL</h3>' +
+        '<p class="small muted" style="margin:2px 0 0">Consulta que MySQL conserva para esta vista.</p></div></div>' +
+        '<pre class="view-sql">' + esc(t.definition || "Sin definicion disponible.") + "</pre>" +
+        '<div class="section-head" style="margin:22px 0 10px"><div><h3 style="margin:0;font-size:13px">Consulta de ejemplo</h3>' +
+        '<p class="small muted" style="margin:2px 0 0">Forma recomendada de leer la vista desde db_test_doc.</p></div></div>' +
+        '<pre class="view-sql">' + esc(t.query || "") + "</pre>";
+    }
     var idx = t.indexes.map(function (i) {
       return '<div class="col-row" style="padding:10px 12px"><div class="flex between wrap gap-6">' +
         '<code>' + esc(i.name) + "</code>" + (i.unique ? badge("UNIQUE", "uk", "🔎") : badge("INDEX", "", "⚡")) + "</div>" +
@@ -1233,6 +1354,23 @@
         });
       });
     });
+    VIEWS.forEach(function (v) {
+      paletteIndex.push({
+        group: "Vistas", icon: v.icon || "👁️", title: v.name,
+        sub: v.friendly + " · " + fmt(v.row_count) + " filas · " + v.columns.length + " columnas",
+        badgeText: "Vista",
+        hay: norm(v.name + " " + v.friendly + " " + v.description + " " + (v.base_tables || []).join(" ")),
+        action: function () { closePalette(); openDrawer(v.name); }
+      });
+      v.columns.forEach(function (c) {
+        paletteIndex.push({
+          group: "Columnas", icon: typeInfo(c.category).emoji, title: v.name + "." + c.name,
+          sub: c.description || "", badgeText: c.type,
+          hay: norm(v.name + " " + c.name + " " + c.type + " " + (c.description || "") + " " + (c.category_label || "")),
+          action: function () { closePalette(); openDrawer(v.name, c.name); }
+        });
+      });
+    });
     RELS.forEach(function (r) {
       paletteIndex.push({
         group: "Relaciones", icon: "🔗", title: r.from + "." + r.from_column + " → " + r.to,
@@ -1271,13 +1409,15 @@
     var q = norm(query);
     if (!q) {
       var featured = [];
-      TABLES.slice(0, 6).forEach(function (t) {
+      var casesView = paletteIndex.find(function (x) { return x.group === "Vistas" && x.title === "vw_casos"; });
+      if (casesView) featured.push(casesView);
+      TABLES.slice(0, 5).forEach(function (t) {
         featured.push(paletteIndex.find(function (x) { return x.group === "Tablas" && x.title === t.name; }));
       });
       return featured.filter(Boolean);
     }
     var terms = q.split(/\s+/).filter(Boolean);
-    var order = { "Tablas": 0, "Columnas": 1, "Relaciones": 2, "Glosario": 3 };
+    var order = { "Vistas": 0, "Tablas": 1, "Columnas": 2, "Relaciones": 3, "Glosario": 4 };
     return paletteIndex.filter(function (item) {
       return terms.every(function (term) { return item.hay.indexOf(term) !== -1; });
     }).sort(function (a, b) {
@@ -1379,6 +1519,7 @@
       btn.addEventListener("click", function () { showView(btn.dataset.openView); });
     });
     $("#domainsToTables").addEventListener("click", function () { showView("tables"); });
+    $("#viewsToCases").addEventListener("click", function () { openDrawer("vw_casos"); });
     $("#relationsToDiagram").addEventListener("click", function () { showView("diagram"); });
     $("#diagramToTables").addEventListener("click", function () { showView("tables"); });
     $("#printBtn").addEventListener("click", function () { window.print(); });
@@ -1551,6 +1692,7 @@
     renderOverview();
     renderTableFilters();
     renderTables();
+    renderViews();
     renderRelFilters();
     renderRelations();
     renderGlossary();

@@ -12,7 +12,8 @@ La Práctica 04 ejecuta **cinco casos completos de compra** sobre una copia de l
 Práctica 03. Las conexiones se hacen con las cuentas de aplicación **`AppWeb`** y **`AppMobile`**;
 los usuarios nuevos comienzan con el rol de negocio **`user_not_registered`** y solo se activa
 **`buyer`** cuando el pago es autorizado. La extensión P04 es **aditiva** y vive únicamente en
-`db_test_p04`; el diccionario publicado y los respaldos de la Práctica 03 no se modificaron.
+`db_test_p04`; el diccionario de P03 conserva sus 25 tablas y solo se le añadió la vista de
+consulta `db_test_doc.vw_casos`; los respaldos no se modificaron.
 
 | Resultado global | Valor |
 |---|---:|
@@ -144,10 +145,12 @@ agrega **10 tablas de apoyo**, **dos vistas** y 22 llaves foráneas, sin reempla
 El detalle de relaciones, reglas y diagrama Mermaid está en
 [`docs/MODELO_P04.md`](docs/MODELO_P04.md).
 
-> **Nota de alcance:** el diccionario publicado corresponde al snapshot verificado de la
-> Práctica 03 (`db_test_doc`, 101,718 registros). La Práctica 04 no republica ni altera ese
-> snapshot; la extensión P04 se mantiene aislada en `db_test_p04`. La vista de consulta
-> `db_test_doc.vw_casos` es de solo lectura y no modifica tablas ni datos de la base principal.
+> **Nota de alcance:** el diccionario publicado conserva las 25 tablas del snapshot verificado
+> de la Práctica 03 y ahora incluye la vista de solo lectura `db_test_doc.vw_casos`. Al
+> regenerarlo, la copia viva reporta 101,730 registros y 51,119 auditorías porque el
+> `event_scheduler` de P03 agregó 12 registros después del snapshot de 101,718/51,107; no se
+> modificó ninguna tabla ni dato de P03. Las tablas de apoyo de P04 siguen aisladas en
+> `db_test_p04` y no se publican en el gist.
 
 ---
 

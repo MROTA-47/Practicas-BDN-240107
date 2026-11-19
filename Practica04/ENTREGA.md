@@ -24,7 +24,7 @@
 | 8 | Conexiones con `AppWeb` y `AppMobile` | ✅ | Evidencia `07`: ambas cuentas y 170 logs de auditoría |
 | 9 | Métodos de pago simulados de 16 dígitos vinculados a su tabla dependiente | ✅ | `tb_payment_methods` y `tb_payments.payment_method_ID` |
 | 10 | Direcciones de casa, destino alterno, “Casa Papas” y punto de recolección | ✅ | Direcciones `1876`–`1880`, etiquetas en `tb_addresses.label` |
-| 11 | Extensión aditiva, sin alterar el diccionario publicado de P03 | ✅ | `scripts/00_extension_p04.sql`; gist de P03 intacto |
+| 11 | Extensión aditiva, sin alterar las tablas ni los datos publicados de P03 | ✅ | `scripts/00_extension_p04.sql`; gist regenerado solo con la vista `vw_casos` |
 | 12 | Documentación, consultas, scripts reproducibles y evidencias reales | ✅ | `README.md`, `docs/MODELO_P04.md`, `queries/`, `tools/`, evidencias `00`–`09` |
 | 13 | Vista consolidada de los cinco casos en una sola consulta | ✅ | `scripts/10_vista_casos.sql`; vista `db_test_doc.vw_casos`; evidencia `09` |
 
@@ -132,9 +132,9 @@ scripts también pueden ejecutarse por separado en el orden numérico.
 
 ## 6. Decisiones y notas de revisión
 
-1. **Aislamiento:** P04 trabaja en `db_test_p04`; `db_test_doc` y el snapshot publicado del
-   diccionario de P03 no se modifican. La vista de consulta `db_test_doc.vw_casos` es de solo
-   lectura y lee los cinco casos desde `db_test_p04`.
+1. **Aislamiento:** P04 trabaja en `db_test_p04`; las tablas y los datos de `db_test_doc` no se
+   modifican. Solo se añade la vista de consulta `db_test_doc.vw_casos`, de solo lectura, que
+   lee los cinco casos desde `db_test_p04`.
 2. **Extensión aditiva:** se conservaron las 25 tablas base. Las 10 tablas de apoyo cubren
    mensualidades, reclamos, reenvíos, eventos, ajustes, reembolsos, canjes, métodos de pago y
    bitácora; no se inventaron tablas del núcleo de negocio.

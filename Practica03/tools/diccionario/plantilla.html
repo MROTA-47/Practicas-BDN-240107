@@ -35,6 +35,11 @@
           <span>Tablas y columnas</span>
           <span class="nav-count" id="navTables">0</span>
         </button>
+        <button class="nav-btn" data-view="views" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          <span>Vistas y consultas</span>
+          <span class="nav-count" id="navViews">0</span>
+        </button>
         <button class="nav-btn" data-view="relations" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7M15 6h4a1 1 0 0 1 1 1v4M9 18H5a1 1 0 0 1-1-1v-4"/></svg>
           <span>Relaciones</span>
@@ -92,6 +97,7 @@
         </div>
 
         <div class="kpi-grid" id="overviewKpis" aria-label="Indicadores de la base de datos"></div>
+        <div id="viewSpotlight"></div>
 
         <div class="section-head">
           <div>
@@ -189,6 +195,20 @@
         <p class="result-line"><span id="tableResultLine"></span><span class="faint" id="tableResultHint">Haz clic en una tarjeta para abrir su diccionario completo.</span></p>
         <div class="table-grid" id="tableGrid"></div>
         <div class="empty hidden" id="tableEmpty"><span class="big">🔎</span><b>No hay tablas que coincidan</b><br>Prueba con otra palabra o quita algunos filtros.</div>
+      </section>
+
+      <!-- ============================================================= VISTAS -->
+      <section class="view" id="view-views" data-view="views" aria-labelledby="viewsTitle">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2 id="viewsTitle">Vistas y consultas guardadas</h2>
+            <p>Las vistas no almacenan filas propias: son consultas que la base ejecuta cuando se leen. Aqui se documenta su definicion, sus columnas y las tablas que alimentan.</p>
+          </div>
+          <div class="head-actions">
+            <button class="filter-chip" id="viewsToCases" type="button">Abrir vw_casos</button>
+          </div>
+        </div>
+        <div class="grid grid-2" id="viewGrid"></div>
       </section>
 
       <!-- ========================================================= RELACIONES -->
@@ -318,6 +338,7 @@
   </div>
   <div class="drawer-body">
     <div class="drawer-pane active" id="pane-columns" role="tabpanel">
+      <div id="drawerPreview"></div>
       <div class="drawer-note"><span class="ic">💡</span><div><b>Como leer las columnas:</b> el nombre y el tipo son los originales de la base. La descripcion es una explicacion de negocio. Haz clic en una fila para ver restricciones, valores por omision, valores de ejemplo y llaves.</div></div>
       <div class="col-toolbar">
         <label class="search-field" for="columnSearch" style="max-width:360px">
