@@ -4,6 +4,7 @@
 # ============================================================================
 # Crea db_test_p04 como copia de db_test_doc y aplica:
 #   * extension P04 (tablas de apoyo, etiqueta de direccion, metodos de pago)
+#   * vista consolidada vw_casos para revisar los cinco escenarios
 #   * procedimientos de reserva/inventario/roles
 #   * usuarios de conexion AppWeb y AppMobile
 #
@@ -59,35 +60,39 @@ function Invoke-P04Script {
   }
 }
 
-Write-Host "[1/6] Respaldando $SourceDatabase..."
+Write-Host "[1/7] Respaldando $SourceDatabase..."
 & $mysqldump -h $Server -P $Port -u $RootUser --default-character-set=utf8mb4 `
   --routines --triggers --events --single-transaction --no-create-db `
+  "--ignore-table=$SourceDatabase.vw_casos" `
   "--result-file=$dumpFile" $SourceDatabase
 if ($LASTEXITCODE -ne 0) {
   throw "Fallo mysqldump (codigo $LASTEXITCODE)"
 }
 
-Write-Host "[2/6] Recreando $TargetDatabase..."
+Write-Host "[2/7] Recreando $TargetDatabase..."
 & $mysql -h $Server -P $Port -u $RootUser --default-character-set=utf8mb4 `
   -e "DROP DATABASE IF EXISTS $TargetDatabase; CREATE DATABASE $TargetDatabase CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"
 if ($LASTEXITCODE -ne 0) {
   throw "No se pudo recrear $TargetDatabase (codigo $LASTEXITCODE)"
 }
 
-Write-Host "[3/6] Restaurando datos..."
+Write-Host "[3/7] Restaurando datos..."
 & $mysql -h $Server -P $Port -u $RootUser --default-character-set=utf8mb4 `
   $TargetDatabase -e "source $dumpFile"
 if ($LASTEXITCODE -ne 0) {
   throw "Fallo la restauracion (codigo $LASTEXITCODE)"
 }
 
-Write-Host "[4/6] Aplicando extension P04..."
+Write-Host "[4/7] Aplicando extension P04..."
 Invoke-P04Script -ScriptPath (Join-Path $p04Root 'scripts\00_extension_p04.sql') -Database $TargetDatabase
 
-Write-Host "[5/6] Creando procedimientos P04..."
+Write-Host "[5/7] Creando vista consolidada vw_casos..."
+Invoke-P04Script -ScriptPath (Join-Path $p04Root 'scripts\10_vista_casos.sql') -Database $TargetDatabase
+
+Write-Host "[6/7] Creando procedimientos P04..."
 Invoke-P04Script -ScriptPath (Join-Path $p04Root 'scripts\02_procedimientos_p04.sql') -Database $TargetDatabase
 
-Write-Host "[6/6] Creando usuarios de conexion y privilegios..."
+Write-Host "[7/7] Creando usuarios de conexion y privilegios..."
 Invoke-P04Script -ScriptPath (Join-Path $p04Root 'scripts\01_usuarios_app_p04.sql') -Database $TargetDatabase
 
 Remove-Item -LiteralPath $dumpFile -Force -ErrorAction SilentlyContinue

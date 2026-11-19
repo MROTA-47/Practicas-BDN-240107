@@ -19,7 +19,8 @@ los usuarios nuevos comienzan con el rol de negocio **`user_not_registered`** y 
 | Casos ejecutados | **5 / 5** |
 | Pruebas de aceptación | **17 / 17 PASS** |
 | Tablas base en `db_test_p04` | **35** = 25 de P03 + 10 de apoyo P04 |
-| Vistas | **26** = 25 de P03 + 1 de P04 |
+| Vistas en `db_test_p04` | **27** = 25 de P03 + 2 de P04 (`vw_p04_ultimas_corridas`, `vw_casos`) |
+| Vista consolidada en `db_test_doc` | **1** (`vw_casos`, 5 filas) |
 | Llaves foráneas | **54** = 32 de P03 + 22 de P04 |
 | Usuarios | **7,509** |
 | Productos | **7,000** (6,450 activos) |
@@ -42,8 +43,9 @@ los usuarios nuevos comienzan con el rol de negocio **`user_not_registered`** y 
 | 8 | Cuentas `AppWeb` / `AppMobile`, rol técnico y privilegios | `scripts/01_usuarios_app_p04.sql` · evidencia `07` |
 | 9 | Verificación PASS/FAIL de los cinco casos | `scripts/08_verificacion_p04.sql` · evidencia `06` |
 | 10 | Consultas de negocio y trazabilidad | `queries/consultas_negocio_p04.sql` · evidencia `08` |
-| 11 | Preparación y ejecución reproducibles | `tools/preparar_p04.ps1`, `tools/ejecutar_p04.ps1` |
-| 12 | Documentación y checklist de entrega | `README.md`, `docs/MODELO_P04.md`, `ENTREGA.md` |
+| 11 | Vista consolidada de los cinco casos | `scripts/10_vista_casos.sql` · vista `db_test_doc.vw_casos` · evidencia `09` |
+| 12 | Preparación y ejecución reproducibles | `tools/preparar_p04.ps1`, `tools/ejecutar_p04.ps1` |
+| 13 | Documentación y checklist de entrega | `README.md`, `docs/MODELO_P04.md`, `ENTREGA.md` |
 
 Checklist detallado: [`ENTREGA.md`](ENTREGA.md). Modelo P04: [`docs/MODELO_P04.md`](docs/MODELO_P04.md).
 
@@ -121,7 +123,7 @@ Corrida documentada: `P04-C5-202611181454174ac4`.
 ## 3. Modelo y extensión P04
 
 La base conserva las **25 tablas** de la Práctica 03 y sus 32 llaves foráneas. La extensión
-agrega **10 tablas de apoyo**, una vista y 22 llaves foráneas, sin reemplazar el modelo base:
+agrega **10 tablas de apoyo**, **dos vistas** y 22 llaves foráneas, sin reemplazar el modelo base:
 
 | Tabla / columna nueva | Propósito |
 |---|---|
@@ -137,13 +139,15 @@ agrega **10 tablas de apoyo**, una vista y 22 llaves foráneas, sin reemplazar e
 | `tb_refunds` | Reembolso y su vínculo con pago/ajuste. |
 | `tb_coupon_redemptions` | Canje y reversión del cupón del caso 5. |
 | `tb_p04_runs` / `vw_p04_ultimas_corridas` | Bitácora y última corrida de cada caso. |
+| `vw_casos` | Vista consolidada: una fila por caso con orden, usuario, dirección, pago, productos, cuotas, reclamo, reenvío, reembolso, ajustes, cupón, envío, eventos e inventario. Se publica en `db_test_doc.vw_casos` y su definición base vive en `db_test_p04.vw_casos`. |
 
 El detalle de relaciones, reglas y diagrama Mermaid está en
 [`docs/MODELO_P04.md`](docs/MODELO_P04.md).
 
 > **Nota de alcance:** el diccionario publicado corresponde al snapshot verificado de la
 > Práctica 03 (`db_test_doc`, 101,718 registros). La Práctica 04 no republica ni altera ese
-> snapshot; la extensión P04 se mantiene aislada en `db_test_p04`.
+> snapshot; la extensión P04 se mantiene aislada en `db_test_p04`. La vista de consulta
+> `db_test_doc.vw_casos` es de solo lectura y no modifica tablas ni datos de la base principal.
 
 ---
 
@@ -169,7 +173,7 @@ procedimiento `sp_p04_activar_buyer` lo activa como predeterminado y desactiva
 ```text
 Practica04/
 ├── scripts/
-│   ├── 00_extension_p04.sql              # 10 tablas, vista, label y vínculo de pago
+│   ├── 00_extension_p04.sql              # 10 tablas, vista de corridas, label y vínculo de pago
 │   ├── 01_usuarios_app_p04.sql           # AppWeb, AppMobile, app_ecommerce y grants
 │   ├── 02_procedimientos_p04.sql         # reserva, inventario, liberación y buyer
 │   ├── 03_caso_1_compra_exitosa.sql
@@ -178,15 +182,16 @@ Practica04/
 │   ├── 06_caso_4_punto_recoleccion.sql
 │   ├── 07_caso_5_sin_inventario.sql
 │   ├── 08_verificacion_p04.sql           # 17 pruebas PASS/FAIL y detalles
-│   └── 09_conexiones_privilegios.sql     # cuentas, grants, roles y auditoría
+│   ├── 09_conexiones_privilegios.sql     # cuentas, grants, roles y auditoría
+│   └── 10_vista_casos.sql                # vista consolidada vw_casos
 ├── queries/
-│   └── consultas_negocio_p04.sql         # 11 consultas de consulta y trazabilidad
+│   └── consultas_negocio_p04.sql         # 12 consultas de consulta y trazabilidad
 ├── tools/
 │   ├── preparar_p04.ps1                  # clona db_test_doc y aplica P04
 │   └── ejecutar_p04.ps1                  # ejecuta casos y genera evidencias
 ├── docs/
 │   ├── MODELO_P04.md                     # modelo, relaciones y diagrama
-│   └── evidencias/                       # salidas reales 00–08
+│   └── evidencias/                       # salidas reales 00–09
 ├── README.md
 └── ENTREGA.md
 ```
@@ -233,13 +238,16 @@ La evidencia `06` ejecuta 17 pruebas y no reporta ningún `FAIL`:
   sin envío y sin `buyer`.
 - Ambas conexiones (`AppWeb` y `AppMobile`) aparecen en `tb_p04_runs` y en `tb_logs`
   (170 registros de auditoría).
+- La vista `db_test_doc.vw_casos` devuelve **5 filas**, una por caso, con el detalle
+  consolidado de orden, pago, productos, cuotas, reclamo, reenvío, reembolso, cupón y envío.
 - Los productos usados no tienen stock/reserva negativo; no hay pagos, transacciones, envíos,
   reclamos, reenvíos ni reembolsos huérfanos.
 
-Conteos finales: **35 tablas base**, **26 vistas**, **54 FK**, **7,509 usuarios**,
+Conteos finales: **35 tablas base**, **27 vistas en `db_test_p04`**, **54 FK**, **7,509 usuarios**,
 **7,000 productos**, **405 órdenes**, **245 pagos**, **250 transacciones**, **9 mensualidades**,
 **5 métodos de pago**, **155 envíos**, **8 eventos logísticos**, **1 reclamo**, **1 reenvío**,
-**1 reembolso**, **2 ajustes**, **1 canje de cupón** y **5 corridas P04**.
+**1 reembolso**, **2 ajustes**, **1 canje de cupón** y **5 corridas P04**. La vista
+`db_test_doc.vw_casos` queda disponible en la base principal para revisar los cinco casos.
 
 > La base disponible contiene **7,508 usuarios** y **7,000 productos**, no 10,000. Se usaron
 > los datos reales de `db_test_doc`; no se inventaron usuarios ni productos para “cuadrar” la
@@ -259,7 +267,8 @@ Conteos finales: **35 tablas base**, **26 vistas**, **54 FK**, **7,509 usuarios*
 | `05_caso_5_sin_inventario.txt` | Stock insuficiente, cancelación y cupón reasignado. |
 | `06_verificacion_general.txt` | Resumen, 17 pruebas PASS/FAIL y detalles. |
 | `07_conexiones_privilegios.txt` | Cuentas, grants, rol `app_ecommerce` y auditoría. |
-| `08_consultas_negocio.txt` | 11 consultas de negocio y trazabilidad. |
+| `08_consultas_negocio.txt` | 12 consultas de negocio y trazabilidad. |
+| `09_vista_casos.txt` | Vista `db_test_doc.vw_casos` y detalle consolidado de los cinco casos. |
 
 ---
 

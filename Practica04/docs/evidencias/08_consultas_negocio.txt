@@ -149,5 +149,19 @@
 +-------------+--------+-----------------+----------+----------+
 | tablas_base | vistas | llaves_foraneas | corridas | logs_app |
 +-------------+--------+-----------------+----------+----------+
-|          35 |     26 |              54 |        5 |      170 |
+|          35 |     27 |              54 |        5 |      170 |
 +-------------+--------+-----------------+----------+----------+
++--------------------------------------------------------+
+| consulta                                               |
++--------------------------------------------------------+
+| 12. VISTA CONSOLIDADA DE LOS CINCO CASOS (db_test_doc) |
++--------------------------------------------------------+
++-------------+--------------------------------------------+---------------------------+--------------+-------------+-----------------+------------------+------------------+------------------+-------------------+----------------+----------------+-----------------+--------------------+--------------+---------------------------------------------------------------------------------+
+| caso_numero | caso                                       | orden_numero              | orden_estado | pago_estado | usuario         | productos_lineas | productos_piezas | cuotas_aprobadas | cuotas_rechazadas | reclamo_estado | reenvio_estado | reembolso_monto | cupon_canje_estado | envio_estado | resumen_caso                                                                    |
++-------------+--------------------------------------------+---------------------------+--------------+-------------+-----------------+------------------+------------------+------------------+-------------------+----------------+----------------+-----------------+--------------------+--------------+---------------------------------------------------------------------------------+
+|           1 | Caso 1 - Compra exitosa con debito         | P04-C1-202611181454174ac4 | Entregada    | Aprobado    | p04c11454174ac4 |                5 |                9 |                1 |                 0 | NULL           | NULL           |            NULL | NULL               | Entregado    | Compra exitosa con tarjeta de debito; pago aprobado y entrega                   |
+|           2 | Caso 2 - Credito 6 MSI, reclamo y reenvio  | P04-C2-202611181454174ac4 | Entregada    | Aprobado    | sim000009       |               10 |               30 |                5 |                 1 | Resuelta       | Entregado      |            NULL | NULL               | Entregado    | Credito a 6 MSI; 5 cuotas aprobadas y 1 rechazada por limite; reclamo y reenvio |
+|           3 | Caso 3 - Cancelacion parcial y reembolso   | P04-C3-202611181454174ac4 | Entregada    | Aprobado    | sim000010       |                2 |               15 |                1 |                 0 | NULL           | NULL           |        23115.51 | NULL               | Entregado    | Cancelacion parcial; ajuste, reembolso y entrega del saldo                      |
+|           4 | Caso 4 - SPEI y recoleccion en punto       | P04-C4-202611181454174ac4 | Entregada    | Aprobado    | sim000011       |                3 |                6 |                1 |                 0 | NULL           | NULL           |            NULL | NULL               | Entregado    | Pago SPEI; intento de entrega fallido y recoleccion en punto                    |
+|           5 | Caso 5 - Sin inventario y cupon reasignado | P04-C5-202611181454174ac4 | Cancelada    | Rechazado   | sim000012       |                1 |                5 |             NULL |              NULL | NULL           | NULL           |            NULL | Reversado          | NULL         | Orden cancelada por falta de inventario; cupon reasignado                       |
++-------------+--------------------------------------------+---------------------------+--------------+-------------+-----------------+------------------+------------------+------------------+-------------------+----------------+----------------+-----------------+--------------------+--------------+---------------------------------------------------------------------------------+

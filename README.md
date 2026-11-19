@@ -26,7 +26,7 @@ reembolsos:
 | Casos ejecutados | 5 / 5 |
 | Pruebas de aceptación | 17 / 17 PASS |
 | Tablas base | 35 (25 de P03 + 10 de apoyo P04) |
-| Vistas | 26 |
+| Vistas en `db_test_p04` | 27 (25 de P03 + 2 de P04) |
 | Llaves foráneas | 54 |
 | Usuarios | 7,509 |
 | Productos | 7,000 |
@@ -38,6 +38,8 @@ reembolsos:
 - **Caso 3:** tres productos, cancelación parcial y reembolso.
 - **Caso 4:** tres productos del mismo proveedor, pago SPEI y recolección en punto.
 - **Caso 5:** falta de inventario, orden cancelada y cupón reasignado.
+- **Vista consolidada:** `db_test_doc.vw_casos` muestra en una sola consulta toda la información
+  de los cinco casos (orden, pago, productos, cuotas, reclamo, reenvío, reembolso, cupón y envío).
 
 La extensión P04 es aditiva y no altera el diccionario publicado de P03. El detalle está en
 [`Practica04/README.md`](Practica04/README.md), [`Practica04/ENTREGA.md`](Practica04/ENTREGA.md)
@@ -102,7 +104,7 @@ Practicas-BDN-240107/
 │   ├── scripts/                 # extensión, usuarios, procedimientos y 5 casos
 │   ├── queries/                 # consultas de negocio y trazabilidad
 │   ├── tools/                   # preparación y ejecución de evidencias
-│   ├── docs/                    # modelo P04 y evidencias 00–08
+│   ├── docs/                    # modelo P04, vista consolidada y evidencias 00–09
 │   ├── README.md
 │   └── ENTREGA.md
 └── README.md

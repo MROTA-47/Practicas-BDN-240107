@@ -106,3 +106,12 @@ SELECT
   (SELECT COUNT(*) FROM tb_p04_runs) AS corridas,
   (SELECT COUNT(*) FROM tb_logs
    WHERE db_user IN ('AppWeb@localhost', 'AppMobile@localhost')) AS logs_app;
+
+SELECT '12. VISTA CONSOLIDADA DE LOS CINCO CASOS (db_test_doc)' AS consulta;
+SELECT caso_numero, caso, orden_numero, orden_estado, pago_estado,
+       usuario, productos_lineas, productos_piezas,
+       cuotas_aprobadas, cuotas_rechazadas,
+       reclamo_estado, reenvio_estado, reembolso_monto,
+       cupon_canje_estado, envio_estado, resumen_caso
+FROM db_test_doc.vw_casos
+ORDER BY caso_numero;

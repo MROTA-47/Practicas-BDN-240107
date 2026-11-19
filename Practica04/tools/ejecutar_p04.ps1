@@ -14,6 +14,8 @@
 #   2. Ejecuta los casos 1, 3 y 5 como AppWeb.
 #   3. Ejecuta los casos 2 y 4 como AppMobile.
 #   4. Ejecuta la verificacion PASS/FAIL y la evidencia de privilegios.
+#   5. Crea la vista consolidada vw_casos y genera su evidencia.
+#   6. Ejecuta las consultas de negocio y trazabilidad.
 # ============================================================================
 
 [CmdletBinding()]
@@ -159,6 +161,11 @@ Write-Host '[EVIDENCIA] Conexiones y privilegios'
 Invoke-P04Capture -ScriptPath (Join-Path $scripts '09_conexiones_privilegios.sql') `
   -User $RootUser -Password $rootPassword `
   -OutFile (Join-Path $evidence '07_conexiones_privilegios.txt')
+
+Write-Host '[VISTA] Creando vista consolidada de los cinco casos'
+Invoke-P04Capture -ScriptPath (Join-Path $scripts '10_vista_casos.sql') `
+  -User $RootUser -Password $rootPassword `
+  -OutFile (Join-Path $evidence '09_vista_casos.txt')
 
 Write-Host '[EVIDENCIA] Consultas de negocio y trazabilidad'
 Invoke-P04Capture -ScriptPath (Join-Path $p04Root 'queries\consultas_negocio_p04.sql') `

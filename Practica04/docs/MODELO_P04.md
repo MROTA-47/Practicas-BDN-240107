@@ -8,9 +8,10 @@
 > Enlace corto: [https://is.gd/pBhRHS](https://is.gd/pBhRHS)
 
 La Práctica 04 **no reemplaza** el modelo de la Práctica 03. Conserva las 25 tablas y 32 llaves
-foráneas originales y agrega una extensión aditiva de 10 tablas, 22 llaves foráneas, una vista
+foráneas originales y agrega una extensión aditiva de 10 tablas, 22 llaves foráneas, dos vistas
 y tres cambios de columnas/ENUM. Todo vive en `db_test_p04`; el snapshot publicado de P03 sigue
-intacto.
+intacto. La vista de consulta `db_test_doc.vw_casos` se publica en la base principal y lee los
+cinco casos desde `db_test_p04`.
 
 ---
 
@@ -32,6 +33,7 @@ intacto.
 | `tb_coupon_redemptions` | Tabla nueva | Canje y reversión del cupón del caso 5. |
 | `tb_p04_runs` | Tabla nueva | Bitácora de las cinco corridas. |
 | `vw_p04_ultimas_corridas` | Vista nueva | Última corrida de cada caso sin duplicados. |
+| `vw_casos` | Vista nueva | Una fila por caso con todo el detalle consolidado; se publica en `db_test_doc`. |
 
 ---
 
@@ -78,6 +80,8 @@ erDiagram
 
 `tb_p04_runs` no depende de las tablas de negocio: es una bitácora técnica de la práctica.
 La vista `vw_p04_ultimas_corridas` selecciona la fila de mayor `ID` por `case_number`.
+La vista `db_test_doc.vw_casos` consolida los cinco casos en una fila por caso y se apoya en
+`db_test_p04.vw_casos`; no duplica datos.
 
 ---
 
@@ -178,6 +182,17 @@ Trazabilidad del cupón del caso 5.
 - La vista devuelve la última fila de cada caso, de modo que una nueva ejecución no duplica el
   resumen.
 
+### 3.10 `vw_casos`
+
+Vista de consulta para revisar toda la información de los cinco casos en una sola consulta.
+
+- Se publica como `db_test_doc.vw_casos` y su definición base está en `db_test_p04.vw_casos`.
+- Devuelve **una fila por caso** (5 filas) con: corrida, usuario y roles, orden y dirección,
+  pago y método simulado, productos, cuotas, transacciones, reclamo, reenvío, reembolso,
+  ajustes, cupón, envío, eventos e inventario.
+- Se genera con `scripts/10_vista_casos.sql`; la evidencia `09` muestra el resultado completo.
+- Es de solo lectura: no modifica tablas ni datos de `db_test_doc`.
+
 ---
 
 ## 4. Correspondencia con los cinco casos
@@ -203,6 +218,7 @@ La evidencia `06_verificacion_general.txt` comprueba, entre otras reglas:
 - Pago original del caso 3 = total final + reembolso.
 - 3 líneas del caso 4 con un solo proveedor, pago SPEI e intento fallido con recogida.
 - Caso 5 sin envío, con transacción `SIN_STOCK` y cupón reasignado.
+- La vista `db_test_doc.vw_casos` devuelve 5 filas, una por caso, con el detalle consolidado.
 - Sin pagos, transacciones, envíos, reclamos, reenvíos ni reembolsos huérfanos.
 - Productos usados sin stock o reserva negativos.
 - 170 registros de auditoría de `AppWeb` y `AppMobile`.

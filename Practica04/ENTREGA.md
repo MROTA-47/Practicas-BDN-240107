@@ -25,7 +25,8 @@
 | 9 | Métodos de pago simulados de 16 dígitos vinculados a su tabla dependiente | ✅ | `tb_payment_methods` y `tb_payments.payment_method_ID` |
 | 10 | Direcciones de casa, destino alterno, “Casa Papas” y punto de recolección | ✅ | Direcciones `1876`–`1880`, etiquetas en `tb_addresses.label` |
 | 11 | Extensión aditiva, sin alterar el diccionario publicado de P03 | ✅ | `scripts/00_extension_p04.sql`; gist de P03 intacto |
-| 12 | Documentación, consultas, scripts reproducibles y evidencias reales | ✅ | `README.md`, `docs/MODELO_P04.md`, `queries/`, `tools/`, evidencias `00`–`08` |
+| 12 | Documentación, consultas, scripts reproducibles y evidencias reales | ✅ | `README.md`, `docs/MODELO_P04.md`, `queries/`, `tools/`, evidencias `00`–`09` |
+| 13 | Vista consolidada de los cinco casos en una sola consulta | ✅ | `scripts/10_vista_casos.sql`; vista `db_test_doc.vw_casos`; evidencia `09` |
 
 **Resultado de aceptación:** **17 / 17 PASS**, sin `FAIL` (evidencia `06`).
 
@@ -65,7 +66,8 @@ Detalle por caso:
 | Objeto | Valor |
 |---|---:|
 | Tablas base | **35** = 25 de P03 + 10 de apoyo P04 |
-| Vistas | **26** = 25 de P03 + `vw_p04_ultimas_corridas` |
+| Vistas en `db_test_p04` | **27** = 25 de P03 + `vw_p04_ultimas_corridas` + `vw_casos` |
+| Vista consolidada en `db_test_doc` | **1** (`vw_casos`, 5 filas) |
 | Llaves foráneas | **54** = 32 de P03 + 22 de P04 |
 | Usuarios | **7,509** |
 | Productos | **7,000** (6,450 activos) |
@@ -103,7 +105,8 @@ Detalle por caso:
 | [`05_caso_5_sin_inventario.txt`](docs/evidencias/05_caso_5_sin_inventario.txt) | Stock insuficiente, cancelación y cupón reasignado. |
 | [`06_verificacion_general.txt`](docs/evidencias/06_verificacion_general.txt) | Resumen y **17 pruebas PASS/FAIL**. |
 | [`07_conexiones_privilegios.txt`](docs/evidencias/07_conexiones_privilegios.txt) | Cuentas, grants, rol técnico y auditoría. |
-| [`08_consultas_negocio.txt`](docs/evidencias/08_consultas_negocio.txt) | 11 consultas de negocio y trazabilidad. |
+| [`08_consultas_negocio.txt`](docs/evidencias/08_consultas_negocio.txt) | 12 consultas de negocio y trazabilidad. |
+| [`09_vista_casos.txt`](docs/evidencias/09_vista_casos.txt) | Vista `db_test_doc.vw_casos` y detalle consolidado de los cinco casos. |
 
 ---
 
@@ -122,15 +125,16 @@ powershell -ExecutionPolicy Bypass -File .\tools\ejecutar_p04.ps1 -SkipPrepare
 
 El runner crea `db_test_p04` desde `db_test_doc`, aplica `00_extension_p04.sql`,
 `01_usuarios_app_p04.sql` y `02_procedimientos_p04.sql`, ejecuta los casos como `AppWeb` o
-`AppMobile`, y genera las evidencias. Los scripts también pueden ejecutarse por separado en el
-orden numérico.
+`AppMobile`, crea la vista consolidada `db_test_doc.vw_casos` y genera las evidencias. Los
+scripts también pueden ejecutarse por separado en el orden numérico.
 
 ---
 
 ## 6. Decisiones y notas de revisión
 
 1. **Aislamiento:** P04 trabaja en `db_test_p04`; `db_test_doc` y el snapshot publicado del
-   diccionario de P03 no se modifican.
+   diccionario de P03 no se modifican. La vista de consulta `db_test_doc.vw_casos` es de solo
+   lectura y lee los cinco casos desde `db_test_p04`.
 2. **Extensión aditiva:** se conservaron las 25 tablas base. Las 10 tablas de apoyo cubren
    mensualidades, reclamos, reenvíos, eventos, ajustes, reembolsos, canjes, métodos de pago y
    bitácora; no se inventaron tablas del núcleo de negocio.

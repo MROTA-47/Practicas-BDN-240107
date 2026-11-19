@@ -1,0 +1,465 @@
++----------------+
+| resultado      |
++----------------+
+| VISTA_CASOS_OK |
++----------------+
++----------------+
+| casos_en_vista |
++----------------+
+|              5 |
++----------------+
++----------------------------+
+| resultado                  |
++----------------------------+
+| VISTA_CASOS_DB_TEST_DOC_OK |
++----------------------------+
++----------------+
+| casos_en_vista |
++----------------+
+|              5 |
++----------------+
++------------------------------------------------------+
+| seccion                                              |
++------------------------------------------------------+
+| DETALLE CONSOLIDADO DE LOS CINCO CASOS (db_test_doc) |
++------------------------------------------------------+
+*************************** 1. row ***************************
+             caso_numero: 1
+                    caso: Caso 1 - Compra exitosa con debito
+                run_code: P04-C1-202611181454174ac4
+                conexion: AppWeb@localhost
+          corrida_estado: Completado
+          corrida_inicio: 2026-11-18 14:54:17
+             corrida_fin: 2026-11-18 14:54:17
+           corrida_notas: Orden P04-C1-202611181454174ac4 pagada y entregada
+                orden_ID: 401
+            orden_numero: P04-C1-202611181454174ac4
+            orden_estado: Entregada
+             orden_fecha: 2026-11-18 14:54:17
+          orden_subtotal: 153044.89
+          orden_impuesto: 24487.18
+       orden_envio_costo: 99.00
+             orden_total: 177631.07
+              usuario_ID: 7509
+                 usuario: p04c11454174ac4
+          usuario_correo: p04.c1.1454174ac4@correo.itc.mx
+          usuario_activo: 1
+           usuario_roles: buyer [activo] [default] | user_not_registered [inactivo]
+            direccion_ID: 1876
+      direccion_etiqueta: Casa
+          direccion_tipo: Envio
+         direccion_calle: Calle Pino 145, Col. Centro
+        direccion_ciudad: Tuxpan de Rodriguez Cano
+        direccion_estado: Veracruz
+            direccion_cp: 92800
+                 pago_ID: 241
+             pago_metodo: Tarjeta
+             pago_estado: Aprobado
+              pago_monto: 177631.07
+         pago_referencia: PAY-P04-C1-202611181454174ac4
+              pago_fecha: 2026-11-18 14:54:17
+             metodo_tipo: TarjetaDebito
+            metodo_alias: Debito C1
+         cuenta_simulada: 4242424242424242
+                   banco: BBVA Simulado
+        productos_lineas: 5
+        productos_piezas: 9
+   productos_proveedores: 5
+      productos_subtotal: 153044.89
+       productos_detalle: 1:Ropa Plus 0001 x1 = 19927.16 | 2:Hombre Eco 0002 x2 = 36755.84 | 3:Mujer Clasico 0003 x3 = 46843.41 | 4:Unisex Clasico 0004 x1 = 14675.02 | 5:Caballero Eco 0005 x2 = 34843.46
+            cuotas_total: 1
+        cuotas_aprobadas: 1
+       cuotas_rechazadas: 0
+       cuotas_pendientes: 0
+          cuotas_detalle: 1:Aprobada:177631.07
+   transacciones_detalle: TRX-P04-C1-202611181454174ac4-01:Aprobada:00
+          reclamo_numero: NULL
+            reclamo_tipo: NULL
+          reclamo_estado: NULL
+     reclamo_descripcion: NULL
+      reclamo_resolucion: NULL
+reclamo_fecha_resolucion: NULL
+       reclamo_productos: NULL
+            reenvio_guia: NULL
+          reenvio_estado: NULL
+     reenvio_fecha_envio: NULL
+   reenvio_fecha_entrega: NULL
+   reenvio_transportista: NULL
+        reembolso_numero: NULL
+         reembolso_monto: NULL
+        reembolso_estado: NULL
+        reembolso_motivo: NULL
+         reembolso_fecha: NULL
+           ajustes_total: NULL
+           ajustes_monto: NULL
+         ajustes_detalle: NULL
+            cupon_codigo: NULL
+              cupon_tipo: NULL
+             cupon_valor: NULL
+              cupon_usos: NULL
+            cupon_activo: NULL
+      cupon_canje_estado: NULL
+       cupon_canje_fecha: NULL
+   cupon_reversion_fecha: NULL
+              envio_guia: TRK-P04-C1-202611181454174ac4
+            envio_estado: Entregado
+       envio_fecha_envio: 2026-11-18 14:54:17
+     envio_fecha_entrega: 2026-11-18 14:54:17
+     envio_transportista: DHL Express
+           envio_eventos: Entregado:Pedido entregado al cliente en su domicilio
+         reenvio_eventos: NULL
+    inventario_productos: 1:Ropa Plus 0001 stock=747, reservado=0 | 2:Hombre Eco 0002 stock=370, reservado=0 | 3:Mujer Clasico 0003 stock=532, reservado=0 | 4:Unisex Clasico 0004 stock=398, reservado=0 | 5:Caballero Eco 0005 stock=118, reservado=0
+     resultado_operativo: Orden: Entregada | Pago: Aprobado | Total: 177631.07
+            resumen_caso: Compra exitosa con tarjeta de debito; pago aprobado y entrega
+*************************** 2. row ***************************
+             caso_numero: 2
+                    caso: Caso 2 - Credito 6 MSI, reclamo y reenvio
+                run_code: P04-C2-202611181454174ac4
+                conexion: AppMobile@localhost
+          corrida_estado: Completado
+          corrida_inicio: 2026-11-18 14:54:17
+             corrida_fin: 2026-11-18 14:54:17
+           corrida_notas: Orden P04-C2-202611181454174ac4: 5 MSI aprobados, 6o rechazado por limite excedido de credito, reenvio entregado
+                orden_ID: 402
+            orden_numero: P04-C2-202611181454174ac4
+            orden_estado: Entregada
+             orden_fecha: 2026-11-18 14:54:17
+          orden_subtotal: 368089.72
+          orden_impuesto: 58894.36
+       orden_envio_costo: 99.00
+             orden_total: 427083.08
+              usuario_ID: 9
+                 usuario: sim000009
+          usuario_correo: sim000009@correo.itc.mx
+          usuario_activo: 1
+           usuario_roles: buyer [activo] [default]
+            direccion_ID: 1877
+      direccion_etiqueta: Trabajo
+          direccion_tipo: Envio
+         direccion_calle: Av. Corporativo 500, Piso 3, Col. Centro
+        direccion_ciudad: Ciudad de Mexico
+        direccion_estado: CDMX
+            direccion_cp: 06600
+                 pago_ID: 242
+             pago_metodo: Tarjeta
+             pago_estado: Aprobado
+              pago_monto: 427083.08
+         pago_referencia: PAY-P04-C2-202611181454174ac4
+              pago_fecha: 2026-11-18 14:54:17
+             metodo_tipo: TarjetaCredito
+            metodo_alias: Credito C2
+         cuenta_simulada: 4111111111111111
+                   banco: Banorte Simulado
+        productos_lineas: 10
+        productos_piezas: 30
+   productos_proveedores: 10
+      productos_subtotal: 368089.72
+       productos_detalle: 1:Ropa Plus 0001 x1 = 19927.16 | 2:Hombre Eco 0002 x2 = 36755.84 | 3:Mujer Clasico 0003 x3 = 46843.41 | 4:Unisex Clasico 0004 x4 = 58700.08 | 5:Caballero Eco 0005 x5 = 87108.65 | 6:Juvenil Hombre Signature 0006 x1 = 3945.36 | 7:Dama Signature 0007 x2 = 15621.92 | 8:Juvenil Mujer Essential 0008 x3 = 19594.29 | 9:Bebés Eco 0009 x4 = 69763.36 | 10:Niños Clasico 0010 x5 = 9829.65
+            cuotas_total: 6
+        cuotas_aprobadas: 5
+       cuotas_rechazadas: 1
+       cuotas_pendientes: 0
+          cuotas_detalle: 1:Aprobada:71180.51 | 2:Aprobada:71180.51 | 3:Aprobada:71180.51 | 4:Aprobada:71180.51 | 5:Aprobada:71180.51 | 6:Rechazada:71180.53
+   transacciones_detalle: TRX-P04-C2-202611181454174ac4-01:Aprobada:00 | TRX-P04-C2-202611181454174ac4-02:Aprobada:00 | TRX-P04-C2-202611181454174ac4-03:Aprobada:00 | TRX-P04-C2-202611181454174ac4-04:Aprobada:00 | TRX-P04-C2-202611181454174ac4-05:Aprobada:00 | TRX-P04-C2-202611181454174ac4-06:Rechazada:LIMITE
+          reclamo_numero: CLM-2611181454174ac4
+            reclamo_tipo: ProductoDanado
+          reclamo_estado: Resuelta
+     reclamo_descripcion: El cliente reporta que el producto llego danado y solicita reenvio.
+      reclamo_resolucion: Reclamo aprobado; se autoriza el reenvio de una unidad en buen estado.
+reclamo_fecha_resolucion: 2026-11-18 14:54:17
+       reclamo_productos: 1:Ropa Plus 0001 x1 (Reenviado)
+            reenvio_guia: RSH-P04-C2-202611181454174ac4
+          reenvio_estado: Entregado
+     reenvio_fecha_envio: 2026-11-18 14:54:17
+   reenvio_fecha_entrega: 2026-11-18 14:54:17
+   reenvio_transportista: Estafeta
+        reembolso_numero: NULL
+         reembolso_monto: NULL
+        reembolso_estado: NULL
+        reembolso_motivo: NULL
+         reembolso_fecha: NULL
+           ajustes_total: NULL
+           ajustes_monto: NULL
+         ajustes_detalle: NULL
+            cupon_codigo: NULL
+              cupon_tipo: NULL
+             cupon_valor: NULL
+              cupon_usos: NULL
+            cupon_activo: NULL
+      cupon_canje_estado: NULL
+       cupon_canje_fecha: NULL
+   cupon_reversion_fecha: NULL
+              envio_guia: TRK-P04-C2-202611181454174ac4
+            envio_estado: Entregado
+       envio_fecha_envio: 2026-11-18 14:54:17
+     envio_fecha_entrega: 2026-11-18 14:54:17
+     envio_transportista: FedEx Mexico
+           envio_eventos: Entregado:Entrega inicial en la direccion de trabajo
+         reenvio_eventos: Reenvio:Reenvio autorizado por producto danado | Entregado:Producto de reemplazo entregado al cliente
+    inventario_productos: 1:Ropa Plus 0001 stock=747, reservado=0 | 2:Hombre Eco 0002 stock=370, reservado=0 | 3:Mujer Clasico 0003 stock=532, reservado=0 | 4:Unisex Clasico 0004 stock=398, reservado=0 | 5:Caballero Eco 0005 stock=118, reservado=0 | 6:Juvenil Hombre Signature 0006 stock=175, reservado=12 | 7:Dama Signature 0007 stock=490, reservado=20 | 8:Juvenil Mujer Essential 0008 stock=573, reservado=0 | 9:Bebés Eco 0009 stock=487, reservado=0 | 10:Niños Clasico 0010 stock=532, reservado=0
+     resultado_operativo: Orden: Entregada | Pago: Aprobado | Total: 427083.08
+            resumen_caso: Credito a 6 MSI; 5 cuotas aprobadas y 1 rechazada por limite; reclamo y reenvio
+*************************** 3. row ***************************
+             caso_numero: 3
+                    caso: Caso 3 - Cancelacion parcial y reembolso
+                run_code: P04-C3-202611181454174ac4
+                conexion: AppWeb@localhost
+          corrida_estado: Completado
+          corrida_inicio: 2026-11-18 14:54:17
+             corrida_fin: 2026-11-18 14:54:17
+           corrida_notas: Orden P04-C3-202611181454174ac4: producto cancelado y reembolsado
+                orden_ID: 403
+            orden_numero: P04-C3-202611181454174ac4
+            orden_estado: Entregada
+             orden_fecha: 2026-11-18 14:54:17
+          orden_subtotal: 192230.00
+          orden_impuesto: 30756.80
+       orden_envio_costo: 99.00
+             orden_total: 223085.80
+              usuario_ID: 10
+                 usuario: sim000010
+          usuario_correo: sim000010@correo.itc.mx
+          usuario_activo: 1
+           usuario_roles: buyer [activo] [default]
+            direccion_ID: 1878
+      direccion_etiqueta: Casa Papas
+          direccion_tipo: Envio
+         direccion_calle: Calle Frambuesa 22, Col. Las Flores
+        direccion_ciudad: Puebla
+        direccion_estado: Puebla
+            direccion_cp: 72000
+                 pago_ID: 243
+             pago_metodo: Tarjeta
+             pago_estado: Aprobado
+              pago_monto: 246201.31
+         pago_referencia: PAY-P04-C3-202611181454174ac4
+              pago_fecha: 2026-11-18 14:54:17
+             metodo_tipo: TarjetaDigital
+            metodo_alias: Spin C3
+         cuenta_simulada: 5555555555554444
+                   banco: Spin Simulado
+        productos_lineas: 2
+        productos_piezas: 15
+   productos_proveedores: 2
+      productos_subtotal: 192230.00
+       productos_detalle: 2:Hombre Eco 0002 x5 = 91889.60 | 101:Ropa Premium 0101 x10 = 100340.40
+            cuotas_total: 1
+        cuotas_aprobadas: 1
+       cuotas_rechazadas: 0
+       cuotas_pendientes: 0
+          cuotas_detalle: 1:Aprobada:246201.31
+   transacciones_detalle: TRX-P04-C3-202611181454174ac4-01:Aprobada:00
+          reclamo_numero: NULL
+            reclamo_tipo: NULL
+          reclamo_estado: NULL
+     reclamo_descripcion: NULL
+      reclamo_resolucion: NULL
+reclamo_fecha_resolucion: NULL
+       reclamo_productos: NULL
+            reenvio_guia: NULL
+          reenvio_estado: NULL
+     reenvio_fecha_envio: NULL
+   reenvio_fecha_entrega: NULL
+   reenvio_transportista: NULL
+        reembolso_numero: REF-2611181454174ac4
+         reembolso_monto: 23115.51
+        reembolso_estado: Reembolsado
+        reembolso_motivo: Reembolso proporcional del producto cancelado (producto + IVA)
+         reembolso_fecha: 2026-11-18 14:54:17
+           ajustes_total: 1
+           ajustes_monto: 19927.16
+         ajustes_detalle: CancelacionParcial:19927.16
+            cupon_codigo: NULL
+              cupon_tipo: NULL
+             cupon_valor: NULL
+              cupon_usos: NULL
+            cupon_activo: NULL
+      cupon_canje_estado: NULL
+       cupon_canje_fecha: NULL
+   cupon_reversion_fecha: NULL
+              envio_guia: TRK-P04-C3-202611181454174ac4
+            envio_estado: Entregado
+       envio_fecha_envio: 2026-11-18 14:54:17
+     envio_fecha_entrega: 2026-11-18 14:54:17
+     envio_transportista: UPS Mexico
+           envio_eventos: Entregado:Entrega del pedido restante en Casa Papas
+         reenvio_eventos: NULL
+    inventario_productos: 2:Hombre Eco 0002 stock=370, reservado=0 | 101:Ropa Premium 0101 stock=413, reservado=0
+     resultado_operativo: Orden: Entregada | Pago: Aprobado | Total: 223085.80
+            resumen_caso: Cancelacion parcial; ajuste, reembolso y entrega del saldo
+*************************** 4. row ***************************
+             caso_numero: 4
+                    caso: Caso 4 - SPEI y recoleccion en punto
+                run_code: P04-C4-202611181454174ac4
+                conexion: AppMobile@localhost
+          corrida_estado: Completado
+          corrida_inicio: 2026-11-18 14:54:17
+             corrida_fin: 2026-11-18 14:54:17
+           corrida_notas: Orden P04-C4-202611181454174ac4: recogida en punto de recoleccion
+                orden_ID: 404
+            orden_numero: P04-C4-202611181454174ac4
+            orden_estado: Entregada
+             orden_fecha: 2026-11-18 14:54:17
+          orden_subtotal: 49003.45
+          orden_impuesto: 7840.55
+       orden_envio_costo: 99.00
+             orden_total: 56943.00
+              usuario_ID: 11
+                 usuario: sim000011
+          usuario_correo: sim000011@correo.itc.mx
+          usuario_activo: 1
+           usuario_roles: buyer [activo] [default]
+            direccion_ID: 1879
+      direccion_etiqueta: Punto de recoleccion
+          direccion_tipo: Envio
+         direccion_calle: Sucursal Pickup 12, Av. Reforma 222
+        direccion_ciudad: Ciudad de Mexico
+        direccion_estado: CDMX
+            direccion_cp: 06600
+                 pago_ID: 244
+             pago_metodo: Transferencia
+             pago_estado: Aprobado
+              pago_monto: 56943.00
+         pago_referencia: PAY-P04-C4-202611181454174ac4
+              pago_fecha: 2026-11-18 14:54:17
+             metodo_tipo: SPEI
+            metodo_alias: SPEI C4
+         cuenta_simulada: 0123456789012345
+                   banco: STP Simulado
+        productos_lineas: 3
+        productos_piezas: 6
+   productos_proveedores: 1
+      productos_subtotal: 49003.45
+       productos_detalle: 1:Ropa Plus 0001 x1 = 19927.16 | 21:Calzado Mujer Essential 0021 x2 = 823.10 | 41:Laptops Essential 0041 x3 = 28253.19
+            cuotas_total: 1
+        cuotas_aprobadas: 1
+       cuotas_rechazadas: 0
+       cuotas_pendientes: 0
+          cuotas_detalle: 1:Aprobada:56943.00
+   transacciones_detalle: TRX-P04-C4-202611181454174ac4-01:Aprobada:00
+          reclamo_numero: NULL
+            reclamo_tipo: NULL
+          reclamo_estado: NULL
+     reclamo_descripcion: NULL
+      reclamo_resolucion: NULL
+reclamo_fecha_resolucion: NULL
+       reclamo_productos: NULL
+            reenvio_guia: NULL
+          reenvio_estado: NULL
+     reenvio_fecha_envio: NULL
+   reenvio_fecha_entrega: NULL
+   reenvio_transportista: NULL
+        reembolso_numero: NULL
+         reembolso_monto: NULL
+        reembolso_estado: NULL
+        reembolso_motivo: NULL
+         reembolso_fecha: NULL
+           ajustes_total: NULL
+           ajustes_monto: NULL
+         ajustes_detalle: NULL
+            cupon_codigo: NULL
+              cupon_tipo: NULL
+             cupon_valor: NULL
+              cupon_usos: NULL
+            cupon_activo: NULL
+      cupon_canje_estado: NULL
+       cupon_canje_fecha: NULL
+   cupon_reversion_fecha: NULL
+              envio_guia: TRK-P04-C4-202611181454174ac4
+            envio_estado: Entregado
+       envio_fecha_envio: 2026-11-18 14:54:17
+     envio_fecha_entrega: 2026-11-18 14:54:17
+     envio_transportista: Paquetexpress
+           envio_eventos: EnTransito:Pedido en ruta al punto de recoleccion | IntentoEntrega:No hubo quien recibiera el pedido en el domicilio; se resguarda en el punto de recoleccion | Recogido:El cliente recoge el pedido en el punto de recoleccion
+         reenvio_eventos: NULL
+    inventario_productos: 1:Ropa Plus 0001 stock=747, reservado=0 | 21:Calzado Mujer Essential 0021 stock=108, reservado=0 | 41:Laptops Essential 0041 stock=30, reservado=0
+     resultado_operativo: Orden: Entregada | Pago: Aprobado | Total: 56943.00
+            resumen_caso: Pago SPEI; intento de entrega fallido y recoleccion en punto
+*************************** 5. row ***************************
+             caso_numero: 5
+                    caso: Caso 5 - Sin inventario y cupon reasignado
+                run_code: P04-C5-202611181454174ac4
+                conexion: AppWeb@localhost
+          corrida_estado: Completado
+          corrida_inicio: 2026-11-18 14:54:17
+             corrida_fin: 2026-11-18 14:54:17
+           corrida_notas: Orden P04-C5-202611181454174ac4: cancelada por falta de inventario
+                orden_ID: 405
+            orden_numero: P04-C5-202611181454174ac4
+            orden_estado: Cancelada
+             orden_fecha: 2026-11-18 14:54:17
+          orden_subtotal: 84214.85
+          orden_impuesto: 13474.38
+       orden_envio_costo: 99.00
+             orden_total: 0.00
+              usuario_ID: 12
+                 usuario: sim000012
+          usuario_correo: sim000012@correo.itc.mx
+          usuario_activo: 1
+           usuario_roles: Sin roles
+            direccion_ID: 1880
+      direccion_etiqueta: Trabajo
+          direccion_tipo: Envio
+         direccion_calle: Blvd. Industrial 140, Col. Parque
+        direccion_ciudad: Queretaro
+        direccion_estado: Queretaro
+            direccion_cp: 76000
+                 pago_ID: 245
+             pago_metodo: Cupon
+             pago_estado: Rechazado
+              pago_monto: 0.00
+         pago_referencia: PAY-P04-C5-202611181454174ac4
+              pago_fecha: NULL
+             metodo_tipo: CuponRegalo
+            metodo_alias: Cupon C5
+         cuenta_simulada: NULL
+                   banco: Tienda
+        productos_lineas: 1
+        productos_piezas: 5
+   productos_proveedores: 1
+      productos_subtotal: 84214.85
+       productos_detalle: 5061:Maquillaje Eco 5061 x5 = 84214.85
+            cuotas_total: NULL
+        cuotas_aprobadas: NULL
+       cuotas_rechazadas: NULL
+       cuotas_pendientes: NULL
+          cuotas_detalle: NULL
+   transacciones_detalle: TRX-P04-C5-202611181454174ac4-01:Rechazada:SIN_STOCK
+          reclamo_numero: NULL
+            reclamo_tipo: NULL
+          reclamo_estado: NULL
+     reclamo_descripcion: NULL
+      reclamo_resolucion: NULL
+reclamo_fecha_resolucion: NULL
+       reclamo_productos: NULL
+            reenvio_guia: NULL
+          reenvio_estado: NULL
+     reenvio_fecha_envio: NULL
+   reenvio_fecha_entrega: NULL
+   reenvio_transportista: NULL
+        reembolso_numero: NULL
+         reembolso_monto: NULL
+        reembolso_estado: NULL
+        reembolso_motivo: NULL
+         reembolso_fecha: NULL
+           ajustes_total: 1
+           ajustes_monto: 0.00
+         ajustes_detalle: CancelacionTotal:0.00
+            cupon_codigo: GIFT-181454174ac4
+              cupon_tipo: Monto
+             cupon_valor: 97788.23
+              cupon_usos: 0
+            cupon_activo: 1
+      cupon_canje_estado: Reversado
+       cupon_canje_fecha: 2026-11-18 14:54:17
+   cupon_reversion_fecha: 2026-11-18 14:54:17
+              envio_guia: NULL
+            envio_estado: NULL
+       envio_fecha_envio: NULL
+     envio_fecha_entrega: NULL
+     envio_transportista: NULL
+           envio_eventos: NULL
+         reenvio_eventos: NULL
+    inventario_productos: 5061:Maquillaje Eco 5061 stock=1, reservado=0
+     resultado_operativo: Orden: Cancelada | Pago: Rechazado | Total: 0.00
+            resumen_caso: Orden cancelada por falta de inventario; cupon reasignado
