@@ -4,7 +4,7 @@
 **Rama:** `Practica03` · **Base:** `db_test` · **Motor:** MySQL 8.0.46 · **Instancia local:** `127.0.0.1:40107`
 
 > **Diccionario de Datos y MERE renderizados:**  
-> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/6b891eda8af79c2cb40d71b18de9d8fae8f0a31b/index.html)
+> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/da99a92bb3860e1dae9f77e14fc2ec38a39429e3/index.html)
 > La página actual incluye también `db_test_doc.vw_casos`, la vista consolidada de la
 > Práctica 04. Las 25 vistas y los 25 objetos de esta práctica permanecen intactos.
 
@@ -53,7 +53,7 @@ Las 25 tablas se agrupan en cinco dominios:
 - `tb_logs` centraliza la auditoría y **no** se audita a sí misma.
 - Relaciones 1:1 reales (`tb_people`, `tb_carts`, `tb_payments`, `tb_shipments`) protegidas con índice único.
 
-Diagrama y diccionario interactivo: [`docs/archify/archify_nativo.html`](docs/archify/archify_nativo.html) · [ver versión renderizada en línea](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/6b891eda8af79c2cb40d71b18de9d8fae8f0a31b/index.html).
+Diagrama y diccionario interactivo: [`docs/archify/archify_nativo.html`](docs/archify/archify_nativo.html) · [ver versión renderizada en línea](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/da99a92bb3860e1dae9f77e14fc2ec38a39429e3/index.html).
 
 ---
 
