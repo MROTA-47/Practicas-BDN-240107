@@ -1,7 +1,7 @@
 # Diccionario de Datos — `db_test` (corregido)
 
 **Generado:** 2026-12-03T11:49:20  
-**Fuente:** sql21noche.sql (Samuel) + correcciones aplicadas según indicaciones del alumno  
+**Fuente:** Estructura y datos de la base db_test (corregida)  
 **Nota:** Estructura y conteos extraídos del SQL corregido. Descripciones marcadas como Interpretación. Correcciones: tb_refunds=1, tbd_order_items=21 (se canceló 1), tb_user_addresses=7, tbd_address_components=49, tbd_users_wishlist_products=3, tb_payment_transactions=20 (doble de pagos: entrada/salida por baneo), tbd_products_users_providers=7000.
 
 ## Resumen

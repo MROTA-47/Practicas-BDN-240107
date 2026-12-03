@@ -5,7 +5,7 @@ instancia `127.0.0.1:40107`) y desde el respaldo
 `docs/respaldos/db_test_20261112_06_final_completo.zip`. La portada también documenta
 `db_test_doc.vw_casos`, la vista consolidada de la Práctica 04 publicada sobre esa copia.
 
-**Ver en línea:** [Diccionario de Datos y diagrama E-R renderizados](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/cc3fc88d4c523e9ba2352ea4bc1899b14c4e5563/index.html)
+**Ver en línea:** [Diccionario de Datos y diagrama E-R renderizados](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/93c11ccdcc4e823ccad2b3225d40722ddce3dfea/index.html)
 
 | Archivo | Contenido |
 |---|---|
