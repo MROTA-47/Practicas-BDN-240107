@@ -4,7 +4,7 @@
 **Base:** `db_test_p04` (copia aislada de `db_test_doc`) · **Motor:** MySQL 8.0.46 · **InnoDB / utf8mb4**
 
 > **Diccionario de Datos y MERE publicados (Práctica 03):**  
-> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/0a2378bfd66095a730b67f9624a01151/raw/index.html)  
+> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://raw.githubusercontent.com/MROTA-47/Practicas-BDN-240107/main/Practica03/docs/archify/archify_nativo.html)  
 > Enlace corto: [https://is.gd/pBhRHS](https://is.gd/pBhRHS)
 
 La Práctica 04 **no reemplaza** el modelo de la Práctica 03. Conserva las 25 tablas y 32 llaves

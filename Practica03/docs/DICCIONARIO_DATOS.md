@@ -1,969 +1,461 @@
-# Diccionario de Datos — `db_test`
+# Diccionario de Datos — `db_test` (corregido)
 
-**Práctica 03 · Manipulación de Datos, Relaciones, Procedimientos, Funciones y Eventos en Conexiones Remotas**
+**Generado:** 2026-12-03T11:49:20  
+**Fuente:** sql21noche.sql (Samuel) + correcciones aplicadas según indicaciones del alumno  
+**Nota:** Estructura y conteos extraídos del SQL corregido. Descripciones marcadas como Interpretación. Correcciones: tb_refunds=1, tbd_order_items=21 (se canceló 1), tb_user_addresses=7, tbd_address_components=49, tbd_users_wishlist_products=3, tb_payment_transactions=20 (doble de pagos: entrada/salida por baneo), tbd_products_users_providers=7000.
 
-| Dato | Valor |
-|---|---|
-| Alumno | Rene David Cabrera Gonzalez |
-| Matrícula | 240107 |
-| Motor | MySQL 8.0.46 |
-| Instancia | `127.0.0.1:40107` |
-| Base de datos | `db_test` |
-| Generado | 14/11/2026 11:52 |
-
-Documento generado automáticamente desde `information_schema` con `tools/generar_documentacion.py`. Refleja la estructura **real** de la base implementada.
-
-## 1. Resumen estructural
+## Resumen
 
 | Métrica | Valor |
 |---|---:|
-| Tablas operativas + bitácora | 25 |
-| Triggers de auditoría | 72 |
-| Vistas (24 trazabilidad + 1 productos por categoría) | 25 |
-| Procedimientos almacenados | 7 |
-| Funciones auxiliares | 18 |
-| Eventos programados | 2 |
-| Llaves foráneas | 32 |
-| Roles del sistema | 7 |
-| Usuarios totales | 7,508 |
-| Usuarios simulados (3 tests) | 7,500 |
-| Productos | 7,000 |
-| Productos descontinuados (status = b'0') | 538 |
-| Registros de auditoría | 51,107 |
-| Categorías y subcategorías | 100 |
+| Tablas | 25 |
+| Registros | 44199 |
+| Columnas | 227 |
+| Relaciones (FK) | 40 |
+| Llaves primarias | 25 |
+| Llaves únicas | 6 |
+| Tablas puente N:M | 4 |
 
-## 2. Inventario de tablas
+## Correcciones aplicadas
 
-| # | Tabla | Descripción | Registros | Columnas | PK | FK | Triggers | Vista de trazabilidad |
-|---:|---|---|---:|---:|---|---:|---:|---|
-| 1 | `tb_addresses` | Direcciones de envío y facturación registradas por los usuarios. | 1,875 | 12 | `ID` | 2 | 3 | `vw_trazabilidad_tb_addresses` |
-| 2 | `tb_carriers` | Paqueterías que trasladan los envíos a domicilio. | 5 | 6 | `ID` | 0 | 3 | `vw_trazabilidad_tb_carriers` |
-| 3 | `tb_carts` | Carritos de compra; cada usuario posee como máximo uno activo. | 400 | 5 | `ID` | 1 | 3 | `vw_trazabilidad_tb_carts` |
-| 4 | `tb_countries` | Catálogo de países con su región geográfica. | 30 | 6 | `ID` | 0 | 3 | `vw_trazabilidad_tb_countries` |
-| 5 | `tb_coupons` | Cupones de descuento aplicables al total de una orden. | 8 | 11 | `ID` | 0 | 3 | `vw_trazabilidad_tb_coupons` |
-| 6 | `tb_inventory` | Existencias de cada producto por almacén, con stock reservado y punto de reorden. | 7,000 | 7 | `ID` | 2 | 3 | `vw_trazabilidad_tb_inventory` |
-| 7 | `tb_logs` | Bitácora central de auditoría. Almacena las operaciones realizadas por los 72 triggers. | 51,107 | 8 | `ID` | 0 | 0 | — |
-| 8 | `tb_orders` | Órdenes de compra generadas por los usuarios. | 400 | 12 | `ID` | 3 | 3 | `vw_trazabilidad_tb_orders` |
-| 9 | `tb_payments` | Pago asociado a cada orden (relación 1:1). | 240 | 8 | `ID` | 1 | 3 | `vw_trazabilidad_tb_payments` |
-| 10 | `tb_people` | Datos personales del usuario (relación 1:1 con tb_users). | 7,508 | 11 | `ID` | 2 | 3 | `vw_trazabilidad_tb_people` |
-| 11 | `tb_products` | Catálogo de productos publicados por los vendedores remotos. | 7,000 | 10 | `ID` | 1 | 3 | `vw_trazabilidad_tb_products` |
-| 12 | `tb_reviews` | Reseñas y calificaciones de productos escritas por los usuarios. | 134 | 7 | `ID` | 2 | 3 | `vw_trazabilidad_tb_reviews` |
-| 13 | `tb_roles` | Catálogo de los siete roles del sistema. | 7 | 5 | `ID` | 0 | 3 | `vw_trazabilidad_tb_roles` |
-| 14 | `tb_shipments` | Envíos y guías de rastreo asociados a las órdenes pagadas. | 151 | 9 | `ID` | 3 | 3 | `vw_trazabilidad_tb_shipments` |
-| 15 | `tb_suppliers` | Proveedores que abastecen el catálogo de productos. | 20 | 8 | `ID` | 1 | 3 | `vw_trazabilidad_tb_suppliers` |
-| 16 | `tb_transactions` | Transacciones procesadas por la pasarela de pagos. | 240 | 8 | `ID` | 1 | 3 | `vw_trazabilidad_tb_transactions` |
-| 17 | `tb_users` | Cuentas de acceso al sistema (credenciales y estado). | 7,508 | 8 | `ID` | 0 | 3 | `vw_trazabilidad_tb_users` |
-| 18 | `tb_warehouses` | Almacenes físicos donde se resguarda el inventario. | 5 | 6 | `ID` | 0 | 3 | `vw_trazabilidad_tb_warehouses` |
-| 19 | `tbc_categories` | Categorías y subcategorías del catálogo; jerarquía por autorreferencia. | 100 | 7 | `ID` | 1 | 3 | `vw_trazabilidad_tbc_categories` |
-| 20 | `tbd_carts_products` | Detalle N:M de productos agregados a cada carrito. | 799 | 6 | `cart_ID, product_ID` | 2 | 3 | `vw_trazabilidad_tbd_carts_products` |
-| 21 | `tbd_orders_products` | Detalle N:M de productos incluidos en cada orden. | 799 | 6 | `order_ID, product_ID` | 2 | 3 | `vw_trazabilidad_tbd_orders_products` |
-| 22 | `tbd_products_categories` | Relación N:M entre productos y categorías/subcategorías. | 9,240 | 4 | `product_ID, category_ID` | 2 | 3 | `vw_trazabilidad_tbd_products_categories` |
-| 23 | `tbd_products_users_providers` | Relación N:M producto–vendedor con el tipo de propiedad. | 7,000 | 7 | `user_ID, product_ID` | 2 | 3 | `vw_trazabilidad_tbd_products_users_providers` |
-| 24 | `tbd_users_roles` | Asignación N:M de roles a usuarios e indicador de rol predeterminado. | 8 | 5 | `user_ID, role_ID` | 2 | 3 | `vw_trazabilidad_tbd_users_roles` |
-| 25 | `tbd_users_wishlist_products` | Lista de deseos N:M entre usuarios y productos. | 134 | 5 | `user_ID, product_ID` | 2 | 3 | `vw_trazabilidad_tbd_users_wishlist_products` |
+- `tb_refunds`: **1** registro (se dejó solo 1).
+- `tbd_order_items`: **21** registros (se canceló 1 ítem).
+- `tb_user_addresses`: **7** registros.
+- `tbd_address_components`: **49** registros (detalle por dirección: calle, número, colonia, ciudad, estado, CP, país).
+- `tbd_users_wishlist_products`: **3** registros.
+- `tb_payment_transactions`: **20** registros (doble de pagos: transacciones de entrada/salida por baneo/reverso).
+- `tbd_products_users_providers`: **7000** registros (mínimo 7k).
 
-## 3. Diccionario por tabla
+## Tablas
 
-### 3.1 `tb_addresses`
+| Tabla | Nombre | Filas | Columnas | PK | FKs | Dominio |
+|---|---|---:|---:|---|---:|---|
+| `tb_buyer_orders` | Órdenes de compra | 5 | 8 | ID | 1 | Comercio y órdenes |
+| `tb_cancellations` | Cancelaciones | 2 | 11 | ID | 2 | Comercio y órdenes |
+| `tb_carts` | Carritos | 5 | 5 | ID | 1 | Catálogo y productos |
+| `tb_logs` | Bitácora | 4816 | 7 | ID | 0 | Auditoría |
+| `tb_payment_methods` | Métodos de pago aplicados | 10 | 13 | ID | 3 | Pagos y logística |
+| `tb_payment_transactions` | Transacciones de pago | 20 | 7 | ID | 1 | Pagos y logística |
+| `tb_payments` | Pagos | 10 | 11 | ID | 1 | Pagos y logística |
+| `tb_people` | Personas | 7501 | 12 | person_ID | 1 | Identidad y acceso |
+| `tb_products` | Productos | 3390 | 9 | ID | 0 | Catálogo y productos |
+| `tb_refunds` | Reembolsos | 1 | 15 | ID | 3 | Pagos y logística |
+| `tb_returns` | Devoluciones | 1 | 14 | ID | 3 | Comercio y órdenes |
+| `tb_shipments` | Envíos | 4 | 13 | ID | 2 | Pagos y logística |
+| `tb_user_addresses` | Direcciones de usuario | 7 | 12 | ID | 1 | Identidad y acceso |
+| `tb_users` | Usuarios | 5551 | 8 | id | 0 | Identidad y acceso |
+| `tbc_categories` | Categorías | 100 | 7 | ID | 1 | Catálogo y productos |
+| `tbc_payment_methods_types` | Tipos de método de pago | 5 | 6 | ID | 0 | Pagos y logística |
+| `tbd_address_components` | Componentes de dirección | 49 | 8 | ID | 2 | Identidad y acceso |
+| `tbd_cancellation_items` | Ítems cancelados | 2 | 9 | ID | 2 | Comercio y órdenes |
+| `tbd_carts_items` | Ítems del carrito | 22 | 5 | cart_ID, provider_ID, product_ID | 3 | Catálogo y productos |
+| `tbd_order_items` | Ítems de orden | 21 | 9 | ID | 3 | Comercio y órdenes |
+| `tbd_products_categories` | Producto-Categoría | 15668 | 5 | product_ID, category_ID | 2 | Catálogo y productos |
+| `tbd_products_users_providers` | Producto-Proveedor | 7000 | 7 | user_ID, product_ID | 2 | Catálogo y productos |
+| `tbd_return_items` | Ítems de devolución | 1 | 10 | ID | 2 | Comercio y órdenes |
+| `tbd_user_payment_methods` | Métodos de pago del usuario | 5 | 11 | ID | 2 | Pagos y logística |
+| `tbd_users_wishlist_products` | Lista de deseos | 3 | 5 | user_ID, product_ID | 2 | Catálogo y productos |
 
-**Descripción:** Direcciones de envío y facturación registradas por los usuarios.
+## Detalle por tabla
 
-**Registros:** 1,875 · **Columnas:** 12 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_addresses`
+### tb_buyer_orders — Órdenes de compra
 
-| Columna | Tipo | Nulo | Llave | Default | Descripción |
-|---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `user_ID` | `int` | No | FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `country_ID` | `int` | No | FK | `` | País asociado al registro (FK a tb_countries). |
-| `address_type` | `enum('Envio','Facturacion')` | No | — | `Envio` | Tipo de dirección: Envio o Facturacion. |
-| `street` | `varchar(150)` | No | — | `` | Calle, número y datos de ubicación de la dirección. |
-| `city` | `varchar(80)` | No | — | `` | Ciudad de la dirección. |
-| `state` | `varchar(80)` | No | — | `` | Estado o provincia de la dirección. |
-| `postal_code` | `varchar(15)` | No | — | `` | Código postal de la dirección. |
-| `is_default` | `bit(1)` | No | — | `b'0'` | Indica si es la dirección predeterminada del usuario (b'1' = sí). |
-| `status` | `bit(1)` | No | — | `b'1'` | Vigencia de la dirección (b'1' activa, b'0' inactiva). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | Sí | — | `` | Fecha y hora de la última actualización. |
-
-**Llaves foráneas**
-
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_addresses_country` | `country_ID` | `tb_countries.ID` | CASCADE | RESTRICT |
-| `fk_addresses_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_addresses_country` | No | `country_ID` |
-| `idx_addresses_user` | No | `user_ID` |
-| `PRIMARY` | Sí | `ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.2 `tb_carriers`
-
-**Descripción:** Paqueterías que trasladan los envíos a domicilio.
-
-**Registros:** 5 · **Columnas:** 6 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_carriers`
+Pedidos realizados por compradores; agrupa el total, estado y fechas de la orden.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `name` | `varchar(80)` | No | UK | `` | Nombre de la paquetería. |
-| `tracking_url` | `varchar(150)` | No | — | `` | URL de rastreo del envío en el sitio de la paquetería. |
-| `phone` | `varchar(25)` | Sí | — | `` | Teléfono de contacto. |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_buyer_orders. |
+| `seller_ID` | `int NOT NULL` | No | FK | `` | Campo seller_ID de tb_buyer_orders. |
+| `subtotal` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo subtotal de tb_buyer_orders. |
+| `shipping_cost` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo shipping_cost de tb_buyer_orders. |
+| `fulfillment_status` | `enum('Pending','Accepted','Preparing','Sent','Delivered','Canceled','Returned') NOT NULL DEFAULT 'Pending'` | No |  | `'Pending'` | Campo fulfillment_status de tb_buyer_orders. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_buyer_orders. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_buyer_orders. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_buyer_orders. |
 
-**Índices**
+### tb_cancellations — Cancelaciones
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_carriers_name` | Sí | `name` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.3 `tb_carts`
-
-**Descripción:** Carritos de compra; cada usuario posee como máximo uno activo.
-
-**Registros:** 400 · **Columnas:** 5 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_carts`
+Solicitudes de cancelación total o parcial de órdenes, con motivo y resolución.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `user_ID` | `int` | No | UK, FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | Sí | — | `` | Fecha y hora de la última actualización. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_cancellations. |
+| `buyer_order_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo buyer_order_ID de tb_cancellations. |
+| `user_ID` | `int NOT NULL` | No | FK | `` | Campo user_ID de tb_cancellations. |
+| `cancellation_reason` | `varchar(500) NOT NULL` | No |  | `` | Campo cancellation_reason de tb_cancellations. |
+| `cancellation_status` | `enum('Requested','Approved','Rejected','Completed') NOT NULL DEFAULT 'Requested'` | No |  | `'Requested'` | Campo cancellation_status de tb_cancellations. |
+| `requested_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo requested_date de tb_cancellations. |
+| `resolved_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo resolved_date de tb_cancellations. |
+| `resolution_notes` | `text` | Sí |  | `` | Campo resolution_notes de tb_cancellations. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_cancellations. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_cancellations. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_cancellations. |
 
-**Llaves foráneas**
+### tb_carts — Carritos
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_carts_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_carts_user` | Sí | `user_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.4 `tb_countries`
-
-**Descripción:** Catálogo de países con su región geográfica.
-
-**Registros:** 30 · **Columnas:** 6 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_countries`
+Carrito de compra activo de cada usuario.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `iso_code` | `char(3)` | No | UK | `` | Código ISO del país (tres letras). |
-| `name` | `varchar(80)` | No | UK | `` | Nombre oficial del país. |
-| `region` | `varchar(50)` | No | — | `` | Región o continente al que pertenece el país. |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_carts. |
+| `user_ID` | `int NOT NULL` | No | FK/UK | `` | Campo user_ID de tb_carts. |
+| `status` | `bit(1) DEFAULT b'1'` | Sí |  | `b'1'` | Campo status de tb_carts. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_carts. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_carts. |
 
-**Índices**
+### tb_logs — Bitácora
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_countries_iso` | Sí | `iso_code` |
-| `uq_countries_name` | Sí | `name` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.5 `tb_coupons`
-
-**Descripción:** Cupones de descuento aplicables al total de una orden.
-
-**Registros:** 8 · **Columnas:** 11 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_coupons`
+Registro de auditoría de operaciones realizadas en las tablas del sistema.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `code` | `varchar(25)` | No | UK | `` | Código único del cupón. |
-| `description` | `varchar(150)` | No | — | `` | Descripción o campaña del cupón. |
-| `discount_type` | `enum('Porcentaje','Monto')` | No | — | `` | Tipo de descuento: Porcentaje o Monto. |
-| `discount_value` | `decimal(10,2)` | No | — | `` | Valor del descuento aplicado. |
-| `valid_from` | `date` | No | — | `` | Fecha de inicio de vigencia del cupón. |
-| `valid_to` | `date` | No | — | `` | Fecha de fin de vigencia del cupón. |
-| `usage_limit` | `int` | No | — | `100` | Número máximo de usos permitidos. |
-| `used_count` | `int` | No | — | `0` | Número de veces que se ha utilizado el cupón. |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `int NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_logs. |
+| `table_name` | `varchar(80) NOT NULL` | No |  | `` | Campo table_name de tb_logs. |
+| `table_operation` | `enum('Create','Read','Update','Delete') DEFAULT NULL` | Sí |  | `NULL` | Campo table_operation de tb_logs. |
+| `db_user` | `varchar(80) NOT NULL` | No |  | `` | Campo db_user de tb_logs. |
+| `operation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo operation_date de tb_logs. |
+| `operation_status` | `bit(1) DEFAULT b'1'` | Sí |  | `b'1'` | Campo operation_status de tb_logs. |
+| `table_description` | `text` | Sí |  | `` | Campo table_description de tb_logs. |
 
-**Índices**
+### tb_payment_methods — Métodos de pago aplicados
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_coupons_code` | Sí | `code` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.6 `tb_inventory`
-
-**Descripción:** Existencias de cada producto por almacén, con stock reservado y punto de reorden.
-
-**Registros:** 7,000 · **Columnas:** 7 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_inventory`
+Métodos de pago usados en cada orden (tarjeta, SPEI, cupón, etc.).
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `product_ID` | `int` | No | FK | `` | Producto relacionado (FK a tb_products). |
-| `warehouse_ID` | `int` | No | FK | `` | Almacén donde se resguarda la existencia (FK a tb_warehouses). |
-| `stock` | `int` | No | — | `0` | Existencia física disponible en el almacén. |
-| `reserved_stock` | `int` | No | — | `0` | Unidades reservadas por órdenes en proceso. |
-| `reorder_level` | `int` | No | — | `10` | Nivel mínimo de existencias que dispara el reabastecimiento. |
-| `last_restock` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora del último reabastecimiento. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_payment_methods. |
+| `buyer_order_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo buyer_order_ID de tb_payment_methods. |
+| `user_ID` | `int NOT NULL` | No | FK | `` | Campo user_ID de tb_payment_methods. |
+| `payment_method_type_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo payment_method_type_ID de tb_payment_methods. |
+| `payment_reference` | `varchar(150) DEFAULT NULL` | Sí |  | `NULL` | Campo payment_reference de tb_payment_methods. |
+| `amount` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo amount de tb_payment_methods. |
+| `currency` | `char(3) NOT NULL DEFAULT 'MXN'` | No |  | `'MXN'` | Campo currency de tb_payment_methods. |
+| `payment_status` | `enum('Pending','Authorized','Paid','Failed','Refunded','Canceled') NOT NULL DEFAULT 'Pending'` | No |  | `'Pending'` | Campo payment_status de tb_payment_methods. |
+| `payment_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo payment_date de tb_payment_methods. |
+| `notes` | `text` | Sí |  | `` | Campo notes de tb_payment_methods. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_payment_methods. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_payment_methods. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_payment_methods. |
 
-**Llaves foráneas**
+### tb_payment_transactions — Transacciones de pago
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_inventory_product` | `product_ID` | `tb_products.ID` | CASCADE | CASCADE |
-| `fk_inventory_warehouse` | `warehouse_ID` | `tb_warehouses.ID` | CASCADE | RESTRICT |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_inventory_warehouse` | No | `warehouse_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_inventory_product_wh` | Sí | `product_ID`, `warehouse_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.7 `tb_logs`
-
-**Descripción:** Bitácora central de auditoría. Almacena las operaciones realizadas por los 72 triggers.
-
-**Registros:** 51,107 · **Columnas:** 8 · **Triggers:** 0 · **Vista:** `—`
+Movimientos de entrada/salida/autorización/liquidación asociados a pagos; incluye entrada y salida por baneo/reverso.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador del registro de auditoría. |
-| `table_name` | `varchar(50)` | No | — | `` | Nombre de la tabla auditada. |
-| `table_operation` | `varchar(20)` | No | — | `` | Tipo de operación auditada: Create, Read, Update o Delete. |
-| `db_user` | `varchar(100)` | No | — | `` | Usuario de conexión que ejecutó la operación (USER()). |
-| `entity_id` | `int` | Sí | — | `` | Identificador del registro afectado en la tabla auditada. |
-| `operation_description` | `text` | No | — | `` | Descripción textual del cambio realizado. |
-| `operation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora en que se registró la operación. |
-| `operation_status` | `bit(1)` | No | — | `b'1'` | Resultado de la operación auditada (b'1' exitosa). |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_payment_transactions. |
+| `payment_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo payment_ID de tb_payment_transactions. |
+| `event_type` | `enum('Authorization','Capture','Void','Refund','Chargeback','Notification','Failed') NOT NULL DEFAULT 'Authorization'` | No |  | `'Authorization'` | Campo event_type de tb_payment_transactions. |
+| `amount` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo amount de tb_payment_transactions. |
+| `event_reference` | `varchar(150) DEFAULT NULL` | Sí |  | `NULL` | Campo event_reference de tb_payment_transactions. |
+| `remarks` | `text` | Sí |  | `` | Campo remarks de tb_payment_transactions. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_payment_transactions. |
 
-**Índices**
+### tb_payments — Pagos
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_logs_date` | No | `operation_date` |
-| `idx_logs_entity` | No | `entity_id` |
-| `idx_logs_table_op` | No | `table_name`, `table_operation` |
-| `idx_logs_user` | No | `db_user` |
-| `PRIMARY` | Sí | `ID` |
-
-### 3.8 `tb_orders`
-
-**Descripción:** Órdenes de compra generadas por los usuarios.
-
-**Registros:** 400 · **Columnas:** 12 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_orders`
+Pagos registrados por orden, con proveedor, referencia y estado.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `user_ID` | `int` | No | FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `order_number` | `varchar(25)` | No | UK | `` | Folio único de la orden. |
-| `shipping_address_ID` | `int` | Sí | FK | `` | Dirección de envío de la orden (FK opcional). |
-| `coupon_ID` | `int` | Sí | FK | `` | Cupón aplicado a la orden (FK opcional). |
-| `status` | `enum('Pendiente','Pagada','Enviada','Entregada','Cancelada')` | No | — | `Pendiente` | Estado de la orden: Pendiente, Pagada, Enviada, Entregada o Cancelada. |
-| `subtotal` | `decimal(12,2)` | No | — | `0.00` | Importe antes de impuestos y envío. |
-| `tax` | `decimal(12,2)` | No | — | `0.00` | Importe de impuestos de la orden. |
-| `shipping_cost` | `decimal(10,2)` | No | — | `0.00` | Costo de envío de la orden. |
-| `total` | `decimal(12,2)` | No | — | `0.00` | Importe total de la orden. |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | Sí | — | `` | Fecha y hora de la última actualización. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_payments. |
+| `buyer_order_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo buyer_order_ID de tb_payments. |
+| `amount` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo amount de tb_payments. |
+| `currency` | `char(3) NOT NULL DEFAULT 'MXN'` | No |  | `'MXN'` | Campo currency de tb_payments. |
+| `payment_method` | `enum('Card','Transfer','Cash','Wallet','PayPal','Other') NOT NULL DEFAULT 'Card'` | No |  | `'Card'` | Campo payment_method de tb_payments. |
+| `provider` | `varchar(50) DEFAULT NULL` | Sí |  | `NULL` | Campo provider de tb_payments. |
+| `provider_reference` | `varchar(150) DEFAULT NULL` | Sí |  | `NULL` | Campo provider_reference de tb_payments. |
+| `payment_status` | `enum('Pending','Authorized','Paid','Failed','Refunded','Canceled') NOT NULL DEFAULT 'Pending'` | No |  | `'Pending'` | Campo payment_status de tb_payments. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_payments. |
+| `paid_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo paid_date de tb_payments. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_payments. |
 
-**Llaves foráneas**
+### tb_people — Personas
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_orders_address` | `shipping_address_ID` | `tb_addresses.ID` | CASCADE | SET NULL |
-| `fk_orders_coupon` | `coupon_ID` | `tb_coupons.ID` | CASCADE | SET NULL |
-| `fk_orders_user` | `user_ID` | `tb_users.ID` | CASCADE | RESTRICT |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_orders_address` | No | `shipping_address_ID` |
-| `idx_orders_coupon` | No | `coupon_ID` |
-| `idx_orders_status` | No | `status` |
-| `idx_orders_user` | No | `user_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_orders_number` | Sí | `order_number` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.9 `tb_payments`
-
-**Descripción:** Pago asociado a cada orden (relación 1:1).
-
-**Registros:** 240 · **Columnas:** 8 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_payments`
+Datos personales asociados a usuarios.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `order_ID` | `int` | No | UK, FK | `` | Orden relacionada (FK a tb_orders). |
-| `method` | `enum('Tarjeta','PayPal','Transferencia','Efectivo')` | No | — | `` | Método de pago utilizado. |
-| `amount` | `decimal(12,2)` | No | — | `` | Monto cobrado en el pago. |
-| `status` | `enum('Pendiente','Aprobado','Rechazado','Reembolsado')` | No | — | `Pendiente` | Estado del pago: Pendiente, Aprobado, Rechazado o Reembolsado. |
-| `reference` | `varchar(50)` | No | UK | `` | Referencia única del pago. |
-| `paid_at` | `datetime` | Sí | — | `` | Fecha y hora en que se confirmó el pago. |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `person_ID` | `bigint unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo person_ID de tb_people. |
+| `user_ID` | `int NOT NULL` | No | FK | `` | Campo user_ID de tb_people. |
+| `courtesy_title` | `varchar(50) DEFAULT NULL` | Sí |  | `NULL` | Campo courtesy_title de tb_people. |
+| `given_names` | `varchar(150) NOT NULL` | No |  | `` | Campo given_names de tb_people. |
+| `family_names` | `varchar(150) NOT NULL` | No |  | `` | Campo family_names de tb_people. |
+| `birth_date` | `date DEFAULT NULL` | Sí |  | `NULL` | Campo birth_date de tb_people. |
+| `gender` | `enum('Hombre','Mujer','Prefiero no decirlo','M','F','Other','Masculino','Femenino','Otro','No especificado') DEFAULT NULL` | Sí |  | `NULL` | Campo gender de tb_people. |
+| `country_code` | `char(2) DEFAULT 'MX'` | Sí |  | `'MX'` | Campo country_code de tb_people. |
+| `phone` | `varchar(25) DEFAULT NULL` | Sí |  | `NULL` | Campo phone de tb_people. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_people. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_people. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_people. |
 
-**Llaves foráneas**
+### tb_products — Productos
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_payments_order` | `order_ID` | `tb_orders.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_payments_order` | Sí | `order_ID` |
-| `uq_payments_reference` | Sí | `reference` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.10 `tb_people`
-
-**Descripción:** Datos personales del usuario (relación 1:1 con tb_users).
-
-**Registros:** 7,508 · **Columnas:** 11 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_people`
+Catálogo de productos con SKU, nombre, descripción y stock.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `user_ID` | `int` | No | UK, FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `first_name` | `varchar(60)` | No | — | `` | Nombre(s) de la persona. |
-| `last_name` | `varchar(60)` | No | — | `` | Apellido(s) de la persona. |
-| `birth_date` | `date` | No | — | `` | Fecha de nacimiento. |
-| `gender` | `enum('M','F','Otro')` | No | — | `` | Género de la persona: M, F u Otro. |
-| `country_ID` | `int` | No | FK | `` | País asociado al registro (FK a tb_countries). |
-| `phone` | `varchar(25)` | Sí | — | `` | Teléfono de contacto. |
-| `document_number` | `varchar(30)` | Sí | — | `` | Número de documento de identidad (opcional). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | Sí | — | `` | Fecha y hora de la última actualización. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_products. |
+| `SKU` | `varchar(50) NOT NULL` | No | UK | `` | Campo SKU de tb_products. |
+| `name` | `varchar(250) NOT NULL` | No |  | `` | Campo name de tb_products. |
+| `description` | `text` | Sí |  | `` | Campo description de tb_products. |
+| `current_price` | `decimal(10,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo current_price de tb_products. |
+| `current_stock` | `int unsigned NOT NULL DEFAULT '0'` | No |  | `'0'` | Campo current_stock de tb_products. |
+| `status` | `bit(1) DEFAULT b'1'` | Sí |  | `b'1'` | Campo status de tb_products. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_products. |
+| `last_update` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Campo last_update de tb_products. |
 
-**Llaves foráneas**
+### tb_refunds — Reembolsos
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_people_country` | `country_ID` | `tb_countries.ID` | CASCADE | RESTRICT |
-| `fk_people_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_people_country` | No | `country_ID` |
-| `idx_people_gender` | No | `gender` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_people_user` | Sí | `user_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.11 `tb_products`
-
-**Descripción:** Catálogo de productos publicados por los vendedores remotos.
-
-**Registros:** 7,000 · **Columnas:** 10 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_products`
+Reembolsos procesados por pago/cancelación/devolución.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `sku` | `varchar(30)` | No | UK | `` | Código SKU único del producto. |
-| `name` | `varchar(150)` | No | — | `` | Nombre comercial del producto. |
-| `description` | `varchar(255)` | Sí | — | `` | Descripción comercial del producto. |
-| `price` | `decimal(10,2)` | No | — | `` | Precio unitario de venta. |
-| `stock` | `int` | No | — | `0` | Existencias totales del producto. |
-| `status` | `bit(1)` | No | — | `b'1'` | Disponibilidad del producto (b'1' activo, b'0' descontinuado). |
-| `supplier_ID` | `int` | No | FK | `` | Proveedor del producto (FK a tb_suppliers). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | Sí | — | `` | Fecha y hora de la última actualización. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_refunds. |
+| `payment_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo payment_ID de tb_refunds. |
+| `cancellation_ID` | `int unsigned DEFAULT NULL` | Sí | FK | `NULL` | Campo cancellation_ID de tb_refunds. |
+| `return_ID` | `int unsigned DEFAULT NULL` | Sí | FK | `NULL` | Campo return_ID de tb_refunds. |
+| `amount` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo amount de tb_refunds. |
+| `currency` | `char(3) NOT NULL DEFAULT 'MXN'` | No |  | `'MXN'` | Campo currency de tb_refunds. |
+| `refund_reason` | `varchar(500) DEFAULT NULL` | Sí |  | `NULL` | Campo refund_reason de tb_refunds. |
+| `refund_status` | `enum('Pending','Processed','Failed','Canceled','Completed') NOT NULL DEFAULT 'Pending'` | No |  | `'Pending'` | Campo refund_status de tb_refunds. |
+| `provider_reference` | `varchar(150) DEFAULT NULL` | Sí |  | `NULL` | Campo provider_reference de tb_refunds. |
+| `requested_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo requested_date de tb_refunds. |
+| `processed_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo processed_date de tb_refunds. |
+| `resolution_notes` | `text` | Sí |  | `` | Campo resolution_notes de tb_refunds. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_refunds. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_refunds. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_refunds. |
 
-**Llaves foráneas**
+### tb_returns — Devoluciones
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_products_supplier` | `supplier_ID` | `tb_suppliers.ID` | CASCADE | RESTRICT |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_products_status` | No | `status` |
-| `idx_products_supplier` | No | `supplier_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_products_sku` | Sí | `sku` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.12 `tb_reviews`
-
-**Descripción:** Reseñas y calificaciones de productos escritas por los usuarios.
-
-**Registros:** 134 · **Columnas:** 7 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_reviews`
+Solicitudes de devolución/reclamo de productos.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `product_ID` | `int` | No | FK | `` | Producto relacionado (FK a tb_products). |
-| `user_ID` | `int` | No | FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `rating` | `tinyint` | No | — | `` | Calificación del producto de 1 a 5. |
-| `comment` | `varchar(500)` | Sí | — | `` | Comentario escrito por el usuario. |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_returns. |
+| `buyer_order_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo buyer_order_ID de tb_returns. |
+| `order_item_ID` | `int unsigned DEFAULT NULL` | Sí | FK | `NULL` | Campo order_item_ID de tb_returns. |
+| `user_ID` | `int NOT NULL` | No | FK | `` | Campo user_ID de tb_returns. |
+| `quantity` | `int NOT NULL DEFAULT '1'` | No |  | `'1'` | Campo quantity de tb_returns. |
+| `return_reason` | `varchar(500) NOT NULL` | No |  | `` | Campo return_reason de tb_returns. |
+| `return_status` | `enum('Requested','Approved','Received','Rejected','Refunded','Completed') NOT NULL DEFAULT 'Requested'` | No |  | `'Requested'` | Campo return_status de tb_returns. |
+| `requested_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo requested_date de tb_returns. |
+| `received_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo received_date de tb_returns. |
+| `resolved_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo resolved_date de tb_returns. |
+| `resolution_notes` | `text` | Sí |  | `` | Campo resolution_notes de tb_returns. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_returns. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_returns. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_returns. |
 
-**Llaves foráneas**
+### tb_shipments — Envíos
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_reviews_product` | `product_ID` | `tb_products.ID` | CASCADE | CASCADE |
-| `fk_reviews_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_reviews_user` | No | `user_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_reviews_product_user` | Sí | `product_ID`, `user_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.13 `tb_roles`
-
-**Descripción:** Catálogo de los siete roles del sistema.
-
-**Registros:** 7 · **Columnas:** 5 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_roles`
+Envíos de órdenes con transportista, guía y fechas.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `tinyint` | No | PK | `` (auto_increment) | Identificador del rol (llave primaria). |
-| `name` | `varchar(30)` | No | UK | `` | Nombre del rol: superadmin, admin, support, seller, buyer, common_user o user_not_registered. |
-| `description` | `varchar(180)` | No | — | `` | Responsabilidades y alcance del rol. |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_shipments. |
+| `buyer_order_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo buyer_order_ID de tb_shipments. |
+| `address_ID` | `bigint unsigned NOT NULL` | No | FK | `` | Campo address_ID de tb_shipments. |
+| `carrier` | `varchar(100) DEFAULT NULL` | Sí |  | `NULL` | Campo carrier de tb_shipments. |
+| `tracking_number` | `varchar(150) DEFAULT NULL` | Sí |  | `NULL` | Campo tracking_number de tb_shipments. |
+| `shipping_cost` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo shipping_cost de tb_shipments. |
+| `shipment_status` | `enum('Pending','Preparing','Shipped','In_Transit','Delivered','Returned','Canceled') NOT NULL DEFAULT 'Pending'` | No |  | `'Pending'` | Campo shipment_status de tb_shipments. |
+| `shipped_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo shipped_date de tb_shipments. |
+| `estimated_delivery_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo estimated_delivery_date de tb_shipments. |
+| `delivered_date` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo delivered_date de tb_shipments. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_shipments. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_shipments. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_shipments. |
 
-**Índices**
+### tb_user_addresses — Direcciones de usuario
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_roles_name` | Sí | `name` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.14 `tb_shipments`
-
-**Descripción:** Envíos y guías de rastreo asociados a las órdenes pagadas.
-
-**Registros:** 151 · **Columnas:** 9 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_shipments`
+Direcciones registradas por usuarios.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `order_ID` | `int` | No | UK, FK | `` | Orden relacionada (FK a tb_orders). |
-| `carrier_ID` | `int` | No | FK | `` | Paquetería del envío (FK a tb_carriers). |
-| `tracking_number` | `varchar(50)` | No | UK | `` | Número de guía único del envío. |
-| `status` | `enum('Preparando','EnTransito','Entregado','Devuelto')` | No | — | `Preparando` | Estado del envío: Preparando, EnTransito, Entregado o Devuelto. |
-| `shipped_at` | `datetime` | Sí | — | `` | Fecha y hora de salida del envío. |
-| `delivered_at` | `datetime` | Sí | — | `` | Fecha y hora de entrega del envío. |
-| `address_ID` | `int` | Sí | FK | `` | Dirección de entrega del envío (FK opcional). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `bigint unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tb_user_addresses. |
+| `user_ID` | `int NOT NULL` | No | FK | `` | Campo user_ID de tb_user_addresses. |
+| `address_label` | `varchar(100) DEFAULT NULL` | Sí |  | `NULL` | Campo address_label de tb_user_addresses. |
+| `recipient_name` | `varchar(150) DEFAULT NULL` | Sí |  | `NULL` | Campo recipient_name de tb_user_addresses. |
+| `recipient_phone` | `varchar(25) DEFAULT NULL` | Sí |  | `NULL` | Campo recipient_phone de tb_user_addresses. |
+| `delivery_instructions` | `varchar(500) DEFAULT NULL` | Sí |  | `NULL` | Campo delivery_instructions de tb_user_addresses. |
+| `latitude` | `decimal(10,7) DEFAULT NULL` | Sí |  | `NULL` | Campo latitude de tb_user_addresses. |
+| `longitude` | `decimal(10,7) DEFAULT NULL` | Sí |  | `NULL` | Campo longitude de tb_user_addresses. |
+| `is_default` | `bit(1) NOT NULL DEFAULT b'0'` | No |  | `b'0'` | Campo is_default de tb_user_addresses. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tb_user_addresses. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_user_addresses. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tb_user_addresses. |
 
-**Llaves foráneas**
+### tb_users — Usuarios
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_shipments_address` | `address_ID` | `tb_addresses.ID` | CASCADE | SET NULL |
-| `fk_shipments_carrier` | `carrier_ID` | `tb_carriers.ID` | CASCADE | RESTRICT |
-| `fk_shipments_order` | `order_ID` | `tb_orders.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_shipments_address` | No | `address_ID` |
-| `idx_shipments_carrier` | No | `carrier_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_shipments_order` | Sí | `order_ID` |
-| `uq_shipments_tracking` | Sí | `tracking_number` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.15 `tb_suppliers`
-
-**Descripción:** Proveedores que abastecen el catálogo de productos.
-
-**Registros:** 20 · **Columnas:** 8 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_suppliers`
+Cuentas de acceso al sistema.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `name` | `varchar(120)` | No | — | `` | Razón social del proveedor. |
-| `tax_id` | `varchar(20)` | No | UK | `` | Identificación fiscal (RFC) del proveedor. |
-| `email` | `varchar(120)` | No | UK | `` | Correo de contacto del proveedor. |
-| `phone` | `varchar(25)` | Sí | — | `` | Teléfono de contacto. |
-| `country_ID` | `int` | No | FK | `` | País asociado al registro (FK a tb_countries). |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `id` | `int NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo id de tb_users. |
+| `email` | `varchar(100) NOT NULL` | No | UK | `` | Campo email de tb_users. |
+| `nick` | `varchar(50) NOT NULL` | No | UK | `` | Campo nick de tb_users. |
+| `password` | `varchar(255) NOT NULL` | No |  | `` | Campo password de tb_users. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tb_users. |
+| `last_update` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo last_update de tb_users. |
+| `last_login` | `datetime DEFAULT NULL` | Sí |  | `NULL` | Campo last_login de tb_users. |
+| `status` | `bit(1) DEFAULT b'1'` | Sí |  | `b'1'` | Campo status de tb_users. |
 
-**Llaves foráneas**
+### tbc_categories — Categorías
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_suppliers_country` | `country_ID` | `tb_countries.ID` | CASCADE | RESTRICT |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_suppliers_country` | No | `country_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_suppliers_email` | Sí | `email` |
-| `uq_suppliers_tax` | Sí | `tax_id` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.16 `tb_transactions`
-
-**Descripción:** Transacciones procesadas por la pasarela de pagos.
-
-**Registros:** 240 · **Columnas:** 8 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_transactions`
+Catálogo jerárquico de categorías de productos.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `payment_ID` | `int` | No | FK | `` | Pago relacionado (FK a tb_payments). |
-| `transaction_code` | `varchar(50)` | No | UK | `` | Código único de la transacción. |
-| `gateway` | `varchar(40)` | No | — | `` | Pasarela de pago que procesó la transacción. |
-| `amount` | `decimal(12,2)` | No | — | `` | Monto procesado por la pasarela. |
-| `status` | `enum('Aprobada','Rechazada','Pendiente')` | No | — | `Pendiente` | Estado de la transacción: Aprobada, Rechazada o Pendiente. |
-| `response_code` | `varchar(10)` | No | — | `` | Código de respuesta devuelto por la pasarela. |
-| `created_at` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación de la transacción. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbc_categories. |
+| `name` | `varchar(120) NOT NULL` | No | UK | `` | Campo name de tbc_categories. |
+| `description` | `text` | Sí |  | `` | Campo description de tbc_categories. |
+| `sup_id_category` | `int unsigned DEFAULT NULL` | Sí | FK | `NULL` | Campo sup_id_category de tbc_categories. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbc_categories. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbc_categories. |
+| `last_update` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Campo last_update de tbc_categories. |
 
-**Llaves foráneas**
+### tbc_payment_methods_types — Tipos de método de pago
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_transactions_payment` | `payment_ID` | `tb_payments.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_transactions_payment` | No | `payment_ID` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_transactions_code` | Sí | `transaction_code` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.17 `tb_users`
-
-**Descripción:** Cuentas de acceso al sistema (credenciales y estado).
-
-**Registros:** 7,508 · **Columnas:** 8 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_users`
+Catálogo de tipos de método de pago disponibles.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `email` | `varchar(120)` | No | UK | `` | Correo electrónico único del usuario. |
-| `nick` | `varchar(50)` | No | UK | `` | Alias único del usuario en el sistema. |
-| `password` | `varchar(255)` | No | — | `` | Hash seguro de la contraseña (nunca en texto plano). |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado de la cuenta (b'1' activa, b'0' inactiva). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | Sí | — | `` | Fecha y hora de la última actualización. |
-| `last_login` | `datetime` | Sí | — | `` | Fecha y hora del último inicio de sesión. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbc_payment_methods_types. |
+| `code` | `varchar(30) NOT NULL` | No | UK | `` | Campo code de tbc_payment_methods_types. |
+| `description` | `text` | Sí |  | `` | Campo description de tbc_payment_methods_types. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbc_payment_methods_types. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbc_payment_methods_types. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbc_payment_methods_types. |
 
-**Índices**
+### tbd_address_components — Componentes de dirección
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_users_email` | Sí | `email` |
-| `uq_users_nick` | Sí | `nick` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.18 `tb_warehouses`
-
-**Descripción:** Almacenes físicos donde se resguarda el inventario.
-
-**Registros:** 5 · **Columnas:** 6 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tb_warehouses`
+Detalle desglosado de la dirección (calle, número, colonia, ciudad, estado, CP, país, etc.).
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `name` | `varchar(80)` | No | UK | `` | Nombre del almacén. |
-| `location` | `varchar(150)` | No | — | `` | Ubicación física del almacén. |
-| `capacity` | `int` | No | — | `0` | Capacidad máxima de almacenamiento. |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
+| `ID` | `bigint unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbd_address_components. |
+| `address_ID` | `bigint unsigned NOT NULL` | No | FK | `` | Campo address_ID de tbd_address_components. |
+| `value` | `varchar(255) NOT NULL` | No |  | `` | Campo value de tbd_address_components. |
+| `component_type` | `varchar(50) NOT NULL` | No |  | `` | Campo component_type de tbd_address_components. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbd_address_components. |
+| `address_sup_id` | `bigint unsigned DEFAULT NULL` | Sí | FK | `NULL` | Campo address_sup_id de tbd_address_components. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_address_components. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbd_address_components. |
 
-**Índices**
+### tbd_cancellation_items — Ítems cancelados
 
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `PRIMARY` | Sí | `ID` |
-| `uq_warehouses_name` | Sí | `name` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.19 `tbc_categories`
-
-**Descripción:** Categorías y subcategorías del catálogo; jerarquía por autorreferencia.
-
-**Registros:** 100 · **Columnas:** 7 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbc_categories`
+Detalle de partidas canceladas dentro de una cancelación.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `ID` | `int unsigned` | No | PK | `` (auto_increment) | Identificador único autoincremental del registro (llave primaria). |
-| `name` | `varchar(120)` | No | UK | `` | Nombre de la categoría o subcategoría. |
-| `description` | `text` | Sí | — | `` | Descripción de la categoría o subcategoría. |
-| `sup_id_category` | `int unsigned` | Sí | FK | `` | Categoría padre (autorreferencia a tbc_categories.ID). |
-| `status` | `bit(1)` | No | — | `b'1'` | Estado lógico del registro (b'1' activo / b'0' inactivo). |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de la última actualización. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbd_cancellation_items. |
+| `cancellation_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo cancellation_ID de tbd_cancellation_items. |
+| `order_item_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo order_item_ID de tbd_cancellation_items. |
+| `quantity` | `int NOT NULL DEFAULT '1'` | No |  | `'1'` | Campo quantity de tbd_cancellation_items. |
+| `unit_amount` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo unit_amount de tbd_cancellation_items. |
+| `item_reason` | `varchar(500) DEFAULT NULL` | Sí |  | `NULL` | Campo item_reason de tbd_cancellation_items. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbd_cancellation_items. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_cancellation_items. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbd_cancellation_items. |
 
-**Llaves foráneas**
+### tbd_carts_items — Ítems del carrito
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_categories_parent` | `sup_id_category` | `tbc_categories.ID` | CASCADE | SET NULL |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_categories_parent` | No | `sup_id_category` |
-| `PRIMARY` | Sí | `ID` |
-| `uq_categories_name` | Sí | `name` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.20 `tbd_carts_products`
-
-**Descripción:** Detalle N:M de productos agregados a cada carrito.
-
-**Registros:** 799 · **Columnas:** 6 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbd_carts_products`
+Productos agregados al carrito por usuario/proveedor.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `cart_ID` | `int` | No | PK, FK | `` | Carrito relacionado (FK a tb_carts). |
-| `product_ID` | `int` | No | PK, FK | `` | Producto relacionado (FK a tb_products). |
-| `quantity` | `int` | No | — | `1` | Cantidad de unidades. |
-| `unit_price` | `decimal(10,2)` | No | — | `` | Precio unitario al momento de la operación. |
-| `status` | `bit(1)` | No | — | `b'1'` | Vigencia de la línea dentro del carrito. |
-| `added_at` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora en que se agregó la línea al carrito. |
+| `cart_ID` | `int unsigned NOT NULL` | No | PK/FK | `` | Campo cart_ID de tbd_carts_items. |
+| `provider_ID` | `int NOT NULL` | No | PK/FK | `` | Campo provider_ID de tbd_carts_items. |
+| `product_ID` | `int unsigned NOT NULL` | No | PK/FK | `` | Campo product_ID de tbd_carts_items. |
+| `quantity` | `int NOT NULL DEFAULT '1'` | No |  | `'1'` | Campo quantity de tbd_carts_items. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_carts_items. |
 
-**Llaves foráneas**
+### tbd_order_items — Ítems de orden
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_cart_items_cart` | `cart_ID` | `tb_carts.ID` | CASCADE | CASCADE |
-| `fk_cart_items_product` | `product_ID` | `tb_products.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_cart_items_product` | No | `product_ID` |
-| `PRIMARY` | Sí | `cart_ID`, `product_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.21 `tbd_orders_products`
-
-**Descripción:** Detalle N:M de productos incluidos en cada orden.
-
-**Registros:** 799 · **Columnas:** 6 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbd_orders_products`
+Detalle de productos comprados en cada orden.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `order_ID` | `int` | No | PK, FK | `` | Orden relacionada (FK a tb_orders). |
-| `product_ID` | `int` | No | PK, FK | `` | Producto relacionado (FK a tb_products). |
-| `quantity` | `int` | No | — | `` | Cantidad de unidades. |
-| `unit_price` | `decimal(10,2)` | No | — | `` | Precio unitario congelado al momento de la venta. |
-| `discount` | `decimal(10,2)` | No | — | `0.00` | Descuento aplicado a la línea. |
-| `subtotal` | `decimal(12,2)` | No | — | `` | Importe antes de impuestos y envío. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbd_order_items. |
+| `seller_order_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo seller_order_ID de tbd_order_items. |
+| `product_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo product_ID de tbd_order_items. |
+| `provider_ID` | `int NOT NULL` | No | FK | `` | Campo provider_ID de tbd_order_items. |
+| `product_name` | `varchar(255) NOT NULL` | No |  | `` | Campo product_name de tbd_order_items. |
+| `quantity` | `int NOT NULL DEFAULT '1'` | No |  | `'1'` | Campo quantity de tbd_order_items. |
+| `unit_price` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo unit_price de tbd_order_items. |
+| `subtotal` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo subtotal de tbd_order_items. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_order_items. |
 
-**Llaves foráneas**
+### tbd_products_categories — Producto-Categoría
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_order_items_order` | `order_ID` | `tb_orders.ID` | CASCADE | CASCADE |
-| `fk_order_items_product` | `product_ID` | `tb_products.ID` | CASCADE | RESTRICT |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_order_items_product` | No | `product_ID` |
-| `PRIMARY` | Sí | `order_ID`, `product_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.22 `tbd_products_categories`
-
-**Descripción:** Relación N:M entre productos y categorías/subcategorías.
-
-**Registros:** 9,240 · **Columnas:** 4 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbd_products_categories`
+Relación N:M entre productos y categorías.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `product_ID` | `int` | No | PK, FK | `` | Producto relacionado (FK a tb_products). |
-| `category_ID` | `int unsigned` | No | PK, FK | `` | Categoría relacionada (FK a tbc_categories). |
-| `status` | `bit(1)` | No | — | `b'1'` | Vigencia de la asignación producto–categoría. |
-| `assigned_at` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Atributo del registro. |
+| `product_ID` | `int unsigned NOT NULL` | No | PK/FK | `` | Campo product_ID de tbd_products_categories. |
+| `category_ID` | `int unsigned NOT NULL` | No | PK/FK | `` | Campo category_ID de tbd_products_categories. |
+| `status` | `bit(1) DEFAULT b'1'` | Sí |  | `b'1'` | Campo status de tbd_products_categories. |
+| `creation_date` | `datetime DEFAULT CURRENT_TIMESTAMP` | Sí |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_products_categories. |
+| `last_update` | `datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP` | Campo last_update de tbd_products_categories. |
 
-**Llaves foráneas**
+### tbd_products_users_providers — Producto-Proveedor
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_prod_cat_category` | `category_ID` | `tbc_categories.ID` | CASCADE | CASCADE |
-| `fk_prod_cat_product` | `product_ID` | `tb_products.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_prod_cat_category` | No | `category_ID` |
-| `PRIMARY` | Sí | `product_ID`, `category_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.23 `tbd_products_users_providers`
-
-**Descripción:** Relación N:M producto–vendedor con el tipo de propiedad.
-
-**Registros:** 7,000 · **Columnas:** 7 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbd_products_users_providers`
+Relación N:M entre productos y usuarios proveedores/vendedores.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `user_ID` | `int` | No | PK, FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `product_ID` | `int` | No | PK, FK | `` | Producto relacionado (FK a tb_products). |
-| `type_ownership` | `enum('Owner','Reseller','Distributor')` | No | — | `Owner` | Tipo de relación del vendedor con el producto: Owner, Reseller o Distributor. |
-| `status` | `bit(1)` | No | — | `b'1'` | Vigencia de la relación producto–vendedor. |
-| `avalaible_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha desde la que el producto está disponible para el vendedor. |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de la última actualización. |
+| `user_ID` | `int NOT NULL` | No | PK/FK | `` | Campo user_ID de tbd_products_users_providers. |
+| `product_ID` | `int unsigned NOT NULL` | No | PK/FK | `` | Campo product_ID de tbd_products_users_providers. |
+| `type_ownership` | `enum('Owner','Provider','Distributor','Reseller','Manufacturer','Vendedor','Proveedor') NOT NULL DEFAULT 'Provider'` | No |  | `'Provider'` | Campo type_ownership de tbd_products_users_providers. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbd_products_users_providers. |
+| `avalaible_date` | `datetime DEFAULT CURRENT_TIMESTAMP` | Sí |  | `CURRENT_TIMESTAMP` | Campo avalaible_date de tbd_products_users_providers. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_products_users_providers. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbd_products_users_providers. |
 
-**Llaves foráneas**
+### tbd_return_items — Ítems de devolución
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_pup_product` | `product_ID` | `tb_products.ID` | CASCADE | CASCADE |
-| `fk_pup_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_pup_product` | No | `product_ID` |
-| `PRIMARY` | Sí | `user_ID`, `product_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.24 `tbd_users_roles`
-
-**Descripción:** Asignación N:M de roles a usuarios e indicador de rol predeterminado.
-
-**Registros:** 8 · **Columnas:** 5 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbd_users_roles`
+Detalle de productos incluidos en una devolución.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `user_ID` | `int` | No | PK, FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `role_ID` | `tinyint` | No | PK, FK | `` | Rol asignado (FK a tb_roles). |
-| `is_default` | `bit(1)` | No | — | `b'0'` | Indica si el rol se activa por omisión al iniciar sesión. |
-| `status` | `bit(1)` | No | — | `b'1'` | Vigencia de la asignación del rol. |
-| `assigned_at` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Atributo del registro. |
+| `ID` | `int unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbd_return_items. |
+| `return_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo return_ID de tbd_return_items. |
+| `order_item_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo order_item_ID de tbd_return_items. |
+| `quantity` | `int NOT NULL DEFAULT '1'` | No |  | `'1'` | Campo quantity de tbd_return_items. |
+| `unit_amount` | `decimal(12,2) NOT NULL DEFAULT '0.00'` | No |  | `'0.00'` | Campo unit_amount de tbd_return_items. |
+| `item_reason` | `varchar(500) DEFAULT NULL` | Sí |  | `NULL` | Campo item_reason de tbd_return_items. |
+| `item_condition` | `enum('New','Opened','Damaged','Defective','Used') NOT NULL DEFAULT 'Opened'` | No |  | `'Opened'` | Campo item_condition de tbd_return_items. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbd_return_items. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_return_items. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbd_return_items. |
 
-**Llaves foráneas**
+### tbd_user_payment_methods — Métodos de pago del usuario
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_user_roles_role` | `role_ID` | `tb_roles.ID` | CASCADE | RESTRICT |
-| `fk_user_roles_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
-
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_user_roles_role` | No | `role_ID` |
-| `PRIMARY` | Sí | `user_ID`, `role_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-### 3.25 `tbd_users_wishlist_products`
-
-**Descripción:** Lista de deseos N:M entre usuarios y productos.
-
-**Registros:** 134 · **Columnas:** 5 · **Triggers:** 3 · **Vista:** `vw_trazabilidad_tbd_users_wishlist_products`
+Métodos de pago guardados por el usuario.
 
 | Columna | Tipo | Nulo | Llave | Default | Descripción |
 |---|---|:---:|---|---|---|
-| `user_ID` | `int` | No | PK, FK | `` | Usuario al que pertenece el registro (FK a tb_users). |
-| `product_ID` | `int` | No | PK, FK | `` | Producto relacionado (FK a tb_products). |
-| `status` | `bit(1)` | No | — | `b'1'` | Vigencia del producto en la lista de deseos. |
-| `creation_date` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de creación del registro. |
-| `last_update` | `datetime` | No | — | `CURRENT_TIMESTAMP` | Fecha y hora de la última actualización. |
+| `ID` | `bigint unsigned NOT NULL AUTO_INCREMENT` | No | PK | `` | Campo ID de tbd_user_payment_methods. |
+| `user_ID` | `int NOT NULL` | No | FK | `` | Campo user_ID de tbd_user_payment_methods. |
+| `payment_method_type_ID` | `int unsigned NOT NULL` | No | FK | `` | Campo payment_method_type_ID de tbd_user_payment_methods. |
+| `provider` | `varchar(50) DEFAULT NULL` | Sí |  | `NULL` | Campo provider de tbd_user_payment_methods. |
+| `provider_method_ref` | `varchar(255) DEFAULT NULL` | Sí |  | `NULL` | Campo provider_method_ref de tbd_user_payment_methods. |
+| `label` | `varchar(100) DEFAULT NULL` | Sí |  | `NULL` | Campo label de tbd_user_payment_methods. |
+| `last_four` | `char(4) DEFAULT NULL` | Sí |  | `NULL` | Campo last_four de tbd_user_payment_methods. |
+| `is_default` | `tinyint(1) NOT NULL DEFAULT '0'` | No |  | `'0'` | Campo is_default de tbd_user_payment_methods. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbd_user_payment_methods. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_user_payment_methods. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbd_user_payment_methods. |
 
-**Llaves foráneas**
+### tbd_users_wishlist_products — Lista de deseos
 
-| Restricción | Columna | Referencia | ON UPDATE | ON DELETE |
-|---|---|---|---|---|
-| `fk_wishlist_product` | `product_ID` | `tb_products.ID` | CASCADE | CASCADE |
-| `fk_wishlist_user` | `user_ID` | `tb_users.ID` | CASCADE | CASCADE |
+Productos guardados en wishlist por usuario.
 
-**Índices**
-
-| Índice | Único | Columnas |
-|---|:---:|---|
-| `idx_wishlist_product` | No | `product_ID` |
-| `PRIMARY` | Sí | `user_ID`, `product_ID` |
-
-**Triggers:** `AFTER INSERT`, `AFTER UPDATE`, `AFTER DELETE`
-
-## 4. Matriz de relaciones (llaves foráneas)
-
-| # | Tabla hija | Columna | Cardinalidad | Tabla padre | Columna padre | ON DELETE |
-|---:|---|---|---|---|---|---|
-| 1 | `tb_addresses` | `country_ID` | N : 1 | `tb_countries` | `ID` | RESTRICT |
-| 2 | `tb_addresses` | `user_ID` | N : 1 | `tb_users` | `ID` | CASCADE |
-| 3 | `tb_carts` | `user_ID` | 1 : 1 | `tb_users` | `ID` | CASCADE |
-| 4 | `tb_inventory` | `product_ID` | N : 1 | `tb_products` | `ID` | CASCADE |
-| 5 | `tb_inventory` | `warehouse_ID` | N : 1 | `tb_warehouses` | `ID` | RESTRICT |
-| 6 | `tb_orders` | `shipping_address_ID` | N : 1 | `tb_addresses` | `ID` | SET NULL |
-| 7 | `tb_orders` | `coupon_ID` | N : 1 | `tb_coupons` | `ID` | SET NULL |
-| 8 | `tb_orders` | `user_ID` | N : 1 | `tb_users` | `ID` | RESTRICT |
-| 9 | `tb_payments` | `order_ID` | 1 : 1 | `tb_orders` | `ID` | CASCADE |
-| 10 | `tb_people` | `country_ID` | N : 1 | `tb_countries` | `ID` | RESTRICT |
-| 11 | `tb_people` | `user_ID` | 1 : 1 | `tb_users` | `ID` | CASCADE |
-| 12 | `tb_products` | `supplier_ID` | N : 1 | `tb_suppliers` | `ID` | RESTRICT |
-| 13 | `tb_reviews` | `product_ID` | N : 1 | `tb_products` | `ID` | CASCADE |
-| 14 | `tb_reviews` | `user_ID` | N : 1 | `tb_users` | `ID` | CASCADE |
-| 15 | `tb_shipments` | `address_ID` | N : 1 | `tb_addresses` | `ID` | SET NULL |
-| 16 | `tb_shipments` | `carrier_ID` | N : 1 | `tb_carriers` | `ID` | RESTRICT |
-| 17 | `tb_shipments` | `order_ID` | 1 : 1 | `tb_orders` | `ID` | CASCADE |
-| 18 | `tb_suppliers` | `country_ID` | N : 1 | `tb_countries` | `ID` | RESTRICT |
-| 19 | `tb_transactions` | `payment_ID` | N : 1 | `tb_payments` | `ID` | CASCADE |
-| 20 | `tbc_categories` | `sup_id_category` | N : 1 | `tbc_categories` | `ID` | SET NULL |
-| 21 | `tbd_carts_products` | `cart_ID` | N : 1 | `tb_carts` | `ID` | CASCADE |
-| 22 | `tbd_carts_products` | `product_ID` | N : 1 | `tb_products` | `ID` | CASCADE |
-| 23 | `tbd_orders_products` | `order_ID` | N : 1 | `tb_orders` | `ID` | CASCADE |
-| 24 | `tbd_orders_products` | `product_ID` | N : 1 | `tb_products` | `ID` | RESTRICT |
-| 25 | `tbd_products_categories` | `category_ID` | N : 1 | `tbc_categories` | `ID` | CASCADE |
-| 26 | `tbd_products_categories` | `product_ID` | N : 1 | `tb_products` | `ID` | CASCADE |
-| 27 | `tbd_products_users_providers` | `product_ID` | N : 1 | `tb_products` | `ID` | CASCADE |
-| 28 | `tbd_products_users_providers` | `user_ID` | N : 1 | `tb_users` | `ID` | CASCADE |
-| 29 | `tbd_users_roles` | `role_ID` | N : 1 | `tb_roles` | `ID` | RESTRICT |
-| 30 | `tbd_users_roles` | `user_ID` | N : 1 | `tb_users` | `ID` | CASCADE |
-| 31 | `tbd_users_wishlist_products` | `product_ID` | N : 1 | `tb_products` | `ID` | CASCADE |
-| 32 | `tbd_users_wishlist_products` | `user_ID` | N : 1 | `tb_users` | `ID` | CASCADE |
-
-## 5. Rutinas, eventos y roles
-
-### 5.1 Procedimientos almacenados
-
-- `sp_actualizar_stock`
-- `sp_generar_direcciones`
-- `sp_generar_operaciones_comerciales`
-- `sp_generar_productos`
-- `sp_insert_product`
-- `sp_simular_usuarios`
-- `sp_soft_delete_user`
-
-### 5.2 Funciones auxiliares
-
-- `fn_aleatorio_entre`
-- `fn_apellido_aleatorio`
-- `fn_categoria_total`
-- `fn_ciudad_aleatoria`
-- `fn_documento_aleatorio`
-- `fn_edad`
-- `fn_estado_geografico`
-- `fn_fecha_nacimiento`
-- `fn_genero_aleatorio`
-- `fn_nombre_aleatorio`
-- `fn_nombre_producto`
-- `fn_pais_aleatorio`
-- `fn_precio_aleatorio`
-- `fn_probabilidad`
-- `fn_promedio_rating`
-- `fn_sku`
-- `fn_telefono_aleatorio`
-- `fn_valor_inventario`
-
-### 5.3 Eventos programados
-
-| Evento | Estado | Intervalo |
-|---|---|---|
-| `ev_desactivar_productos_sin_stock` | ENABLED | Cada 1 DAY |
-| `ev_limpieza_bitacora` | ENABLED | Cada 1 MONTH |
-
-### 5.4 Roles del sistema
-
-| # | Rol |
-|---:|---|
-| 1 | `superadmin` |
-| 2 | `admin` |
-| 3 | `support` |
-| 4 | `seller` |
-| 5 | `buyer` |
-| 6 | `common_user` |
-| 7 | `user_not_registered` |
-
-## 6. Vistas de trazabilidad
-
-| # | Vista | Tabla auditada |
-|---:|---|---|
-| 1 | `vw_trazabilidad_tb_addresses` | `tb_addresses` |
-| 2 | `vw_trazabilidad_tb_carriers` | `tb_carriers` |
-| 3 | `vw_trazabilidad_tb_carts` | `tb_carts` |
-| 4 | `vw_trazabilidad_tb_countries` | `tb_countries` |
-| 5 | `vw_trazabilidad_tb_coupons` | `tb_coupons` |
-| 6 | `vw_trazabilidad_tb_inventory` | `tb_inventory` |
-| 7 | `vw_trazabilidad_tb_orders` | `tb_orders` |
-| 8 | `vw_trazabilidad_tb_payments` | `tb_payments` |
-| 9 | `vw_trazabilidad_tb_people` | `tb_people` |
-| 10 | `vw_trazabilidad_tb_products` | `tb_products` |
-| 11 | `vw_trazabilidad_tb_reviews` | `tb_reviews` |
-| 12 | `vw_trazabilidad_tb_roles` | `tb_roles` |
-| 13 | `vw_trazabilidad_tb_shipments` | `tb_shipments` |
-| 14 | `vw_trazabilidad_tb_suppliers` | `tb_suppliers` |
-| 15 | `vw_trazabilidad_tb_transactions` | `tb_transactions` |
-| 16 | `vw_trazabilidad_tb_users` | `tb_users` |
-| 17 | `vw_trazabilidad_tb_warehouses` | `tb_warehouses` |
-| 18 | `vw_trazabilidad_tbc_categories` | `tbc_categories` |
-| 19 | `vw_trazabilidad_tbd_carts_products` | `tbd_carts_products` |
-| 20 | `vw_trazabilidad_tbd_orders_products` | `tbd_orders_products` |
-| 21 | `vw_trazabilidad_tbd_products_categories` | `tbd_products_categories` |
-| 22 | `vw_trazabilidad_tbd_products_users_providers` | `tbd_products_users_providers` |
-| 23 | `vw_trazabilidad_tbd_users_roles` | `tbd_users_roles` |
-| 24 | `vw_trazabilidad_tbd_users_wishlist_products` | `tbd_users_wishlist_products` |
-| 25 | `vw_productos_por_categoria` | Productos, categorías y subcategorías |
-
----
-
-Generado el 14/11/2026 11:52 desde `db_test` · MySQL 8.0.46 · `tools/generar_documentacion.py`.
+| Columna | Tipo | Nulo | Llave | Default | Descripción |
+|---|---|:---:|---|---|---|
+| `user_ID` | `int NOT NULL` | No | PK/FK | `` | Campo user_ID de tbd_users_wishlist_products. |
+| `product_ID` | `int unsigned NOT NULL` | No | PK/FK | `` | Campo product_ID de tbd_users_wishlist_products. |
+| `status` | `bit(1) NOT NULL DEFAULT b'1'` | No |  | `b'1'` | Campo status de tbd_users_wishlist_products. |
+| `creation_date` | `datetime NOT NULL DEFAULT CURRENT_TIMESTAMP` | No |  | `CURRENT_TIMESTAMP` | Campo creation_date de tbd_users_wishlist_products. |
+| `last_update` | `datetime DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP` | Sí |  | `NULL` | Campo last_update de tbd_users_wishlist_products. |
