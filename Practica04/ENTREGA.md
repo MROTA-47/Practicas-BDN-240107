@@ -5,7 +5,7 @@
 **Base de trabajo:** `db_test_p04` · **Repositorio:** privado (`MROTA-47/Practicas-BDN-240107`)
 
 > **Diccionario de Datos y MERE renderizados:**  
-> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/136af7e6a2ff0eefccc072c92d8acebc6b24b7ee/index.html)  
+> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/cc3fc88d4c523e9ba2352ea4bc1899b14c4e5563/index.html)  
 > Enlace corto: [https://is.gd/pBhRHS](https://is.gd/pBhRHS)
 
 ---
