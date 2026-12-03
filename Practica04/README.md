@@ -5,7 +5,7 @@
 **Base de trabajo:** `db_test_p04` (copia aislada de `db_test_doc`) · **Repositorio:** privado, rama `main`
 
 > **Diccionario de Datos y MERE renderizados:**  
-> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/93c11ccdcc4e823ccad2b3225d40722ddce3dfea/index.html)  
+> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/aee535d0feb6c4484d45e778d1e7bd0b44c2d786/index.html)  
 > Enlace corto: [https://is.gd/pBhRHS](https://is.gd/pBhRHS)
 
 La Práctica 04 ejecuta **cinco casos completos de compra** sobre una copia de la base de la

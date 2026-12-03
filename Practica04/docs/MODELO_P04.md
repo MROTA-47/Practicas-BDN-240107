@@ -4,7 +4,7 @@
 **Base:** `db_test_p04` (copia aislada de `db_test_doc`) · **Motor:** MySQL 8.0.46 · **InnoDB / utf8mb4**
 
 > **Diccionario de Datos y MERE publicados (Práctica 03):**  
-> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/93c11ccdcc4e823ccad2b3225d40722ddce3dfea/index.html)  
+> [Abrir la página interactiva del diccionario y el diagrama E-R](https://htmlpreview.github.io/?https://gist.githubusercontent.com/MROTA-47/a4b4b5c37fab55b014785c938757bc1e/raw/aee535d0feb6c4484d45e778d1e7bd0b44c2d786/index.html)  
 > Enlace corto: [https://is.gd/pBhRHS](https://is.gd/pBhRHS)
 
 La Práctica 04 **no reemplaza** el modelo de la Práctica 03. Conserva las 25 tablas y 32 llaves
