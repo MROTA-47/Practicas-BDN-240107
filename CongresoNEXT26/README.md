@@ -2,6 +2,8 @@
 
 **Línea de tiempo interactiva · 2.º Congreso Internacional NEXT UTXJ 2026**
 
+**▶ Abrir la página:** <https://mrota-47.github.io/CongresoNEXT26/>
+
 - **Alumno:** René David Cabrera González
 - **Matrícula:** 240107
 - **Programa educativo:** TSU en Desarrollo de Software Multiplataforma
