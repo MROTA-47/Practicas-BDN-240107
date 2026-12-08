@@ -22,7 +22,7 @@ La línea de tiempo del **2.º Congreso Internacional NEXT UTXJ 2026** está en
 fotográficas por día, las notas de cada actividad y el cierre personal
 (conclusiones, puntos de interés y meta personal).
 
-Para verla, abre `CongresoNEXT26/index.html` en el navegador.
+**▶ Ver la línea de tiempo (página):** https://endearing-granita-2b356d.netlify.app/
 
 ---
 
