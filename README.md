@@ -15,6 +15,17 @@
 
 ---
 
+## Congreso NEXT 2026
+
+La línea de tiempo del **2.º Congreso Internacional NEXT UTXJ 2026** está en
+[`CongresoNEXT26/`](CongresoNEXT26/). Incluye el programa completo, las evidencias
+fotográficas por día, las notas de cada actividad y el cierre personal
+(conclusiones, puntos de interés y meta personal).
+
+Para verla, abre `CongresoNEXT26/index.html` en el navegador.
+
+---
+
 ## Práctica 04 — resumen
 
 Cinco casos completos de compra sobre una copia aislada de la base de P03 (`db_test_p04`),
